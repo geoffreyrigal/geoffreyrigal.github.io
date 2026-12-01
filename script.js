@@ -214,4 +214,25 @@ async function main() {
         .querySelectorAll(".project-menu > ul, .header-mobile-menu > ul")
         .forEach((liste) => buildMenu(liste, projects, content));
 }
-main();
+
+const stageDialog = document.querySelector("dialog");
+
+if (stageDialog) {
+    const url = new URL(window.location.href);
+    const stageRequested = url.searchParams.has("stage");
+    const stageShown = sessionStorage.getItem("stage-dialog-shown");
+
+    if (stageRequested) {
+        url.searchParams.delete("stage");
+        history.replaceState(history.state, "", url);
+    }
+
+    if (stageRequested || !stageShown) {
+        stageDialog.showModal();
+        sessionStorage.setItem("stage-dialog-shown", "true");
+    }
+}
+
+if (document.querySelector(".project-content")) {
+    main();
+}

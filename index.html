@@ -16,6 +16,7 @@
             </div>
 
             <div class="header-links">
+                <button onclick="document.querySelector('dialog').showModal()">Stage</button>
                 <a href="index.html"><button>Projets</button></a>
                 <a href="cv.html"><button>CV</button></a>
                 <button class="theme-toggle" style="width: 3rem;"><img src="" alt="" class="theme-img"></button>
@@ -95,5 +96,26 @@
                     </ul>
                 </div>
         </footer>
+
+        <dialog aria-labelledby="stage-title">
+            <div class="dialog-header">
+                <h1 id="stage-title">Je recherche un stage en développement informatique</h1>
+                <img onclick="this.closest('dialog').close()" src="img/x-circle-fill.svg" alt="">
+            </div>
+            <div class="dialog-content">
+                <p>Je suis disponible du <strong>5 avril au 10 juin 2027</strong>. Je cherche idéalement dans le <strong>Gers</strong>, sur <strong>Limoges</strong> ou ses alentours, et dans le <strong>sud ouest de l’Île-de-France</strong> (à environ 45 km maximum de Guyancourt).</p>
+                <p>Je suis en deuxième année de BUT Informatique à l’IUT du Limousin, à Limoges. J’aime le développement et l’électronique. Dans mes projets personnels, je développe une application de télémétrie en temps réel en Python et j’ai réalisé un boîtier de commandes pour le simracing avec un Arduino.</p>
+                <p><a href="cv.html">Voir mon CV</a></p>
+
+                <h2>Contacts</h2>
+                <ul class="contact-list">
+                    <li><a href="tel:+33766281183"><img src="img/telephone.svg" alt="">07 66 28 11 83</a></li>
+                    <li><a href="mailto:rigalgeoffrey19@gmail.com"><img src="img/envelope.svg" alt="">rigalgeoffrey19@gmail.com</a></li>
+                    <li><a href="https://www.linkedin.com/in/rigal-geoffrey-820a33341" target="_blank"><img src="img/linkedin.svg" alt="">LinkedIn</a></li>
+                    <li><a href="https://github.com/geoffreyrigal" target="_blank"><img src="img/github.svg" alt="">GitHub</a></li>
+                    <li><span><img src="img/discord.svg" alt="">Discord · geoffreyrigal</span></li>
+                </ul>
+            </div>
+        </dialog>
     </body>
 </html>
