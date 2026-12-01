@@ -121,6 +121,15 @@ dialog::backdrop {
     color: inherit;
 }
 
+.dialog-contact {
+    display: flex;
+    justify-content: center;
+}
+
+.dialog-close {
+    display: none;
+}
+
 dialog .contact-list img {
     filter: none;
 }
@@ -490,9 +499,26 @@ footer .project-info {
    ========================================================== */
 
 @media (max-width: 900px) {
+    .header-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
     .content-carrousel > button.prev,
     .content-carrousel > button.next {
         display: none !important;
+    }
+}
+
+@media (500px < width <= 900px) {
+    .header-links {
+        padding: 4px 0;
+    }
+    
+    .dialog-close {
+        display: none;
     }
 }
 
@@ -501,6 +527,20 @@ footer .project-info {
    ========================================================== */
 
 @media (max-width: 500px) {
+
+    dialog .dialog-header img {
+        display: none;
+    }
+    
+    .dialog-close {
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+    }
+    .dialog-close button {
+        background-color: #414141;
+    }
+
     .project-menu {
         display: none;
     }
@@ -526,6 +566,7 @@ footer .project-info {
 
     .header-links {
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         gap: 0.4rem;
