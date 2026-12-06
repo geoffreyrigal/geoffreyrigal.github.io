@@ -1,3 +1,5 @@
 Refaire l'esthétique du site : https://kube.io/blog/liquid-glass-css-svg/
 
 Faire en sorte que quand on clique sur une image, elle s'affiche en grand écran
+
+Traduire le site
