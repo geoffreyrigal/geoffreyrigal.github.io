@@ -14,14 +14,14 @@
     },
     {
         "category": "Personnel",
-        "title_menu": "Portefolio",
-        "title": "Projet Personnel - Portefolio",
+        "title_menu": "Portfolio",
+        "title": "Projet Personnel - Portfolio",
         "date": "Octobre 2026",
         "languages": ["HTML/CSS", "JavaScript"],
         "techno": ["Github", "Hébergement site par Github"],
         "usage": "En préparant mon CV, j'ai jugé utile d'avoir un site où répertorier mes projets. C'est donc le site que vous êtes en train de consulter.",
-        "description": "Pour avoir un site qui réponde à nos attentes, il est utile de se l'imaginer en faisant un croquis (réalisé sur Paint).\nJ'ai ensuite fait la structure du site en HTML et je l'ai stylisé en CSS.\nDans un fichier JSON, j'ai référencé tous les champs à afficher pour chaque projet comme le titre du projet, les technologies et langages utilisés et une ou plusieurs photos.\nEnsuite, un script JavaScript écoute les éléments du menu de gauche pour savoir quel projet afficher. Ce projet a été l'occasion d'apprendre les bases du JavaScript, un langage que j'avais assez négligé jusqu'ici.\nCette structure de fichiers m'offre la possibilité d'ajouter un projet sans avoir à toucher à d'autres fichiers que le JSON, ce qui, d'une certaine manière, respecte l'Open/Closed Principle des principes SOLID.\nPour l'hébergement, il suffit de nommer son dépôt [pseudo_github].github.io et de veiller à ce qu'il pointe bien vers 'index.html'.",
-        "link_img": ["/img/portefolio1.png", "/img/portefolio2.png"],
+        "description": "Pour avoir un site qui réponde à nos attentes, il est utile de se l'imaginer en faisant un croquis (réalisé sur Paint).\nJ'ai ensuite fait la structure du site en HTML et je l'ai stylisé en CSS.\nDans un fichier JSON, j'ai référencé tous les champs à afficher pour chaque projet comme le titre du projet, les technologies et langages utilisés et une ou plusieurs photos.\nEnsuite, un script JavaScript écoute les éléments du menu de gauche pour savoir quel projet afficher. Ce projet a été l'occasion d'apprendre les bases du JavaScript, un langage que j'avais assez négligé jusqu'ici.\nCette structure de fichiers m'offre la possibilité d'ajouter un projet sans avoir à toucher à d'autres fichiers que le JSON, ce qui, d'une certaine manière, respecte l'Open/Closed Principle des principes SOLID.\nPour l'hébergement, il suffit de nommer son dépôt [pseudo_github].github.io et de veiller à ce qu'il pointe bien vers 'index.html'.\nL'esthétique du site ne rends finalement pas comme ce à quoi je m'attendais, il sera donc amélioré.",
+        "link_img": ["/img/portfolio1.png", "/img/portfolio2.png"],
         "alt_img": "Schema représentant la maquette et structure du site",
         "repo": "https://github.com/geoffreyrigal/geoffreyrigal.github.io"
     },
