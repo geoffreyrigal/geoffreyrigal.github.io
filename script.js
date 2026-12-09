@@ -114,6 +114,7 @@ function initCarrousel(content) {
 
 async function inject_project(content, project) {
     content.querySelector(".content-title").textContent = project.title;
+    content.querySelector(".content-title").textContent = project.title;
     content.querySelector(".content-date").textContent = project.date;
     content.querySelector(".content-language-title").textContent = "Langage utilisé(s) : ";
     content.querySelector(".content-language").textContent = project.languages.join(", ");
@@ -167,66 +168,100 @@ document.querySelector(".theme-toggle").addEventListener("click", () => {
     localStorage.setItem("theme", next);
 });
 
-function buildMenu(liste, projects, content) {
-    const categoryLists = {};
+const imageButton = document.querySelector(".bg-change");
+const bgList = [
+    ["sand_day", "sand_night"],
+    ["dune_day", "dune_night"],
+    ["wave_day", "wave_night"],
+    ["ts_day", "ts_night"]
+];
+const rootStyle = document.documentElement.style;
 
-    projects.forEach((project, index) => {
-        if (!categoryLists[project.category]) {
-            const categoryLi = document.createElement("li");
+index = 0;
+imageButton?.addEventListener("click", () => {
+    const light = 'url("/img/bg/' + bgList[index][0] + '.jpg")';
+    const dark = 'url("/img/bg/' + bgList[index][1] + '.jpg")';
+    console.log(light, dark)
+    rootStyle.setProperty("--bg-light", light);
+    rootStyle.setProperty("--bg-dark", dark);
+    index += 1;
+    if (index >= bgList.length) {
+        index = 0;
+    }
+});
 
-            const categoryTitle = document.createElement("strong");
-            categoryTitle.textContent = project.category;
-            categoryLi.appendChild(categoryTitle);
+// Ajoute une icône cliquable à la barre pour chaque projet.
+function buildMenu(taskBar, projects, selectProject) {
+    projects.forEach((project) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tsk-bar-item";
+        button.dataset.project = project.title_menu;
+        button.title = project.title_menu;
+        button.setAttribute("aria-label", `Ouvrir le projet ${project.title_menu}`);
+        button.setAttribute("aria-controls", "project-dialog");
 
-            const subUl = document.createElement("ul");
-            categoryLi.appendChild(subUl);
+        const imgLogo = document.createElement("img");
+        imgLogo.src = project.logo;
+        imgLogo.alt = "";
 
-            liste.appendChild(categoryLi);
-            categoryLists[project.category] = subUl;
-        }
-
-        const li = document.createElement("li");
-        li.textContent = project.title_menu;
-        li.classList.add("project-item");
-        li.dataset.index = index;
-
-        li.addEventListener("click", () => {
-            // marque comme actif l'entrée cliquée dans les DEUX menus
-            document.querySelectorAll(".project-item").forEach((item) => {
-                item.classList.toggle("active", Number(item.dataset.index) === index);
-            });
-
-            inject_project(content, project);
-            document.querySelector(".header-mobile-menu").removeAttribute("open"); // referme le dropdown
-        });
-
-        categoryLists[project.category].appendChild(li);
+        button.appendChild(imgLogo);
+        button.addEventListener("click", () => selectProject(project));
+        taskBar.appendChild(button);
     });
 }
 
-async function main() {
+async function main(projectDialog) {
     const projects = await charge_file();
-    const content = document.querySelector(".project-content");
+    const content = projectDialog.querySelector(".project-content");
 
     initCarrousel(content);
+    updateCarrouselDisplay(content);
 
-    document
-        .querySelectorAll(".project-menu > ul, .header-mobile-menu > ul")
-        .forEach((liste) => buildMenu(liste, projects, content));
+    function showProject(project) {
+        projectDialog.querySelector(".content-url").textContent = project.url;
+        inject_project(content, project);
+        projectDialog.scrollTop = 0;
+        projectDialog.showModal();
+        document.querySelectorAll(".tsk-bar button[data-project]").forEach((button) => {
+            button.classList.toggle("has-point", button.dataset.project === project.title_menu);
+        });
+    }
+
+    projectDialog.addEventListener("close", () => {
+        document.querySelector(".tsk-bar button.has-point")?.classList.remove("has-point");
+    });
+
+    document.querySelectorAll("[data-dialog-project]").forEach((button) => {
+        const project = projects.find((entry) => entry.title_menu === button.dataset.dialogProject);
+        if (project) {
+            button.addEventListener("click", () => showProject(project));
+        }
+    });
+
+    const taskBar = document.querySelector(".tsk-bar");
+    if (taskBar) {
+        buildMenu(taskBar, projects, showProject);
+    }
 }
 
 const infoDialog = document.getElementById("info-dialog");
 
-if (infoDialog) {
-    function openInfoDialog(view) {
-        const showStage = view === "stage";
-        infoDialog.querySelector("#dialog-title").textContent = showStage
-            ? "Je recherche un stage en développement informatique"
-            : "Contacts";
-        infoDialog.querySelector("#stage-details").hidden = !showStage;
-        infoDialog.showModal();
-    }
+function openInfoDialog(view) {
+    const titles = {
+        stage: "Je recherche un stage en développement informatique",
+        contact: "Contacts"
+    };
 
+    infoDialog.querySelector("#dialog-title").textContent = titles[view];
+    infoDialog.querySelectorAll("[data-dialog-panel]").forEach((panel) => {
+        panel.hidden = !panel.dataset.dialogPanel.split(" ").includes(view);
+    });
+    infoDialog.scrollTop = 0;
+    infoDialog.showModal();
+}
+
+if (infoDialog) {
     document.querySelectorAll("[data-dialog-view]").forEach(button => {
         button.addEventListener("click", () => openInfoDialog(button.dataset.dialogView));
     });
@@ -246,6 +281,13 @@ if (infoDialog) {
     }
 }
 
-if (document.querySelector(".project-content")) {
-    main();
+const cvDialog = document.getElementById("cv-dialog");
+const cvButton = document.querySelector('[aria-controls="cv-dialog"]');
+if (cvDialog && cvButton) {
+    cvButton.addEventListener("click", () => cvDialog.showModal());
+}
+
+const projectDialog = document.getElementById("project-dialog");
+if (projectDialog) {
+    main(projectDialog);
 }

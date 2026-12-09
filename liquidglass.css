@@ -1,8 +1,8 @@
 .liquid-glass {
     border-radius: 9999px;
     background: rgba(255, 255, 255, .13);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(120px);
+    backdrop-filter: blur(120px);
     box-shadow:
         inset 1px 1px 2px #ffffffbb,
         inset -1px -1px 2px #ffffff66,
@@ -10,8 +10,17 @@
 }
 
 .header-name.liquid-glass {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    margin: 0;
+    padding: 0.5rem 2rem;
+    text-align: center;
+}
+
+button.liquid-glass {
+    appearance: none;
+    border: 0;
+    box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 35%),
+        0 14px 36px #07162b44;
 }
 
 :root[data-theme="light"] .liquid-glass{
@@ -33,7 +42,7 @@
 .project-content.liquid-glass {
     border-radius: 25px;
     backdrop-filter: blur(16px);
-    background: rgba(255, 255, 255, 0.30);
+    background: var(--content-glass-bg);
 }
 
 .tsk-bar.liquid-glass {

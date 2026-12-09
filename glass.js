@@ -127,8 +127,8 @@ document.querySelectorAll('.liquid-glass').forEach((el, index) => {
     const filter = node('filter', { id, x: '0%', y: '0%', width: '100%', height: '100%', 'color-interpolation-filters': 'sRGB', primitiveUnits: 'userSpaceOnUse' });
     // Prépare l’image de déplacement nommée « map » et autorise son étirement aux dimensions du panneau.
     const map = node('feImage', { result: 'map', x: 0, y: 0, preserveAspectRatio: 'none' });
-    // Applique un léger flou au fond et nomme le résultat « soft » pour le réutiliser.
-    const blur = node('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: .7, result: 'soft' });
+    // Floute le fond avant d’appliquer la déformation du verre.
+    const blur = node('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 1.5, result: 'soft' });
     // Déforme ce fond flouté à partir de la carte en lisant le rouge pour X et le vert pour Y.
     const distort = node('feDisplacementMap', { in: 'soft', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G' });
     // Place les trois opérations dans le filtre dans leur ordre d’utilisation, puis ajoute le filtre aux définitions SVG.

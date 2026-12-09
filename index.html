@@ -12,40 +12,74 @@
 
     <body>
         <header>
-            <div class="header-name liquid-glass">
-                <h1>Rigal Geoffrey</h1>
-                <h2>Etudiant en Informatique</h2>
-            </div>
+            <h1 class="header-name liquid-glass">Rigal Geoffrey</h1>
 
             <div class="header-links">
                 <button type="button" aria-controls="info-dialog" data-dialog-view="stage" class="liquid-glass">Stage</button>
                 <button type="button" aria-controls="info-dialog" data-dialog-view="contact" class="liquid-glass">Contact</button>
-                <a href="cv.html"><button class="liquid-glass">CV</button></a>
-                <button class="theme-toggle liquid-glass"><img src="" alt="" class="theme-img"></button>
-                <button class="theme-toggle liquid-glass"><img src="/img/setting.svg" alt="" class="theme-img"></button>
+                <button type="button" aria-controls="cv-dialog" class="liquid-glass">CV</button>
+                <button type="button" class="theme-toggle liquid-glass"><img src="" alt="" class="theme-img"></button>
+                <button type="button" class="bg-change liquid-glass" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
+                <button type="button" class="trad liquid-glass" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
             </div>
-
-            <details class="header-mobile-menu">
-                <summary>Menu des projets</summary>
-                <ul></ul>
-            </details>
         </header>
 
-        <main>
-            <aside class="project-sidebar">
-                <div class="project-menu">
-                    <h2>Menu des projets</h2>
-                    <ul></ul>
-                    <p style="text-align: center; margin-top: 5rem;">(D'autres projets seront ajoutés au fur et à mesure de l'avancée des projets)</p>
-                </div>
-            </aside>
+        <div class="tsk-bar liquid-glass">
 
+        </div>
+
+        <footer>
+            <div class="project-info">
+                    <h2>Contacts</h2>
+                    <ul class="contact-list">
+                        <li><a href="tel:+330766281183"><img src="img/telephone.svg" alt="">07 66 28 11 83</a></li>
+                        <li><a href="mailto:rigalgeoffrey19@gmail.com"><img src="img/envelope.svg" alt="">rigalgeoffrey19@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/rigal-geoffrey-820a33341" target="_blank"><img src="img/linkedin.svg" alt="">LinkedIn</a></li>
+                        <li><a href="https://github.com/geoffreyrigal" target="_blank"><img src="img/github.svg" alt="">GitHub</a></li>
+                        <li><span><img src="img/discord.svg" alt="">geoffreyrigal</span></li>
+                    </ul>
+                </div>
+        </footer>
+
+        <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title">
+            <div class="dialog-header">
+                <div class="search-bar">
+                    <p class="content-url">www.informations.com</p>
+                </div>
+                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+            </div>
+            <div class="dialog-content">
+                <h1 id="dialog-title"></h1>
+                <div data-dialog-panel="stage" class="dialog-paragraph" hidden>
+                    <p>Je suis disponible du <strong>5 avril au 10 juin 2027</strong>. Je cherche idéalement dans le <strong>Gers</strong>, sur <strong>Limoges</strong> ou ses alentours, et dans le <strong>sud ouest de l’Île-de-France</strong> (à environ 45 km maximum de Guyancourt).</p>
+                    <p>Je suis en deuxième année de BUT Informatique à l’IUT du Limousin, à Limoges. J’aime le développement et l’électronique. Dans mes projets personnels, je développe une application de télémétrie en temps réel en Python et j’ai réalisé un boîtier de commandes pour le simracing avec un Arduino.</p>
+
+                    <h2 style="text-align: center; margin-top: 7%;">Contacts</h2>
+                </div>
+                <div class="dialog-contact" data-dialog-panel="stage contact" hidden>
+                    <ul class="contact-list">
+                        <li><a href="tel:+33766281183"><img src="img/telephone.svg" alt="">07 66 28 11 83</a></li>
+                        <li><a href="mailto:rigalgeoffrey19@gmail.com"><img src="img/envelope.svg" alt="">rigalgeoffrey19@gmail.com</a></li>
+                        <li><a href="https://www.linkedin.com/in/rigal-geoffrey-820a33341" target="_blank"><img src="img/linkedin.svg" alt="">LinkedIn</a></li>
+                        <li><a href="https://github.com/geoffreyrigal" target="_blank"><img src="img/github.svg" alt="">GitHub</a></li>
+                        <li><span><img src="img/discord.svg" alt="">Discord · geoffreyrigal</span></li>
+                    </ul>
+                </div>
+            </div>
+        </dialog>
+        <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+            <div class="dialog-header">
+                <div class="search-bar">
+                    <p class="content-url"></p>
+                </div>
+                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+            </div>
             <div class="project-content">
                 <div class="content-header">
-                    <p class="content-title">Veuillez choisir un projet</p>
+                    <p class="content-title" id="project-dialog-title">Veuillez choisir un projet</p>
                     <h4 class="content-date"></h4>
                 </div>
-                
+
                 <div class="content-put-side-by-side">
                     <h4 class="content-language-title"></h4>
                     <p class="content-language"></p>
@@ -71,74 +105,22 @@
 
 
                 <div class="content-carrousel">
-                    <button class="prev"><<</button>
+                    <button type="button" class="prev" aria-label="Image précédente"><span class="arrow" aria-hidden="true"></span></button>
                     <img class="content-image" src="" alt="">
-                    <button class="next">>></button>
+                    <button type="button" class="next" aria-label="Image suivante"><span class="arrow" aria-hidden="true"></span></button>
                     <p>Glissez pour changer d'image</p>
-                </div>
-            </div>
-        </main>
-
-        <div class="tsk-bar liquid-glass">
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/geoffrey.jpg" alt="">
-            </div>
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/emile.jpg" alt="">
-            </div>
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/emileM.jpg" alt="">
-            </div>
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/nat.jpg" alt="">
-            </div>
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/mael.jpg" alt="">
-            </div>
-            <div class="tsk-bar-item has-point">
-                <img src="/img/icon/trystan.jpg" alt="">
-            </div>
-        </div>
-
-        <footer>
-            <div class="project-info">
-                    <h2>Contacts</h2>
-                    <ul class="contact-list">
-                        <li><a href="tel:+330766281183"><img src="img/telephone.svg" alt="">07 66 28 11 83</a></li>
-                        <li><a href="mailto:rigalgeoffrey19@gmail.com"><img src="img/envelope.svg" alt="">rigalgeoffrey19@gmail.com</a></li>
-                        <li><a href="https://www.linkedin.com/in/rigal-geoffrey-820a33341" target="_blank"><img src="img/linkedin.svg" alt="">LinkedIn</a></li>
-                        <li><a href="https://github.com/geoffreyrigal" target="_blank"><img src="img/github.svg" alt="">GitHub</a></li>
-                        <li><span><img src="img/discord.svg" alt="">geoffreyrigal</span></li>
-                    </ul>
-                </div>
-        </footer>
-
-        <dialog id="info-dialog" aria-labelledby="dialog-title">
-            <div class="dialog-header">
-                <h1 id="dialog-title"></h1>
-                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()">
-                    <img src="img/x-circle-fill.svg" alt="">
-                </button>
-            </div>
-            <div class="dialog-content">
-                <div id="stage-details">
-                    <p>Je suis disponible du <strong>5 avril au 10 juin 2027</strong>. Je cherche idéalement dans le <strong>Gers</strong>, sur <strong>Limoges</strong> ou ses alentours, et dans le <strong>sud ouest de l’Île-de-France</strong> (à environ 45 km maximum de Guyancourt).</p>
-                    <p>Je suis en deuxième année de BUT Informatique à l’IUT du Limousin, à Limoges. J’aime le développement et l’électronique. Dans mes projets personnels, je développe une application de télémétrie en temps réel en Python et j’ai réalisé un boîtier de commandes pour le simracing avec un Arduino.</p>
-                    <p><a href="cv.html">Voir mon CV</a></p>
-
-                    <h2 style="text-align: center;">Contacts</h2>
-                </div>
-                <div class="dialog-contact">
-                    <ul class="contact-list">
-                        <li><a href="tel:+33766281183"><img src="img/telephone.svg" alt="">07 66 28 11 83</a></li>
-                        <li><a href="mailto:rigalgeoffrey19@gmail.com"><img src="img/envelope.svg" alt="">rigalgeoffrey19@gmail.com</a></li>
-                        <li><a href="https://www.linkedin.com/in/rigal-geoffrey-820a33341" target="_blank"><img src="img/linkedin.svg" alt="">LinkedIn</a></li>
-                        <li><a href="https://github.com/geoffreyrigal" target="_blank"><img src="img/github.svg" alt="">GitHub</a></li>
-                        <li><span><img src="img/discord.svg" alt="">Discord · geoffreyrigal</span></li>
-                    </ul>
                 </div>
             </div>
         </dialog>
 
+        <dialog class="cv-dialog" id="cv-dialog" aria-label="CV de Geoffrey Rigal">
+            <div class="dialog-header">
+                <div class="search-bar">
+                    <p>C://geoffreyrigal/desktop/cv.pdf</p>
+                </div>
+                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+            </div>
+            <embed src="content/CV_Rigal_Geoffrey.pdf" type="application/pdf" title="CV de Geoffrey Rigal">
+        </dialog>
     </body>
 </html>

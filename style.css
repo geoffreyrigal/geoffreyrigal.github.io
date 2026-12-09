@@ -6,20 +6,15 @@
 :root {
     color-scheme: light;
 
-    --bg-page: url("/img/bg/ts_day.jpg");
+    --bg-page: var(--bg-light, url("/img/bg/ts_day.jpg"));
     --bg-header: grey;
     --text-header: rgb(255, 255, 255);
     --bg-menu: #c1bfbfec;
     --text-menu: rgb(36, 36, 36);
-    --bg-content: #c1bfbfec;
-    --text-content: #1b1b1b;
     --border: transparent;
 
     --menu-title: rgb(20, 20, 20);
     --menu-category: rgb(36, 36, 36);
-    --content-title: #1b1b1b;
-    --content-date: #1b1b1b;
-    --content-label: #1b1b1b;
 
     --btn-bg: #cfcfcf;
     --btn-bg-hover: #b8b8b8;
@@ -27,32 +22,62 @@
     --btn-shadow: 1px 3px rgb(114, 114, 114);
     --btn-shadow-hover: 0.3px 1px rgb(114, 114, 114);
 
-    --carrousel-btn-bg: #fafcf9;
-    --carrousel-btn-bg-hover: #eceeec;
-    --carrousel-btn-shadow-hover: 1px 1px rgb(150, 165, 155);
-    --dot-hover: rgb(160, 160, 160);
+    /* Dialogues */
+    --dialog-bg: #ffffff;
+    --dialog-text: #000000;
+    --dialog-backdrop: rgb(0 0 0 / 50%);
+    --dialog-header-bg: #f0f0f0;
+    --dialog-header-border: #dfdfdf;
+    --dialog-search-bg: #e0e0e0;
+    --dialog-search-text: #4d4d4d;
+    --dialog-close-color: #fc605c;
+    --dialog-link: #02746e;
+    --dialog-link-visited: #02746e;
+    --dialog-contact-hover: #4f9283;
+    --dialog-contact-icon-filter: none;
+    --dialog-cv-btn-bg: #efefef;
+    --dialog-cv-btn-text: #000000;
+    --dialog-cv-btn-border: #767676;
 
-    --dialog-bg: #aaa8a8cb;
-    --dialog-border: #ffffff;
+    /* Fiche projet et carrousel */
+    --bg-content: #ffffff;
+    --text-content: #1b1b1b;
+    --content-title: #1b1b1b;
+    --content-date: #1b1b1b;
+    --content-label: #1b1b1b;
+    --content-border: transparent;
+    --content-glass-bg: rgb(255 255 255 / 30%);
+    --carrousel-image-border: transparent;
+    --carrousel-image-shadow: rgb(0 0 0 / 15%);
+    --carrousel-arrow: #000000;
+    --carrousel-btn-bg: #fafcf9;
+    --carrousel-btn-border: #000000;
+    --carrousel-btn-bg-hover: #eceeec;
+    --carrousel-btn-border-hover: #2b2b2b;
+    --carrousel-btn-shadow-hover: none;
+    --dot-bg: #c5c5c5;
+    --dot-border: rgb(0 0 0 / 20%);
+    --dot-hover: #a0a0a0;
+    --dot-active-bg: #26498b;
+    --dot-active-border: #11294d;
+
+    .tsk-bar div img {
+        filter: grayscale(0%);
+    }
 }
 
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg-page: url("/img/bg/ts_night.jpg");
+    --bg-page: var(--bg-dark, url("/img/bg/ts_night.jpg"));
     --bg-header: #444444;
     --text-header: #ffffff;
     --bg-menu: #333333ec;
     --text-menu: #ffffff;
-    --bg-content: #333333ec;
-    --text-content: #ffffff;
     --border: transparent;
 
     --menu-title: #1c97d5;
     --menu-category: rgb(224, 224, 224);
-    --content-title: #ffffff;
-    --content-date: rgb(177, 177, 177);
-    --content-label: rgb(155, 155, 155);
 
     --btn-bg: #1c97d5;
     --btn-bg-hover: #3aa2d6;
@@ -60,16 +85,56 @@
     --btn-shadow: none;
     --btn-shadow-hover: none;
 
-    --carrousel-btn-bg: #1c97d5;
-    --carrousel-btn-bg-hover: #34a4dc;
-    --carrousel-btn-shadow-hover: none;
-    --dot-hover: #1c97d5;
+    /* Dialogues */
+    --dialog-bg: #070707;
+    --dialog-text: #fafafa;
+    --dialog-backdrop: rgb(0 0 0 / 0%);
+    --dialog-header-bg: #2e2e2e;
+    --dialog-header-border: #3a3a3a;
+    --dialog-search-bg: #646464;
+    --dialog-search-text: #fafafa;
+    --dialog-close-color: #fc605c;
+    --dialog-link: #02746e;
+    --dialog-link-visited: #02746e;
+    --dialog-contact-hover: #4f9283;
+    --dialog-contact-icon-filter: none;
+    --dialog-cv-btn-bg: #3b3b3b;
+    --dialog-cv-btn-text: #ffffff;
+    --dialog-cv-btn-border: #858585;
 
-    --dialog-bg: #757575e0;
-    --dialog-border: #ffffff;
+    .contact-list > img {
+        filter: invert(90%);
+    }
+
+
+    /* Fiche projet et carrousel */
+    --bg-content: #070707;
+    --text-content: #fafafa;
+    --content-title: #fafafa;
+    --content-date: #919191;
+    --content-label: #595959;
+    --content-border: transparent;
+    --content-glass-bg: rgb(255 255 255 / 30%);
+    --carrousel-image-border: transparent;
+    --carrousel-image-shadow: rgb(0 0 0 / 15%);
+    --carrousel-arrow: #000000;
+    --carrousel-btn-bg: #e0e0e0;
+    --carrousel-btn-border: #000000;
+    --carrousel-btn-bg-hover: #eceeec;
+    --carrousel-btn-border-hover: #2b2b2b;
+    --carrousel-btn-shadow-hover: none;
+    --dot-bg: #c5c5c5;
+    --dot-border: rgb(0 0 0 / 20%);
+    --dot-hover: #1c97d5;
+    --dot-active-bg: #26498b;
+    --dot-active-border: #11294d;
+
+    .tsk-bar img {
+        filter: grayscale(100%);
+    }
 }
 
-.theme-img {
+header img {
     filter: invert(1);
     height: auto;
 }
@@ -79,30 +144,55 @@
    ========================================================== */
 
 dialog {
-    border: solid 5px var(--dialog-border);
+    scrollbar-width: none;
+    border: none;
     background-color: var(--dialog-bg);
     max-height: 85vh;
-    width: 75%;
+    overflow: auto;
     border-radius: 10px;
-    padding: 0 2% 0 2%;
+    padding: 0;
+    color: var(--dialog-text);
 }
 
-dialog::backdrop {
-    backdrop-filter: blur(6px);
+dialog a:link {
+    color: var(--dialog-link);
+}
+
+dialog a:visited {
+    color: var(--dialog-link-visited);
+}
+
+dialog .search-bar {
+    align-self: start;
+    justify-self: center;
+    width: 50%;
+    background-color: var(--dialog-search-bg);
+    border-radius: 5px;
+    align-self: center;
+}
+
+dialog .search-bar p {
+    margin: 0;
+    color: var(--dialog-search-text);
+    font-size: 17px;
+    padding: 0.2rem;
 }
 
 .dialog-header {
-    padding-top: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     align-items: center;
+    background-color: var(--dialog-header-bg);
+    border-bottom: 1px solid var(--dialog-header-border);
 }
 
-.dialog-header h1 {
+.dialog-header .search-bar {
     grid-area: 1 / 2;
     text-align: center;
     font-size: 25px;
-
 }
 
 .dialog-header button {
@@ -119,20 +209,70 @@ dialog::backdrop {
     cursor: pointer;
 }
 
-.dialog-header img {
-    width: 32px;
-    height: 32px;
-    filter: invert(100%)
+.dialog-header button::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    background-color: var(--dialog-close-color);
+    mask: url("img/x-circle-fill.svg") center / contain no-repeat;
+}
+
+
+/****************************/
+/*  Dialog Stage / Contact  */
+/****************************/
+
+.cv-dialog {
+    width: min(90vw, 56rem);
+}
+
+.cv-dialog embed {
+    display: block;
+    width: 100%;
+    height: calc(85vh - 45px);
+}
+
+.info-dialog {
+    max-width: 70%;
+    min-width: 40%;
 }
 
 .dialog-content {
-    padding-bottom: 1rem;
+    padding: 1rem 1rem 2rem 1rem;
     overflow-wrap: anywhere;
+}
+
+.dialog-content [data-dialog-panel][hidden] {
+    display: none;
+}
+
+#dialog-title {
+    text-align: center;
+}
+
+.dialog-paragraph a {
+    display: flex;
+    justify-content: center;
+}
+
+.dialog-paragraph a button {
+    width: auto;
+    background-color: var(--dialog-cv-btn-bg);
+    color: var(--dialog-cv-btn-text);
+    border: 1px solid var(--dialog-cv-btn-border);
+}
+
+.dialog-project-description {
+    white-space: pre-line;
 }
 
 .dialog-content .contact-list a,
 .dialog-content .contact-list span {
     color: inherit;
+}
+
+.dialog-content .contact-list a:hover {
+    color: var(--dialog-contact-hover);
 }
 
 .dialog-contact {
@@ -141,15 +281,174 @@ dialog::backdrop {
 }
 
 dialog .contact-list img {
-    filter: none;
+    filter: var(--dialog-contact-icon-filter);
 }
 
-:root[data-theme="dark"] dialog .contact-list img {
-    filter: invert(1);
+/****************************/
+/*  Dialog Projets  */
+/****************************/
+
+.project-content {
+    flex: 4;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background-color: var(--bg-content);
+    color: var(--text-content);
+    padding: 0 2rem;
+    border: solid 1px var(--content-border);
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding: 0 2rem;
+}
+
+.content-title {
+    font-size: 2rem;
+    color: var(--content-title);
+    text-align: center;
+}
+
+.content-date {
+    color: var(--content-date);
+}
+
+.content-description-title,
+.content-language-title,
+.content-techno-title,
+.content-usage-title,
+.content-repo-title {
+    color: var(--content-label);
+}
+
+.content-language-title,
+.content-language,
+.content-techno {
+    margin: -0.5rem 0;
+}
+
+.content-usage-title,
+.content-usage,
+.content-description-title,
+.content-description {
+    margin: 0.5rem 0;
+    white-space: pre-line;
+}
+
+.content-put-side-by-side {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.content-carrousel {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.content-carrousel img {
+    padding: 0.5rem;
+    border: solid 1px var(--carrousel-image-border);
+    border-radius: 5px;
+}
+
+.content-carrousel > button.prev,
+.content-carrousel > button.next {
+    width: 4rem;
+    height: 4rem;
+    cursor: pointer;
+    background-color: var(--carrousel-btn-bg);
+    border: solid 1px var(--carrousel-btn-border);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+}
+
+.content-carrousel > button.prev:hover,
+.content-carrousel > button.next:hover {
+    background-color: var(--carrousel-btn-bg-hover);
+    border: solid 2px var(--carrousel-btn-border-hover);
+    box-shadow: var(--carrousel-btn-shadow-hover);
+}
+
+.content-carrousel .arrow {
+    width: 50px;
+    aspect-ratio: 1;
+    background-color: var(--carrousel-arrow);
+    mask: url("img/arrow.svg") center / contain no-repeat;
+}
+
+.content-carrousel .prev .arrow {
+    transform: rotate(180deg);
+}
+
+.content-carrousel p {
+    display: none;
+}
+
+.content-image {
+    width: 1080px;
+    max-width: 70%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--carrousel-image-shadow);
+}
+
+.carrousel-indicators {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.carrousel-indicators button.carrousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--dot-bg);
+    border: 1px solid var(--dot-border);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carrousel-indicators button.carrousel-dot:hover {
+    background-color: var(--dot-hover);
+    transform: scale(1.2);
+}
+
+.carrousel-indicators button.carrousel-dot.active {
+    background-color: var(--dot-active-bg);
+    border-color: var(--dot-active-border);
+    transform: scale(1.3);
+}
+
+/****************************/
+/*  Main Page  */
+/****************************/
+
+html {
+    scrollbar-width: none;
 }
 
 body {
-    margin: 0.5rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     min-height: 100vh;
     display: flex;
@@ -163,7 +462,10 @@ body {
 }
 
 header {
-    padding: 2rem 0 2rem 0;
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    padding-bottom: 2rem;
     color: var(--text-header);
     display: flex;
     justify-content: space-between;
@@ -180,6 +482,7 @@ header h1 {
 
 .header-name {
     padding-top: 0.5rem;
+    align-self: center;
 }
 
 .header-name h1 {
@@ -188,43 +491,38 @@ header h1 {
     letter-spacing: 0.02em;
 }
 
-.header-name h2 {
-    font-weight: 500;
-    color: rgb(223, 223, 223);
-    -webkit-text-stroke: 0.025em currentColor;
-    letter-spacing: 0.02em;
-}
-
-.header-links,
-.header-theme {
-    padding-top: 1.5rem;
-}
-
 .header-links button {
+    vertical-align: middle;
     width: 9.5rem;
     height: 3.75rem;
     font-size: 1.5rem;
+    font-weight: 600;
+    transition: width 0.4s ease;
 }
 
-.header-links .theme-toggle {
+.header-links .theme-toggle,
+.header-links .bg-change,
+.header-links .trad {
     width: 4rem;
 }
 
+.header-links button:hover {
+    width: 11rem;
+}
+
+.header-links .theme-toggle:hover,
+.header-links .bg-change:hover,
+.header-links .trad:hover {
+    width: 5rem;
+}
+
 button {
-    border-radius: 7px;
     width: 7rem;
     height: 2rem;
     font-size: 20px;
-    background-color: var(--btn-bg);
     color: var(--btn-text);
-    border: solid 1px black;
-    box-shadow: var(--btn-shadow);
 }
 
-button:hover {
-    background-color: var(--btn-bg-hover);
-    box-shadow: var(--btn-shadow-hover);
-}
 
 main {
     display: flex;
@@ -329,160 +627,11 @@ footer .project-info {
 }
 
 /* ==========================================================
-   CONTENU DU PROJET
-   ========================================================== */
-
-.project-content {
-    flex: 4;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    background-color: var(--bg-content);
-    color: var(--text-content);
-    padding: 0 2rem;
-    border: solid 1px var(--border);
-    border-radius: 5px;
-}
-
-.content-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-    padding: 0 2rem;
-}
-
-.content-title {
-    font-size: 2rem;
-    color: var(--content-title);
-    text-align: center;
-}
-
-.content-date {
-    color: var(--content-date);
-}
-
-.content-description-title,
-.content-language-title,
-.content-techno-title,
-.content-usage-title,
-.content-repo-title {
-    color: var(--content-label);
-}
-
-.content-language-title,
-.content-language,
-.content-techno {
-    margin: -0.5rem 0;
-}
-
-.content-usage-title,
-.content-usage,
-.content-description-title,
-.content-description {
-    margin: 0.5rem 0;
-    white-space: pre-line;
-}
-
-.content-put-side-by-side {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-}
-
-/* ==========================================================
-   CARROUSEL
-   ========================================================== */
-
-.content-carrousel {
-    display: none;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    margin: 2rem 0;
-}
-
-.content-carrousel img {
-    padding: 0.5rem;
-    border: solid 1px var(--border);
-    border-radius: 5px;
-}
-
-.content-carrousel > button.prev,
-.content-carrousel > button.next {
-    width: 3rem;
-    height: 3rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    cursor: pointer;
-    background-color: var(--carrousel-btn-bg);
-    border: solid 1px black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    user-select: none;
-}
-
-.content-carrousel > button.prev:hover,
-.content-carrousel > button.next:hover {
-    background-color: var(--carrousel-btn-bg-hover);
-    border: solid 2px rgb(43, 43, 43);
-    box-shadow: var(--carrousel-btn-shadow-hover);
-}
-
-.content-carrousel p {
-    display: none;
-}
-
-.content-image {
-    width: 1080px;
-    max-width: 70%;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.carrousel-indicators {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-}
-
-.carrousel-indicators button.carrousel-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: #c5c5c5;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    padding: 0;
-    margin: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.carrousel-indicators button.carrousel-dot:hover {
-    background-color: var(--dot-hover);
-    transform: scale(1.2);
-}
-
-.carrousel-indicators button.carrousel-dot.active {
-    background-color: #b85042;
-    border-color: #b85042;
-    transform: scale(1.3);
-}
-
-
-/* ==========================================================
    MENU Icons
    ========================================================== */
 
 .tsk-bar {
+    z-index: 9999;
     display: flex;
     align-self: center;
     width: fit-content;
@@ -505,13 +654,22 @@ footer .project-info {
     position: relative;
 }
 
+button.tsk-bar-item {
+    width: auto;
+    height: auto;
+    padding-inline: 0;
+    padding-top: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .tsk-bar-item.has-point::after {
     content: "";
     position: absolute;
-    bottom: 0;
+    bottom: -10px;
     width: 0.5rem;
     height: 0.5rem;
-    margin-top: 20px;
     background: url("/img/point.svg") center / contain no-repeat;
 }
 
