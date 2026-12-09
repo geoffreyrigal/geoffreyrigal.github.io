@@ -4,22 +4,25 @@
         <title>Rigal Geoffrey</title>
         <meta charset="utf-8">
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="liquidglass.css">
         <script src="script.js" defer></script>
+        <script src="glass.js" defer></script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
 
     <body>
         <header>
-            <div class="header-name">
+            <div class="header-name liquid-glass">
                 <h1>Rigal Geoffrey</h1>
                 <h2>Etudiant en Informatique</h2>
             </div>
 
             <div class="header-links">
-                <button onclick="document.querySelector('dialog').showModal()">Stage</button>
-                <a href="index.html"><button>Projets</button></a>
-                <a href="cv.html"><button>CV</button></a>
-                <button class="theme-toggle" style="width: 3rem;"><img src="" alt="" class="theme-img"></button>
+                <button onclick="document.querySelector('dialog').showModal()" class="liquid-glass">Stage</button>
+                <a href="index.html"><button class="liquid-glass">Projets</button></a>
+                <a href="cv.html"><button class="liquid-glass">CV</button></a>
+                <button class="theme-toggle liquid-glass"><img src="" alt="" class="theme-img"></button>
+                <button class="theme-toggle liquid-glass"><img src="/img/setting.svg" alt="" class="theme-img"></button>
             </div>
 
             <details class="header-mobile-menu">
@@ -29,10 +32,12 @@
         </header>
 
         <main>
-            <div class="project-menu">
-                <h2>Menu des projets</h2>
-                <ul></ul>
-                <p style="text-align: center; margin-top: 5rem;">(D'autres projets seront ajoutés au fur et à mesure de l'avancée des projets)</p>
+            <aside class="project-sidebar">
+                <div class="project-menu">
+                    <h2>Menu des projets</h2>
+                    <ul></ul>
+                    <p style="text-align: center; margin-top: 5rem;">(D'autres projets seront ajoutés au fur et à mesure de l'avancée des projets)</p>
+                </div>
                 <div class="project-info">
                     <h2>Contacts</h2>
                     <ul class="contact-list">
@@ -43,7 +48,7 @@
                         <li><span><img src="img/discord.svg" alt="">geoffreyrigal</span></li>
                     </ul>
                 </div>
-            </div>
+            </aside>
 
             <div class="project-content">
                 <div class="content-header">

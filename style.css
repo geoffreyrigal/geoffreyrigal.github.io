@@ -6,12 +6,12 @@
 :root {
     color-scheme: light;
 
-    --bg-page: #eef3ee;
+    --bg-page: url("/img/bg/ts_day.jpg");
     --bg-header: grey;
-    --text-header: white;
-    --bg-menu: #c2c2c2;
+    --text-header: rgb(255, 255, 255);
+    --bg-menu: #c1bfbfec;
     --text-menu: rgb(36, 36, 36);
-    --bg-content: #fafcf9;
+    --bg-content: #c1bfbfec;
     --text-content: #1b1b1b;
     --border: transparent;
 
@@ -39,14 +39,14 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg-page: #292929;
+    --bg-page: url("/img/bg/ts_night.jpg");
     --bg-header: #444444;
-    --text-header: #92cce9;
-    --bg-menu: #333333;
+    --text-header: #ffffff;
+    --bg-menu: #333333ec;
     --text-menu: #ffffff;
-    --bg-content: #333333;
+    --bg-content: #333333ec;
     --text-content: #ffffff;
-    --border: gray;
+    --border: transparent;
 
     --menu-title: #1c97d5;
     --menu-category: rgb(224, 224, 224);
@@ -145,12 +145,15 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    background-color: var(--bg-page);
+    background-image: var(--bg-page);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 header {
-    padding: 0 1.6rem 1px 1rem;
-    background-color: var(--bg-header);
+    padding: 2rem 0 2rem 0;
     color: var(--text-header);
     display: flex;
     justify-content: space-between;
@@ -169,9 +172,32 @@ header h1 {
     padding-top: 0.5rem;
 }
 
+.header-name h1 {
+    font-weight: 700;
+    -webkit-text-stroke: 0.025em currentColor;
+    letter-spacing: 0.02em;
+}
+
+.header-name h2 {
+    font-weight: 500;
+    color: rgb(223, 223, 223);
+    -webkit-text-stroke: 0.025em currentColor;
+    letter-spacing: 0.02em;
+}
+
 .header-links,
 .header-theme {
-    padding-top: 2.3rem;
+    padding-top: 1.5rem;
+}
+
+.header-links button {
+    width: 9.5rem;
+    height: 3.75rem;
+    font-size: 1.5rem;
+}
+
+.header-links .theme-toggle {
+    width: 4rem;
 }
 
 button {
@@ -199,6 +225,13 @@ main {
 /* ==========================================================
    MENU DE GAUCHE
    ========================================================== */
+
+.project-sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
 .project-menu {
     flex: 1;
@@ -242,15 +275,16 @@ main {
    CONTACTS (bas du menu)
    ========================================================== */
 
+.project-sidebar > .project-info {
+    border-radius: 5px;
+}
+
 footer .project-info {
     display: none;
 }
 
 .project-info {
-    margin-top: auto;
-    position: sticky;
-    bottom: 0;
-    padding: 1rem 1.2rem;
+    padding: 0rem 1.2rem 1.2rem 1.2rem;
     background-color: var(--bg-menu);
     border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
@@ -541,7 +575,7 @@ footer .project-info {
         background-color: #414141;
     }
 
-    .project-menu {
+    .project-sidebar {
         display: none;
     }
 
@@ -573,7 +607,6 @@ footer .project-info {
         margin-bottom: 1rem;
     }
 
-    .header-links button,
     .header-mobile-menu summary {
         width: auto;
         padding: 0 0.8rem;
@@ -581,7 +614,10 @@ footer .project-info {
     }
 
     .header-links button {
-        height: 1.5rem;
+        width: auto;
+        height: 3.25rem;
+        padding: 0 1.25rem;
+        font-size: 1.125rem;
     }
 
     .header-mobile-menu {
