@@ -2,53 +2,53 @@
 
 Bienvenue sur le dépôt de mon portfolio personnel, accessible en ligne à l'adresse **[geoffreyrigal.github.io](https://geoffreyrigal.github.io)**.
 
-Ce site web a été conçu pour regrouper et présenter mes différents projets (personnels et académiques réalisés au cours de mon BUT Informatique à l'IUT du Limousin), ainsi que mon CV.
+J’ai créé ce site pour présenter mes projets personnels et ceux que je réalise en BUT Informatique à l’IUT du Limousin. J’y partage aussi mon CV, mes coordonnées et ma recherche de stage.
 
 ---
 
 ## Fonctionnalités
 
-- **Chargement dynamique des projets** : L'ensemble des projets est stocké dans le fichier `content.json`. Le menu de navigation (classé par catégories : *Personnel*, *Scolaire*, etc.) ainsi que le contenu des fiches projets sont générés dynamiquement en JavaScript, permettant d'ajouter ou de modifier un projet sans toucher au code HTML/JS.
-- **Carrousel d'images interactif** : Navigation entre les captures d'écran d'un projet via des boutons, des indicateurs (points), les flèches du clavier (`←` / `→`) ou par glissement tactile (*swipe*) sur mobile.
-- **Thème Clair / Sombre (Dark Mode)** : Bascule entre le thème clair et sombre avec détection automatique des préférences du système (`prefers-color-scheme`) et sauvegarde du choix dans le `localStorage`.
-- **Design Responsive** : Interface adaptée aux écrans d'ordinateur et aux appareils mobiles (avec un menu déroulant dédié sur petit écran).
-- **Consultation du CV** : Page dédiée intégrant directement mon CV au format PDF.
+- **Barre de projets** — Les icônes sont générées à partir de `content.json`. Chaque icône ouvre la fiche correspondante dans un dialogue. Un point sous l’icône indique le projet ouvert.
+- **Carrousel d’images** — Les captures d’écran se parcourent avec les boutons, les points, les flèches du clavier (`←` / `→`) ou un glissement tactile sur mobile.
+- **Stage, contacts et CV** — Les trois boutons de l’en-tête ouvrent les informations de stage, les coordonnées ou le CV au format PDF. L’annonce de stage s’ouvre automatiquement au premier chargement dans l’onglet.
+- **Thèmes clair et sombre** — Le site utilise la préférence du système au premier chargement et mémorise le thème choisi dans `localStorage`. Le bouton Images fait défiler des paires de fonds d’écran, avec une image pour chaque thème.
+- **Interface adaptée à la taille de l’écran** — La mise en page s’ajuste sur ordinateur, tablette et mobile. L’en-tête et la barre de projets utilisent un effet de verre translucide (Liquid Glass).
 
 ---
 
 ## Technologies utilisées
 
-- **HTML5** : Structure sémantique des pages.
-- **CSS3** : Mise en page responsive, variables CSS pour la gestion des thèmes clair/sombre.
-- **JavaScript (Vanilla)** : Manipulation du DOM, récupération asynchrone des données (`fetch`), gestion du carrousel et du thème.
-- **JSON** : Stockage structuré des données des projets.
-- **GitHub Pages** : Hébergement du site statique.
+- **HTML et CSS** — Dialogues natifs, mise en page responsive et variables de thème.
+- **JavaScript natif et SVG** — Chargement des projets avec `fetch()`, gestion de l’interface et filtres de déformation du Liquid Glass.
+- **JSON** — Données des fiches projet.
+- **GitHub Pages** — Hébergement du site statique.
 
 ---
 
 ## Structure du projet
 
 ```text
-├── index.html          # Page principale (présentation des projets)
-├── cv.html             # Page de consultation du CV
+├── index.html          # Page principale et dialogues
 ├── style.css           # Feuille de style principale et thèmes
-├── cv.css              # Styles spécifiques à la page CV
-├── script.js           # Logique d'injection des projets, carrousel et thème
+├── liquidglass.css     # Styles de l'effet Liquid Glass
+├── glass.js            # Filtres SVG du Liquid Glass
+├── script.js           # Barre de projets, dialogues, carrousel et thèmes
 ├── content.json        # Données de tous les projets affichés sur le site
-├── content/            # Fichiers téléchargeables / intégrés (CV en PDF)
-└── img/                # Captures d'écran des projets et icônes SVG
+├── content/            # CV au format PDF
+└── img/                # Captures, logos, icônes et fonds d'écran
 ```
 
 ---
 
 ## Ajouter un nouveau projet
 
-Pour ajouter un projet au portfolio, il suffit d'ajouter une nouvelle entrée dans le tableau du fichier `content.json` en respectant le format suivant :
+Pour ajouter un projet au portfolio, ajoute une entrée dans le tableau de `content.json`. Le champ `logo` fournit l’icône de la barre, `title_menu` donne son nom et `url` correspond au texte affiché dans la barre d’adresse du dialogue.
 
 ```json
 {
     "category": "Personnel",
-    "title_menu": "Nom court (affiché dans le menu)",
+    "logo": "/img/icon/nom-du-projet.jpeg",
+    "title_menu": "Nom court du projet",
     "title": "Titre complet du projet",
     "date": "Période de réalisation",
     "languages": ["Langage 1", "Langage 2"],
@@ -57,24 +57,25 @@ Pour ajouter un projet au portfolio, il suffit d'ajouter une nouvelle entrée da
     "description": "Description détaillée de la conception et de la réalisation.",
     "link_img": ["img/image1.png", "img/image2.png"],
     "alt_img": "Texte alternatif des images",
-    "repo": "https://github.com/geoffreyrigal/nom-du-repo"
+    "repo": "https://github.com/geoffreyrigal/nom-du-repo",
+    "url": "www.nom-du-projet.fr"
 }
 ```
 
-> **Note :** Si le projet ne possède pas de dépôt public ou d'images, laissez simplement `"repo": ""` ou `"link_img": []` ; l'interface masquera automatiquement les sections correspondantes.
+Ajoute les fichiers du logo et des captures dans `img/`. Si le projet n’a pas de dépôt public, utilise `"repo": ""`. S’il n’a pas de captures, utilise `"link_img": []`.
 
 ---
 
 ## Exécution en local
 
-Comme le script utilise l'API `fetch()` pour lire le fichier `content.json`, l'ouverture directe du fichier `index.html` via le protocole `file://` peut être bloquée par les règles CORS du navigateur. Il est recommandé de lancer un petit serveur local :
+Depuis la racine du dépôt, lance un serveur HTTP local pour que `fetch()` puisse charger `content.json`.
 
 ```bash
 # Avec Python 3
 python3 -m http.server 8000
 ```
 
-Puis d'ouvrir `http://localhost:8000` dans votre navigateur (ou d'utiliser l'extension **Live Server** sur VS Code).
+Ouvre ensuite `http://localhost:8000` dans ton navigateur. Tu peux aussi utiliser l’extension **Live Server** dans VS Code.
 
 ---
 
