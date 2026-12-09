@@ -159,8 +159,7 @@ function applyTheme(theme) {
 }
 
 const saved = localStorage.getItem("theme");
-const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-applyTheme(saved ?? (prefersDark ? "dark" : "light"));   // au chargement
+applyTheme(saved ?? "light");
 
 document.querySelector(".theme-toggle").addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
