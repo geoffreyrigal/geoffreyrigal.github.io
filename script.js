@@ -215,9 +215,22 @@ async function main() {
         .forEach((liste) => buildMenu(liste, projects, content));
 }
 
-const stageDialog = document.querySelector("dialog");
+const infoDialog = document.getElementById("info-dialog");
 
-if (stageDialog) {
+if (infoDialog) {
+    function openInfoDialog(view) {
+        const showStage = view === "stage";
+        infoDialog.querySelector("#dialog-title").textContent = showStage
+            ? "Je recherche un stage en développement informatique"
+            : "Contacts";
+        infoDialog.querySelector("#stage-details").hidden = !showStage;
+        infoDialog.showModal();
+    }
+
+    document.querySelectorAll("[data-dialog-view]").forEach(button => {
+        button.addEventListener("click", () => openInfoDialog(button.dataset.dialogView));
+    });
+
     const url = new URL(window.location.href);
     const stageRequested = url.searchParams.has("stage");
     const stageShown = sessionStorage.getItem("stage-dialog-shown");
@@ -228,7 +241,7 @@ if (stageDialog) {
     }
 
     if (stageRequested || !stageShown) {
-        stageDialog.showModal();
+        openInfoDialog("stage");
         sessionStorage.setItem("stage-dialog-shown", "true");
     }
 }

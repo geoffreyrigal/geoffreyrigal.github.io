@@ -14,6 +14,14 @@
     padding-right: 2rem;
 }
 
+:root[data-theme="light"] .liquid-glass{
+    background: rgb(20 24 32 / 0.5);
+}
+
+:root[data-theme="dark"] .liquid-glass {
+    background: rgba(255, 255, 255, 0);
+}
+
 .project-menu.liquid-glass {
     border-radius: 25px;
 }
@@ -26,4 +34,10 @@
     border-radius: 25px;
     backdrop-filter: blur(16px);
     background: rgba(255, 255, 255, 0.30);
+}
+
+.tsk-bar.liquid-glass {
+    border-radius: 30px;
+    padding: 1rem 1.5rem 1rem 1.5rem;
+    overflow: visible;
 }
