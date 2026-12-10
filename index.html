@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="telephone.css" media="(max-width: 500px)">
         <link rel="stylesheet" href="liquidglass.css">
         <link rel="manifest" href="manifest.json">
+        <script src="i18n.js" defer></script>
         <script src="script.js" defer></script>
         <script src="glass.js" defer></script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,12 +20,12 @@
             <h1 class="header-name liquid-glass">Rigal Geoffrey</h1>
 
             <div class="header-links">
-                <button type="button" aria-controls="info-dialog" data-dialog-view="stage" class="liquid-glass">Stage</button>
+                <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage" class="liquid-glass">Stage</button>
                 <button type="button" aria-controls="info-dialog" data-dialog-view="contact" class="liquid-glass">Contact</button>
                 <button type="button" aria-controls="cv-dialog" class="liquid-glass">CV</button>
-                <button type="button" class="theme-toggle liquid-glass"><img src="" alt="" class="theme-img"></button>
-                <button type="button" class="bg-change liquid-glass" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
-                <button type="button" class="trad liquid-glass" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
+                <button type="button" class="theme-toggle liquid-glass" data-i18n-label="theme" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
+                <button type="button" class="bg-change liquid-glass" data-i18n-label="background" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
+                <button type="button" class="trad liquid-glass" data-i18n-label="switchLanguage" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
             </div>
         </header>
 
@@ -32,12 +33,12 @@
             <div class="m-header">
                 <div class="m-header-name">
                     <h1 class="header-name liquid-glass">Rigal Geoffrey</h1>
-                    <button type="button" class="setting liquid-glass" aria-label="Réglages" aria-controls="mobile-settings" aria-expanded="false"><img src="img/setting.svg" alt=""></button>
+                    <button type="button" class="setting liquid-glass" data-i18n-label="settings" aria-label="Réglages" aria-controls="mobile-settings" aria-expanded="false"><img src="img/setting.svg" alt=""></button>
                 </div>
                 <div class="m-header-settings liquid-glass" id="mobile-settings" hidden>
-                    <button type="button" class="theme-toggle liquid-glass" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
-                    <button type="button" class="bg-change liquid-glass" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
-                    <button type="button" class="trad liquid-glass" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
+                    <button type="button" class="theme-toggle liquid-glass" data-i18n-label="theme" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
+                    <button type="button" class="bg-change liquid-glass" data-i18n-label="background" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
+                    <button type="button" class="trad liquid-glass" data-i18n-label="switchLanguage" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
                 </div>
             </div>
             <p class="header-datetime liquid-glass"></p>
@@ -52,7 +53,7 @@
         </div>
 
         <footer class="m-footer-links">
-            <button type="button" aria-controls="info-dialog" data-dialog-view="stage" class="liquid-glass">Stage</button>
+            <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage" class="liquid-glass">Stage</button>
             <button type="button" aria-controls="info-dialog" data-dialog-view="contact" class="liquid-glass">Contact</button>
             <button type="button" aria-controls="cv-dialog" class="liquid-glass">CV</button>
         </footer>
@@ -62,15 +63,17 @@
                 <div class="search-bar">
                     <p class="content-url">www.informations.com</p>
                 </div>
-                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+                <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
             </div>
             <div class="dialog-content">
                 <h1 id="dialog-title"></h1>
                 <div data-dialog-panel="stage" class="dialog-paragraph" hidden>
-                    <p>Je suis disponible du <strong>5 avril au 10 juin 2027</strong>. Je cherche idéalement dans le <strong>Gers</strong>, sur <strong>Limoges</strong> ou ses alentours, et dans le <strong>sud ouest de l’Île-de-France</strong> (à environ 45 km maximum de Guyancourt).</p>
-                    <p>Je suis en deuxième année de BUT Informatique à l’IUT du Limousin, à Limoges. J’aime le développement et l’électronique. Dans mes projets personnels, je développe une application de télémétrie en temps réel en Python et j’ai réalisé un boîtier de commandes pour le simracing avec un Arduino.</p>
+                    <p data-language="fr">Je suis disponible du <strong>5 avril au 10 juin 2027</strong>. Je cherche idéalement dans le <strong>Gers</strong>, sur <strong>Limoges</strong> ou ses alentours, et dans le <strong>sud ouest de l’Île-de-France</strong> (à environ 45 km maximum de Guyancourt).</p>
+                    <p data-language="fr">Je suis en deuxième année de BUT Informatique à l’IUT du Limousin, à Limoges. J’aime le développement et l’électronique. Dans mes projets personnels, je développe une application de télémétrie en temps réel en Python et j’ai réalisé un boîtier de commandes pour le simracing avec un Arduino.</p>
 
-                    <h2 style="text-align: center; margin-top: 7%;">Contacts</h2>
+                    <p data-language="en" hidden>I am available from <strong>5 April to 10 June 2027</strong>. My preferred locations are <strong>the Gers</strong>, <strong>Limoges</strong> and the surrounding area, or <strong>south-western Île-de-France</strong> (within about 45 km of Guyancourt).</p>
+                    <p data-language="en" hidden>I’m a second-year computer science student at the IUT du Limousin in Limoges. I enjoy software development and electronics. My personal projects include a real-time telemetry application in Python and an Arduino control box I built for sim racing.</p>
+                    <h2 data-i18n="contacts" style="text-align: center; margin-top: 7%;">Contacts</h2>
                 </div>
                 <div class="dialog-contact" data-dialog-panel="stage contact" hidden>
                     <ul class="contact-list">
@@ -88,11 +91,11 @@
                 <div class="search-bar">
                     <p class="content-url"></p>
                 </div>
-                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+                <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
             </div>
             <div class="project-content">
                 <div class="content-header">
-                    <p class="content-title" id="project-dialog-title">Veuillez choisir un projet</p>
+                    <p class="content-title" id="project-dialog-title" data-i18n="chooseProject">Veuillez choisir un projet</p>
                     <h4 class="content-date"></h4>
                 </div>
 
@@ -121,20 +124,20 @@
 
 
                 <div class="content-carrousel">
-                    <button type="button" class="prev" aria-label="Image précédente"><span class="arrow" aria-hidden="true"></span></button>
+                    <button type="button" class="prev" data-i18n-label="previous" aria-label="Image précédente"><span class="arrow" aria-hidden="true"></span></button>
                     <img class="content-image" src="" alt="">
-                    <button type="button" class="next" aria-label="Image suivante"><span class="arrow" aria-hidden="true"></span></button>
-                    <p>Glissez pour changer d'image</p>
+                    <button type="button" class="next" data-i18n-label="next" aria-label="Image suivante"><span class="arrow" aria-hidden="true"></span></button>
+                    <p data-i18n="swipe">Glissez pour changer d'image</p>
                 </div>
             </div>
         </dialog>
 
-        <dialog class="cv-dialog" id="cv-dialog" aria-label="CV de Geoffrey Rigal">
+        <dialog class="cv-dialog" id="cv-dialog" data-i18n-label="cv" aria-label="CV de Geoffrey Rigal">
             <div class="dialog-header">
                 <div class="search-bar">
                     <p>C://geoffreyrigal/desktop/cv.pdf</p>
                 </div>
-                <button type="button" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+                <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
             </div>
             <embed src="content/CV_Rigal_Geoffrey.pdf" type="application/pdf" title="CV de Geoffrey Rigal">
         </dialog>

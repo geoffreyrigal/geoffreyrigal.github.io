@@ -2,6 +2,7 @@
     {
         "category": "Personnel",
         "logo": "/img/icon/lmu.jpeg",
+        "id": "pitwall-lmu",
         "title_menu": "PitWallLMU",
         "title": "Projet personnel - PitWallLMU",
         "date": "Juillet 2025 - Actuellement",
@@ -17,6 +18,7 @@
     {
         "category": "Personnel",
         "logo": "/img/icon/portfolio.jpeg",
+        "id": "portfolio",
         "title_menu": "Portfolio",
         "title": "Projet personnel - Portfolio",
         "date": "Octobre 2026",
@@ -32,6 +34,7 @@
     {
         "category": "Personnel",
         "logo": "/img/icon/buttonbox.jpeg",
+        "id": "buttonbox",
         "title_menu": "ButtonBox",
         "title": "Projet personnel - ButtonBox",
         "date": "Octobre 2025 - Mai 2026",
@@ -47,6 +50,7 @@
     {
         "category": "Personnel",
         "logo": "/img/icon/ambiantledstrip.jpeg",
+        "id": "ambiant-led-strip",
         "title_menu": "AmbiantLedStrip",
         "title": "Projet personnel - AmbiantLedStrip",
         "date": "2023",
@@ -62,6 +66,7 @@
     {
         "category": "Scolaire",
         "logo": "/img/icon/sutom.jpeg",
+        "id": "sutom",
         "title_menu": "Sutom",
         "title": "Projet étudiant - Sutom",
         "date": "Septembre 2025 - Janvier 2026",
@@ -77,6 +82,7 @@
     {
         "category": "Scolaire",
         "logo": "/img/icon/saoe.jpeg",
+        "id": "saoe",
         "title_menu": "SAOE",
         "title": "Projet étudiant - SAOE",
         "date": "Septembre 2026 - Juin 2027",

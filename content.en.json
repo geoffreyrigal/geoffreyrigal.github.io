@@ -1,0 +1,51 @@
+{
+    "pitwall-lmu": {
+        "title": "Personal project – PitWallLMU",
+        "date": "July 2025 – present",
+        "alt_img": "PitWallLMU project screenshots",
+        "usage": "When I played Le Mans Ultimate, looking at tyre temperatures or the remaining race time meant taking my eyes off the track. I would spin, lock up a wheel or crash. Working out race strategy while driving led to mistakes too.\nI decided to let my teammates handle that part. PitWallLMU collects telemetry, including values the driver cannot see, calculates additional figures where needed and sends them to teammates in the same room or on the other side of the world.",
+        "description": "I started with pyRfactor2SharedMemory, a shared memory reader designed for rFactor2, the game on which Le Mans Ultimate is based. Some values are missing or inaccurate, but it may be possible to derive them from other readings.\nMy Python program processes the readings and makes them available through a Flask API. The host can expose it at their public IP address by forwarding the port configured in the program on their router.\nA remote teammate opens the site at [public IP address]:[port]. A JavaScript client then retrieves the data from the API.\nMy original design sends the data over HTTPS. On a slow connection, its overhead can limit throughput, delay readings or even cause a crash. I plan to rewrite the transmission layer in Rust and use UDP to reduce that overhead."
+    },
+    "portfolio": {
+        "title": "Personal project – Portfolio",
+        "date": "October 2026",
+        "alt_img": "Sketch of the layout and structure of this portfolio",
+        "usage": "While preparing my CV, I wanted somewhere to show the projects I had worked on. That became the site you are reading now.",
+        "description": "I started by sketching the layout in Paint, then built the page structure in HTML and styled it with CSS.\nI used a JSON file to describe each project, including its title, languages, technologies and screenshots. In the first version, JavaScript listened for clicks in the left-hand menu to decide which project to display. It gave me a chance to learn the basics of a language I had barely used before.\nKeeping the content in a separate file lets me add a project simply by editing the JSON. In that respect, the design follows the open/closed principle from SOLID.\nI hosted the site on GitHub Pages using a repository named [GitHub username].github.io with index.html as the entry point. The original design did not look quite how I had imagined, so I intend to keep improving it.",
+        "techno": [
+            "GitHub",
+            "GitHub Pages hosting"
+        ]
+    },
+    "buttonbox": {
+        "title": "Personal project – ButtonBox",
+        "date": "October 2025 – May 2026",
+        "alt_img": "Front and rear views of the sim racing button box",
+        "usage": "I wanted to adjust car settings while driving, just as drivers do with the controls in a GT3 car or a Hypercar. A good button box costs close to €150, so I decided to build one myself.",
+        "description": "I drew up a parts list: six push-buttons, five two-position switches, one ON/OFF/ON switch, five rotary selectors with knobs and a large Engine Start button, mostly because I liked how it looked.\nAfter ordering the parts, I compared Arduino and ESP boards. I chose the Arduino Leonardo for its input pins and because a computer can recognise it as a game controller. I still needed an MCP23017 expander to connect all the inputs.\nWhile the parts were on their way, I modelled the enclosure in Fusion 360 using the components’ dimensions and the existing mounting holes on my rig. I printed it on an Elegoo Neptune 3 Pro, adjusting the settings in Cura to balance strength and filament use.\nI soldered the controls to the Leonardo and the expander. Since the board has only two ground pins, I wired the components to a common ground using the orange Wago connectors visible in the photos.\nFinally, I programmed the Arduino and tested the controls in-game. The box worked for several months, until a curious kitten got to the wiring. For version two, I would enclose the entire cable run."
+    },
+    "ambiant-led-strip": {
+        "title": "Personal project – AmbiantLedStrip",
+        "date": "2023",
+        "alt_img": "",
+        "usage": "I had a Wi-Fi RGB LED strip in my room and wanted it to match what was on screen when I watched a film or series.",
+        "description": "The first step was figuring out how to talk to the strip. Unlike Philips or Govee lights, mine had no API I could use directly from Python. I installed a desktop controller, changed the colour and used Wireshark to inspect the messages and identify the packet format the strip expected.\nI reproduced the message in Python with the socket module. I used arp -a to match the device’s MAC address and manufacturer to a local IP address. The Wireshark capture gave me the port. With the destination and packet format in hand, I could set the red, green and blue channels: three zeros turned the lights off, and three values of 255 produced white.\nThe next challenge was choosing a colour from the screen. The LEDs are not individually addressable, so the whole strip has to share one colour even when the picture contains many. I used PyAutoGUI to take screenshots and NumPy to read their pixels.\nMy first version counted exact RGB values and picked the most common one. Imagine a small bright orange boat on a blue sea. Many slightly different blues split the sea’s votes, while the boat’s uniform orange wins. The strip turns orange even though most of the picture is blue.\nI then sampled a few hundred evenly spaced pixels. This reduced the work but introduced a loss of precision. My proposed improvement is to keep the sampling grid, group similar colours into ranges and average the winning group. Indigo, navy and midnight blue would then count towards the same blue group, giving the strip a colour closer to the scene."
+    },
+    "sutom": {
+        "title": "Student project – Sutom",
+        "date": "September 2025 – January 2026",
+        "alt_img": "Screenshots of the Sutom word game",
+        "usage": "This was a paired assignment in my first year of the Computer Science BUT at the IUT du Limousin. We built a word game inspired by the French TV show Motus and by Wordle.",
+        "description": "We started by reviewing the requirements and deciding what we needed for a playable first version. File handling and scoring could wait until the game itself worked.\nI focused mainly on the algorithm that compares a guess against the secret word and identifies letters in the right place, letters in the wrong place and letters that do not appear in the word.\nOnce we had a playable game, we added a score and a leaderboard saved between sessions. The maximum score depends on the word length and drops by 20% with each attempt. We connected the supplied word list so the program could choose a word at random, then made the menus clearer and easier to read.\nWe had given too little thought to the structure of the program. Some functions grew so long that we struggled to implement a few of the requested details. My teammate had less experience in this area, and I enjoyed talking through the code and explaining ideas from our classes.",
+        "techno": [
+            "None"
+        ]
+    },
+    "saoe": {
+        "title": "Student project – SAOE",
+        "date": "September 2026 – June 2027",
+        "alt_img": "Preview of the SAOE exam seating application",
+        "usage": "SAOE stands for Système d’Affectation Optimisée des Étudiant(e)s, a system for assigning students to exam seats. It is the main team project of my second year at the IUT du Limousin. Teachers spend considerable time arranging students to discourage cheating and meet individual equipment needs. Our web application lets them model classrooms, import cohorts and generate an optimised seating plan for an exam.",
+        "description": "We analysed the client’s needs and defined a minimum viable product so we could get an end-to-end version working early. A test data generator produced mock rooms and students while we worked on storage and file imports. We use Git, with each team member developing features on a separate branch before merging.\nThe frontend and backend are separate. The backend uses Java 21 and Spring Boot. Each classroom has a number of rows and columns. A seat has coordinates and a type: standard, equipped with a power socket or unavailable. Our first model created a seat object for every grid cell, even empty aisles. We changed it to store only actual seats and their coordinates. This reduced both the size of the database and the number of cells the solver had to consider.\nTimefold Solver handles the seating problem. It tests assignments using a HardSoftScore and seeks a plan with no penalties. Two students cannot share a seat, nobody can occupy an unavailable seat and a student who needs a socket must be assigned one. Students in the same group cannot sit side by side or directly in front of one another. We compare row and column offsets, allowing diagonal neighbours. We test each rule separately with JUnit 5 and Timefold’s ConstraintVerifier.\nOnce we had validated that logic, we replaced our test data with Spring Data JPA and Hibernate, using H2 for development and PostgreSQL for production. REST controllers validate a room before saving it: dimensions must be between 1 and 100, coordinates must be unique and there must be at least one usable seat. The frontend exchanges JSON with the backend asynchronously through a Vite proxy.\nI have developed much of the user interface. We chose the University of Limoges visual identity and colours so that teachers would recognise the environment. I designed the management interface and a room creation dialog. Users enter a name and dimensions, see the grid update live, then configure each cell in a second step.\nThe project introduced me to dynamic rendering with React and TypeScript. I also learned Tailwind CSS, which made the interface styling easier to read and maintain. Development continues through the end of the academic year. Planned features include CSV student imports, seating plan history and authentication."
+    }
+}

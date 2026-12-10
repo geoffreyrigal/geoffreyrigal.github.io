@@ -1,9 +1,12 @@
-async function charge_file() {
-    const answer = await fetch("content.json");
-    const text = await answer.json();
-    return text;
+async function loadJSON(path) {
+    const answer = await fetch(path);
+    if (!answer.ok) throw new Error(`Could not load ${path}: ${answer.status}`);
+    return answer.json();
 }
 
+let selectedProject = null;
+let englishProjects = {};
+let infoView = "stage";
 let currentImages = [];
 let currentImageIndex = 0;
 let currentAlt = "";
@@ -48,7 +51,7 @@ function updateCarrouselDisplay(content) {
             const dot = document.createElement("button");
             dot.className = "carrousel-dot" + (idx === currentImageIndex ? " active" : "");
             dot.type = "button";
-            dot.setAttribute("aria-label", `Afficher l'image ${idx + 1}`);
+            dot.setAttribute("aria-label", `${translate("slide")} ${idx + 1}`);
             dot.addEventListener("click", () => {
                 currentImageIndex = idx;
                 updateCarrouselDisplay(content);
@@ -112,23 +115,25 @@ function initCarrousel(content) {
     });
 }
 
-async function inject_project(content, project) {
-    content.querySelector(".content-title").textContent = project.title;
+function inject_project(content, original, imageIndex = 0) {
+    const project = document.documentElement.lang === "en"
+        ? { ...original, ...englishProjects[original.id] }
+        : original;
     content.querySelector(".content-title").textContent = project.title;
     content.querySelector(".content-date").textContent = project.date;
-    content.querySelector(".content-language-title").textContent = "Langage utilisé(s) : ";
+    content.querySelector(".content-language-title").textContent = translate("languages");
     content.querySelector(".content-language").textContent = project.languages.join(", ");
-    content.querySelector(".content-techno-title").textContent = "Technologies utilisé(s) : ";
+    content.querySelector(".content-techno-title").textContent = translate("technologies");
     content.querySelector(".content-techno").textContent = project.techno.join(", ");
-    content.querySelector(".content-usage-title").textContent = "Role du projet";
+    content.querySelector(".content-usage-title").textContent = translate("purpose");
     content.querySelector(".content-usage").textContent = project.usage;
-    content.querySelector(".content-description-title").textContent = "Description du projet";
+    content.querySelector(".content-description-title").textContent = translate("description");
     content.querySelector(".content-description").textContent = project.description;
 
     const repoTitle = content.querySelector(".content-repo-title");
     const repoLink = content.querySelector(".content-repo");
     if (project.repo) {
-        repoTitle.textContent = "Dépot Github : ";
+        repoTitle.textContent = translate("repository");
         repoLink.href = project.repo;
         repoLink.textContent = project.repo;
     } else {
@@ -145,22 +150,23 @@ async function inject_project(content, project) {
         currentImages = [];
     }
 
-    currentImageIndex = 0;
-    currentAlt = project.alt_img || project.title || "Image du projet";
+    currentImageIndex = imageIndex;
+    currentAlt = project.alt_img || project.title || translate("projectImage");
     updateCarrouselDisplay(content);
 }
 
 const headerDateTime = document.querySelector(".header-datetime");
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long" });
-const timeFormat = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-
+let clockTimer;
 function updateHeaderDateTime() {
+    if (!headerDateTime) return;
+    const locale = document.documentElement.lang === "en" ? "en-GB" : "fr-FR";
     const now = new Date();
-    headerDateTime.textContent = dateFormat.format(now) + " - " + timeFormat.format(now);
-    setTimeout(updateHeaderDateTime, 60000 - now.getTime() % 60000);
+    const date = now.toLocaleDateString(locale, { day: "2-digit", month: "long" });
+    const time = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    headerDateTime.textContent = date + " - " + time;
+    clearTimeout(clockTimer);
+    clockTimer = setTimeout(updateHeaderDateTime, 60000 - now.getTime() % 60000);
 }
-
-if (headerDateTime) updateHeaderDateTime();
 
 const root = document.documentElement;
 const settingsPanel = document.getElementById("mobile-settings");
@@ -225,7 +231,7 @@ function buildMenu(taskBar, projects, selectProject) {
         button.className = "tsk-bar-item";
         button.dataset.project = project.title_menu;
         button.title = project.title_menu;
-        button.setAttribute("aria-label", `Ouvrir le projet ${project.title_menu}`);
+        button.setAttribute("aria-label", `${translate("openProject")} ${project.title_menu}`);
         button.setAttribute("aria-controls", "project-dialog");
 
         const imgLogo = document.createElement("img");
@@ -244,7 +250,7 @@ function buildMobileMenu(menuApps, projects, selectProject) {
         button.type = "button";
         button.className = "app";
         button.title = project.title_menu;
-        button.setAttribute("aria-label", `Ouvrir le projet ${project.title_menu}`);
+        button.setAttribute("aria-label", `${translate("openProject")} ${project.title_menu}`);
         button.setAttribute("aria-controls", "project-dialog");
 
         const imgLogo = document.createElement("img");
@@ -261,13 +267,21 @@ function buildMobileMenu(menuApps, projects, selectProject) {
 }
 
 async function main(projectDialog) {
-    const projects = await charge_file();
+    const [projects, translations] = await Promise.all([
+        loadJSON("content.json"),
+        loadJSON("content.en.json").catch(error => {
+            console.warn(error);
+            return {};
+        })
+    ]);
+    englishProjects = translations;
     const content = projectDialog.querySelector(".project-content");
 
     initCarrousel(content);
     updateCarrouselDisplay(content);
 
     function showProject(project) {
+        selectedProject = project;
         projectDialog.querySelector(".content-url").textContent = project.url;
         inject_project(content, project);
         projectDialog.scrollTop = 0;
@@ -301,12 +315,8 @@ async function main(projectDialog) {
 const infoDialog = document.getElementById("info-dialog");
 
 function openInfoDialog(view) {
-    const titles = {
-        stage: "Je recherche un stage en développement informatique",
-        contact: "Contacts"
-    };
-
-    infoDialog.querySelector("#dialog-title").textContent = titles[view];
+    infoView = view;
+    infoDialog.querySelector("#dialog-title").textContent = translate(view === "stage" ? "internshipTitle" : "contacts");
     infoDialog.querySelectorAll("[data-dialog-panel]").forEach((panel) => {
         panel.hidden = !panel.dataset.dialogPanel.split(" ").includes(view);
     });
@@ -342,6 +352,43 @@ if (cvDialog) {
 }
 
 const projectDialog = document.getElementById("project-dialog");
+function applyLanguage(language) {
+    root.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = translate(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-label]").forEach(element => {
+        element.setAttribute("aria-label", translate(element.dataset.i18nLabel));
+    });
+    document.querySelectorAll("[data-language]").forEach(element => {
+        element.hidden = element.dataset.language !== language;
+    });
+    document.querySelectorAll(".trad").forEach(button => {
+        button.title = translate("switchLanguage");
+    });
+    document.querySelectorAll('button[aria-controls="project-dialog"]').forEach(button => {
+        button.setAttribute("aria-label", translate("openProject") + " " + button.title);
+    });
+    infoDialog.querySelector("#dialog-title").textContent = translate(infoView === "stage" ? "internshipTitle" : "contacts");
+    const pdf = cvDialog.querySelector("embed");
+    pdf.title = translate("cv");
+    const source = language === "en" ? "content/CV_Rigal_Geoffrey_EN.pdf" : "content/CV_Rigal_Geoffrey.pdf";
+    if (pdf.getAttribute("src") !== source) pdf.src = source;
+    if (selectedProject) {
+        inject_project(projectDialog.querySelector(".project-content"), selectedProject, currentImageIndex);
+    }
+    updateHeaderDateTime();
+}
+
+document.querySelectorAll(".trad").forEach(button => {
+    button.addEventListener("click", () => {
+        const language = root.lang === "fr" ? "en" : "fr";
+        localStorage.setItem("language", language);
+        applyLanguage(language);
+    });
+});
+
+applyLanguage(localStorage.getItem("language") === "en" ? "en" : "fr");
 if (projectDialog) {
     main(projectDialog);
 }

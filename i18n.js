@@ -1,0 +1,28 @@
+// Each entry pairs the original French label with its English translation.
+const messages = {
+    internship: ["Stage", "Internship"],
+    internshipTitle: ["Je recherche un stage en développement informatique", "I’m looking for a software development internship"],
+    contacts: ["Contacts", "Contact details"],
+    settings: ["Réglages", "Settings"],
+    theme: ["Changer de thème", "Change theme"],
+    background: ["Changer de fond d’écran", "Change wallpaper"],
+    switchLanguage: ["Switch to English", "Passer en français"],
+    close: ["Fermer", "Close"],
+    cv: ["CV de Geoffrey Rigal", "Geoffrey Rigal’s CV"],
+    chooseProject: ["Veuillez choisir un projet", "Choose a project"],
+    openProject: ["Ouvrir le projet", "Open project"],
+    languages: ["Langages utilisés", "Languages used"],
+    technologies: ["Technologies utilisées", "Technologies used"],
+    purpose: ["Rôle du projet", "Project purpose"],
+    description: ["Description du projet", "Project description"],
+    repository: ["Dépôt GitHub", "GitHub repository"],
+    previous: ["Image précédente", "Previous image"],
+    next: ["Image suivante", "Next image"],
+    slide: ["Afficher l’image", "Show image"],
+    projectImage: ["Image du projet", "Project image"],
+    swipe: ["Glissez pour changer d’image", "Swipe to change image"]
+};
+
+function translate(key) {
+    return messages[key][document.documentElement.lang === "en" ? 1 : 0];
+}
