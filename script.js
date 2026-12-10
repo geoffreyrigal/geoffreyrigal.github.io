@@ -196,6 +196,7 @@ const bgList = [
     ["sand_day", "sand_night"],
     ["dune_day", "dune_night"],
     ["wave_day", "wave_night"],
+    ["fuji_day", "fuji_night"],
     ["ts_day", "ts_night"]
 ];
 const rootStyle = document.documentElement.style;
@@ -204,7 +205,6 @@ let index = 0;
 function changeBackground() {
     const light = 'url("/img/bg/' + bgList[index][0] + '.jpg")';
     const dark = 'url("/img/bg/' + bgList[index][1] + '.jpg")';
-    console.log(light, dark)
     rootStyle.setProperty("--bg-light", light);
     rootStyle.setProperty("--bg-dark", dark);
     index += 1;

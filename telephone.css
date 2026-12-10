@@ -45,6 +45,7 @@ body {
     padding: 0.5rem 0;
 }
 .m-header {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 4rem;
     align-items: stretch;
@@ -64,6 +65,7 @@ body {
 
 .m-header-settings:not([hidden]) {
     position: absolute;
+    z-index: 1;
     grid-area: 1 / 2 / 2 / 3;
     top: calc(100% + 0.25rem);
     inset-inline: 0;
