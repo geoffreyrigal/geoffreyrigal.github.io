@@ -31,18 +31,8 @@ button.liquid-glass {
     background: rgba(255, 255, 255, 0);
 }
 
-.project-menu.liquid-glass {
-    border-radius: 25px;
-}
-
-.project-menu.liquid-glass > .project-info {
-    background-color: transparent;
-}
-
-.project-content.liquid-glass {
-    border-radius: 25px;
-    backdrop-filter: blur(16px);
-    background: var(--content-glass-bg);
+:root[data-theme] .m-header-settings.liquid-glass {
+    background-color: rgb(10 14 22 / 75%);
 }
 
 .tsk-bar.liquid-glass {

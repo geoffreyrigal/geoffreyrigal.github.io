@@ -1,0 +1,197 @@
+:root {
+    color-scheme: light;
+
+    --app-text-color: white;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --app-text-color: white;
+
+    .m-apps img {
+        filter: grayscale(100%);
+    }
+}
+
+
+/* Navigation ordinateur masquée */
+
+.tsk-bar,
+.pc-header {
+    display: none;
+}
+
+/* En-tête et réglages */
+
+body {
+    margin-block-start: 10px;
+    row-gap: 3rem;
+}
+
+.m-header-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.header-datetime {
+    margin-block: 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    padding: 0.5rem 0;
+}
+.m-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    align-items: stretch;
+    gap: 0.5rem;
+}
+
+.m-header-name {
+    display: contents;
+}
+
+.m-header button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: auto;
+}
+
+.m-header-settings:not([hidden]) {
+    position: absolute;
+    grid-area: 1 / 2 / 2 / 3;
+    top: calc(100% + 0.25rem);
+    inset-inline: 0;
+    display: grid;
+    gap: 0.15rem;
+    grid-auto-rows: minmax(2.75rem, auto);
+    padding: 1rem 0.25rem 1rem 0.25rem;
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+/* Applications */
+
+.m-apps {
+    --taille: clamp(5rem, 6vw, 7rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, var(--taille));
+    justify-content: center;
+    gap: 1rem;
+    color: var(--app-text-color);
+}
+
+.m-apps img {
+    --zoom: 1.5rem;
+    width: var(--taille);
+    height: var(--taille);
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.m-apps .app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    gap: 0.25rem;
+}
+
+.m-apps .app span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-weight: 500;
+}
+
+
+/* Pied de page */
+
+.m-footer-links {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 10px;
+    padding: 0.5rem 1rem;
+    gap: 0.25rem;
+}
+
+.m-footer-links button {
+    vertical-align: middle;
+    width: 9.5rem;
+    height: 3.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: width 0.4s ease;
+    border-radius: 25px;
+}
+
+/* Dialogues et fiches projet */
+
+dialog[open] {
+    inset: 0 0 auto;
+    margin: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.dialog-header .search-bar {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.content-header {
+    flex-direction: column;
+    padding-bottom: 1rem;
+}
+
+.content-title {
+    font-size: 1.5rem;
+}
+
+/* Carrousel */
+
+.content-carrousel {
+    gap: 0.5rem;
+}
+
+.content-carrousel > button.prev,
+.content-carrousel > button.next {
+    display: none !important;
+}
+
+.content-image {
+    max-width: calc(100% - 6rem);
+    touch-action: pan-y;
+}
+
+.content-carrousel p {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: -0.2rem;
+    margin-bottom: -0.5rem;
+}

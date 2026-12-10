@@ -150,24 +150,48 @@ async function inject_project(content, project) {
     updateCarrouselDisplay(content);
 }
 
+const headerDateTime = document.querySelector(".header-datetime");
+const dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "long" });
+const timeFormat = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+function updateHeaderDateTime() {
+    const now = new Date();
+    headerDateTime.textContent = dateFormat.format(now) + " - " + timeFormat.format(now);
+    setTimeout(updateHeaderDateTime, 60000 - now.getTime() % 60000);
+}
+
+if (headerDateTime) updateHeaderDateTime();
+
 const root = document.documentElement;
-const imgTheme = document.querySelector(".theme-img");
+const settingsPanel = document.getElementById("mobile-settings");
+const settingsButton = document.querySelector('[aria-controls="mobile-settings"]');
+
+settingsButton.addEventListener("click", () => {
+    settingsPanel.hidden = !settingsPanel.hidden;
+    settingsButton.setAttribute("aria-expanded", String(!settingsPanel.hidden));
+});
+const themeIcons = document.querySelectorAll(".theme-toggle img");
 
 function applyTheme(theme) {
     root.dataset.theme = theme;
-    imgTheme.src = theme === "dark" ? "img/sun.svg" : "img/moon.svg";
+    themeIcons.forEach(icon => {
+        icon.src = theme === "dark" ? "img/sun.svg" : "img/moon.svg";
+    });
 }
 
 const saved = localStorage.getItem("theme");
 applyTheme(saved ?? "light");
 
-document.querySelector(".theme-toggle").addEventListener("click", () => {
+function toggleTheme() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
     localStorage.setItem("theme", next);
+}
+
+document.querySelectorAll(".theme-toggle").forEach(button => {
+    button.addEventListener("click", toggleTheme);
 });
 
-const imageButton = document.querySelector(".bg-change");
 const bgList = [
     ["sand_day", "sand_night"],
     ["dune_day", "dune_night"],
@@ -176,8 +200,8 @@ const bgList = [
 ];
 const rootStyle = document.documentElement.style;
 
-index = 0;
-imageButton?.addEventListener("click", () => {
+let index = 0;
+function changeBackground() {
     const light = 'url("/img/bg/' + bgList[index][0] + '.jpg")';
     const dark = 'url("/img/bg/' + bgList[index][1] + '.jpg")';
     console.log(light, dark)
@@ -187,6 +211,10 @@ imageButton?.addEventListener("click", () => {
     if (index >= bgList.length) {
         index = 0;
     }
+}
+
+document.querySelectorAll(".bg-change").forEach(button => {
+    button.addEventListener("click", changeBackground);
 });
 
 // Ajoute une icône cliquable à la barre pour chaque projet.
@@ -207,6 +235,28 @@ function buildMenu(taskBar, projects, selectProject) {
         button.appendChild(imgLogo);
         button.addEventListener("click", () => selectProject(project));
         taskBar.appendChild(button);
+    });
+}
+
+function buildMobileMenu(menuApps, projects, selectProject) {
+    projects.forEach((project) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "app";
+        button.title = project.title_menu;
+        button.setAttribute("aria-label", `Ouvrir le projet ${project.title_menu}`);
+        button.setAttribute("aria-controls", "project-dialog");
+
+        const imgLogo = document.createElement("img");
+        imgLogo.src = project.logo;
+        imgLogo.alt = "";
+
+        const appName = document.createElement("span");
+        appName.textContent = project.title_menu;
+
+        button.append(imgLogo, appName);
+        button.addEventListener("click", () => selectProject(project));
+        menuApps.appendChild(button);
     });
 }
 
@@ -239,8 +289,12 @@ async function main(projectDialog) {
     });
 
     const taskBar = document.querySelector(".tsk-bar");
+    const menuApps = document.querySelector(".m-apps");
     if (taskBar) {
         buildMenu(taskBar, projects, showProject);
+    }
+    if (menuApps) {
+        buildMobileMenu(menuApps, projects, showProject);
     }
 }
 
@@ -281,9 +335,10 @@ if (infoDialog) {
 }
 
 const cvDialog = document.getElementById("cv-dialog");
-const cvButton = document.querySelector('[aria-controls="cv-dialog"]');
-if (cvDialog && cvButton) {
-    cvButton.addEventListener("click", () => cvDialog.showModal());
+if (cvDialog) {
+    document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
+        button.addEventListener("click", () => cvDialog.showModal());
+    });
 }
 
 const projectDialog = document.getElementById("project-dialog");

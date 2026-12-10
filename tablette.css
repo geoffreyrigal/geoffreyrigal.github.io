@@ -1,0 +1,12 @@
+.header-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.content-carrousel > button.prev,
+.content-carrousel > button.next {
+    display: none !important;
+}
