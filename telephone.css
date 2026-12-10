@@ -56,6 +56,10 @@ body {
     display: contents;
 }
 
+.header-name {
+    font-size: 23px;
+}
+
 .m-header button {
     display: grid;
     place-items: center;
@@ -169,6 +173,24 @@ dialog[open] {
 .content-header {
     flex-direction: column;
     padding-bottom: 1rem;
+}
+
+.content-date {
+    text-align: center;
+}
+
+.project-metadata {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+}
+
+.project-metadata + .project-metadata {
+    margin-top: 0.75rem;
+}
+
+.project-metadata > * {
+    margin: 0;
 }
 
 .content-title {
