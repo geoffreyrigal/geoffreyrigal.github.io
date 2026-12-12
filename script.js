@@ -4,6 +4,29 @@ async function loadJSON(path) {
     return answer.json();
 }
 
+async function loadWeather({ latitude, longitude }) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code`;
+    try {
+        console.log(await loadJSON(url));
+    } catch (error) {
+        console.warn("Météo indisponible", error);
+    }
+}
+
+function loadLimogesWeather() {
+    return loadWeather({ latitude: 45.8336, longitude: 1.2611 });
+}
+
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+        position => loadWeather(position.coords),
+        loadLimogesWeather,
+        { timeout: 8000 }
+    );
+} else {
+    loadLimogesWeather();
+}
+
 let selectedProject = null;
 let englishProjects = {};
 let infoView = "stage";

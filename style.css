@@ -494,6 +494,60 @@ button {
 }
 
 /* ==========================================================
+   Desktop
+   ========================================================== */
+
+.main-desktop {
+    display: flex;
+    justify-content: space-around;
+    flex-grow: 1;
+    gap: 2rem;
+    margin: 3% 20% 10% 20%;
+}
+
+.weather-box {
+    padding: 1.5rem;
+    flex: 2;
+    border-radius: 20px;
+    background-color: rgb(48, 101, 185);
+    text-align: center;
+}
+
+.note-box {
+    padding: 1.5rem;
+    flex: 2;
+    border-radius: 20px;
+    background-color: rgba(238, 238, 238, 0.97);
+}
+
+.note-box h2 {
+    color: rgb(229, 187, 16);
+    font-size: 30px;
+}
+
+.ferrari-box {
+    flex: 1;
+    align-self: stretch;
+    container-type: size;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+}
+
+.ferrari-box img {
+    /* La rotation échange les axes du cadre. */
+    width: 100cqh;
+    height: 100cqw;
+    object-fit: contain;
+    transform: rotate(90deg);
+}
+
+.bottom-bar {
+    width: 100%;
+    padding: 15% 1rem;
+}
+
+/* ==========================================================
    MENU Icons
    ========================================================== */
 
