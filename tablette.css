@@ -18,7 +18,8 @@
 /* Navigation ordinateur masquée */
 
 .tsk-bar,
-.pc-header {
+.pc-header,
+.main-desktop {
     display: none;
 }
 
