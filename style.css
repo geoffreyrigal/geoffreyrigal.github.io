@@ -628,7 +628,7 @@ button {
     flex: 2;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 0.5rem;
 }
 
 .note-box {
@@ -693,7 +693,7 @@ button {
 .datetime-box h3 {
     text-align: center;
     color: rgb(240, 240, 240);
-    font-size: 40px;
+    font-size: 45px;
     margin: 0;
 }
 
