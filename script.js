@@ -291,6 +291,10 @@ function applyTheme(theme) {
     themeIcons.forEach(icon => {
         icon.src = theme === "dark" ? "img/sun.svg" : "img/moon.svg";
     });
+    // Images avec une version claire et une version sombre (data-light / data-dark).
+    document.querySelectorAll("img[data-dark]").forEach(img => {
+        img.src = theme === "dark" ? img.dataset.dark : img.dataset.light;
+    });
 }
 
 // Bascule entre les deux thèmes et mémorise le choix.
