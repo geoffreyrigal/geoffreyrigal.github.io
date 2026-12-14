@@ -12,6 +12,11 @@
 
     --btn-text: #ffffff;
 
+    /* Desktop */
+    --desktop-text-color: white;
+    --bg-datetime: rgb(101, 141, 179);
+    --bg-note: rgb(233, 228, 214);
+
     /* Dialogues */
     --dialog-bg: #ffffff;
     --dialog-text: #000000;
@@ -56,6 +61,11 @@
     --border: transparent;
 
     --btn-text: #ffffff;
+
+    /* Desktop */
+    --desktop-text-color: white;
+    --bg-datetime: rgb(94, 94, 94);
+    --bg-note: rgb(48, 46, 40);
 
     /* Dialogues */
     --dialog-bg: #070707;
@@ -502,27 +512,155 @@ button {
     justify-content: space-around;
     flex-grow: 1;
     gap: 2rem;
-    margin: 3% 20% 10% 20%;
+    margin: 0% 20% 10% 20%;
+    color: var(--desktop-text-color);
 }
 
 .weather-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
     padding: 1.5rem;
+    padding-top: 4rem;
     flex: 2;
+    min-width: 0;
     border-radius: 20px;
-    background-color: rgb(48, 101, 185);
+    background: linear-gradient(#354a79, #868fb4);
     text-align: center;
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
+}
+
+.weather-box-summary h2,
+.weather-box-summary p {
+    margin: 0;
+}
+
+.weather-box-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+}
+
+.weather-city {
+    font-size: 30px;
+}
+
+.weather-current, .weather-minmax {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.weather-current
+{
+    font-size: 25px;
+}
+
+.weather-box-hourly, .weather-box-daily {
+    background-color: rgba(129, 129, 129, 0.164);
+    padding: 1rem;
+    border-radius: 15px;
+}
+
+.weather-box-hourly {
+    display: flex;
+    justify-content: space-between;
+    gap: 0rem;
+}
+
+/* Une colonne par heure (créée par injectWeather) : toutes ont la même largeur. */
+.weather-box-hourly-element {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.weather-box-hourly-element p {
+    margin: 0;
+}
+
+/* L'icône prend la largeur de sa colonne, sans dépasser 48px. */
+.weather-hourly-icon {
+    width: 100%;
+    max-width: 40px;
+    height: auto;
+}
+
+/* Les jours s'empilent en colonne. */
+.weather-box-daily {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+/* Chaque jour est une ligne de 4 colonnes égales (jour, icône, min, max)
+   qui occupe toute la largeur : les colonnes restent alignées d'un jour à l'autre. */
+.weather-box-daily-element {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+}
+
+.weather-box-daily-element p {
+    margin: 0;
+}
+
+.weather-box-daily-element img {
+    width: 100%;
+    max-width: 32px;
+    height: auto;
+}
+
+.note-datetime-box {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
 .note-box {
-    padding: 1.5rem;
     flex: 2;
+    padding: 1.5rem;
     border-radius: 20px;
-    background-color: rgba(238, 238, 238, 0.97);
+    background-color: var(--bg-note);
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
 }
 
 .note-box h2 {
     color: rgb(229, 187, 16);
     font-size: 30px;
+}
+
+.datetime-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background-color: var(--bg-datetime);
+    white-space: pre-line; 
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
+}
+
+.datetime-box h2 {
+    text-align: center;
+    color: rgba(204, 204, 204);
+    font-size: 30px;
+    margin: 0;
+}
+
+.datetime-box h3 {
+    text-align: center;
+    color: rgb(240, 240, 240);
+    font-size: 40px;
+    margin: 0;
 }
 
 .ferrari-box {
@@ -532,6 +670,7 @@ button {
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
 }
 
 .ferrari-box img {
