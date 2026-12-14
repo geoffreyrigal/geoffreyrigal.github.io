@@ -9,9 +9,6 @@
 
     --app-text-color: white;
 
-    .m-apps img {
-        filter: grayscale(100%);
-    }
 }
 
 
