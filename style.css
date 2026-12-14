@@ -16,6 +16,10 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(101, 141, 179);
     --bg-note: rgb(233, 228, 214);
+    --note-title: rgb(229, 187, 16);
+    --note-item-title: #969696;
+    --note-item-text: #373737;
+    --note-item-bg: rgb(240, 240, 240);
 
     /* Dialogues */
     --dialog-bg: #ffffff;
@@ -66,6 +70,10 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(94, 94, 94);
     --bg-note: rgb(48, 46, 40);
+    --note-title: rgb(229, 187, 16);
+    --note-item-title: #888888;
+    --note-item-text: #e5e5e5;
+    --note-item-bg: rgb(67, 65, 62);
 
     /* Dialogues */
     --dialog-bg: #070707;
@@ -625,15 +633,41 @@ button {
 
 .note-box {
     flex: 2;
-    padding: 1.5rem;
+    padding: 1rem;
     border-radius: 20px;
     background-color: var(--bg-note);
     box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
 }
 
 .note-box h2 {
-    color: rgb(229, 187, 16);
+    color: var(--note-title);
     font-size: 30px;
+    margin-left: 2rem;
+}
+
+.note-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.one-note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: var(--note-item-bg);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+}
+
+.one-note h3 {
+    margin: 0;
+    color: var(--note-item-title);
+}
+
+.one-note p {
+    margin: 0;
+    color: var(--note-item-text);
 }
 
 .datetime-box {

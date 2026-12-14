@@ -71,7 +71,7 @@ function injectWeather(city, wd) {
     const todayMin = box.querySelector(".weather-min");
 
     cityName.textContent = city;
-    currentTemperature.textContent = wd.cTemperature + "°C";
+    currentTemperature.textContent = wd.cTemperature + "°C\u00A0\u00A0|";
     currentLabel.textContent = wd.cWeatherCode[1];
     todayMax.textContent = "Max: " + wd.tdTemperatureMax + "°C";
     todayMin.textContent = "Min: " + wd.tdTemperatureMin + "°C";
