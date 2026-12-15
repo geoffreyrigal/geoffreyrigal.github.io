@@ -4,7 +4,7 @@
 
 const root = document.documentElement;
 const rootStyle = root.style;
-const headerDateTime = document.querySelector(".header-datetime");
+const headerDateTimes = document.querySelectorAll(".header-datetime");
 const widgetDate = document.querySelector(".widget-date");
 const widgetTime = document.querySelector(".widget-time");
 const themeIcons = document.querySelectorAll(".theme-toggle img");
@@ -12,6 +12,7 @@ const settingsPanel = document.getElementById("mobile-settings");
 const settingsButton = document.querySelector('[aria-controls="mobile-settings"]');
 const infoDialog = document.getElementById("info-dialog");
 const cvDialog = document.getElementById("cv-dialog");
+const widgetDialog = document.getElementById("widget-dialog");
 const projectDialog = document.getElementById("project-dialog");
 
 
@@ -19,22 +20,21 @@ const projectDialog = document.getElementById("project-dialog");
 // 2. État de l'application
 // ============================================================
 
-let selectedProject = null;   // Projet actuellement affiché dans le dialogue
-let englishProjects = {};     // Traductions anglaises des projets, indexées par id
-let infoView = "stage";       // Vue du dialogue d'infos : "stage" ou "contact"
-let currentImages = [];       // Images du projet affiché
-let currentImageIndex = 0;    // Index de l'image visible dans le carrousel
-let currentAlt = "";          // Texte alternatif des images du carrousel
-let clockTimer;               // Minuteur de l'horloge de l'en-tête
-let bgIndex = 0;              // Prochaine paire de fonds d'écran à appliquer
-let lastWeather = null;       // Dernière météo affichée, pour la retraduire
+let selectedProject = null;
+let englishProjects = {};
+let infoView = "stage";
+let currentImages = [];
+let currentImageIndex = 0;
+let currentAlt = "";
+let clockTimer;
+let bgIndex = 0;
+let lastWeather = null;
 
 
 // ============================================================
 // 3. Utilitaires
 // ============================================================
 
-// Télécharge un fichier JSON et lève une erreur si la réponse HTTP n'est pas OK.
 async function loadJSON(path) {
     const answer = await fetch(path);
     if (!answer.ok) throw new Error(`Could not load ${path}: ${answer.status}`);
@@ -56,55 +56,46 @@ async function getCity(latitude, longitude) {
     return "Paris"
 }
 
-// Remplit le widget météo.
 function injectWeather(city, wd) {
     const box = document.querySelector(".weather-box");
     if (!box) return;
     lastWeather = { city, wd };
     const english = root.lang === "en";
 
-    // Fond du widget : celui du temps actuel ([4]) le jour, BG_NIGHT la nuit
     box.style.background = wd.cIsDay ? wd.cWeatherCode[4] : BG_NIGHT;
 
-    // --- Résumé : ville, temps actuel, min et max du jour ---
     const cityName = box.querySelector(".weather-city");
     const currentTemperature = box.querySelector(".weather-current-temperature");
     const currentLabel = box.querySelector(".weather-current-label");
     const todayMax = box.querySelector(".weather-max");
     const todayMin = box.querySelector(".weather-min");
 
-    cityName.removeAttribute("data-i18n"); // la ville remplace le texte de chargement
+    cityName.removeAttribute("data-i18n");
     cityName.textContent = city;
     currentTemperature.textContent = wd.cTemperature + "°C\u00A0\u00A0|";
     currentLabel.textContent = weatherLabel(wd.cWeatherCode);
     todayMax.textContent = "Max: " + wd.tdTemperatureMax + "°C";
     todayMin.textContent = "Min: " + wd.tdTemperatureMin + "°C";
 
-    // --- Prévisions heure par heure ---
-    // Une colonne est créée pour chaque heure renvoyée par l'API (forecast_hours).
     const hourlyBox = box.querySelector(".weather-box-hourly");
-    hourlyBox.replaceChildren(); // vide le conteneur avant de le remplir
+    hourlyBox.replaceChildren();
 
     wd.hTime.forEach((time, i) => {
-        // Création des éléments d'une colonne
         const boxElem = document.createElement("div");
         const hourElem = document.createElement("p");
         const iconElem = document.createElement("img");
         const tempElem = document.createElement("p");
 
-        // Classes utilisées par le CSS
         boxElem.className = "weather-box-hourly-element";
         hourElem.className = "weather-hourly-hour";
         iconElem.className = "weather-hourly-icon";
         tempElem.className = "weather-hourly-temperature";
 
-        // Contenu
         hourElem.textContent = english ? time + ":00" : time + "h";
-        iconElem.src = "img/meteocons/" + wd.hWeatherCode[i][2]; // [2] = icône de jour
-        iconElem.alt = weatherLabel(wd.hWeatherCode[i]);          // libellé dans la langue courante
+        iconElem.src = "img/meteocons/" + wd.hWeatherCode[i][2];
+        iconElem.alt = weatherLabel(wd.hWeatherCode[i]);
         tempElem.textContent = Math.round(wd.hTemperature[i]) + "°";
 
-        // Assemblage : les trois éléments dans la colonne, la colonne dans le conteneur
         boxElem.append(hourElem, iconElem, tempElem);
         hourlyBox.appendChild(boxElem);
     });
@@ -136,8 +127,6 @@ function injectWeather(city, wd) {
     });
 }
 
-// Interroge Open-Meteo pour la température et le code météo actuels.
-// Le résultat n'est pour l'instant affiché que dans la console.
 async function loadWeather({ latitude, longitude }) {
     const openMeteoLink = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}`
 
@@ -147,9 +136,7 @@ async function loadWeather({ latitude, longitude }) {
         const dLink = `&daily=weather_code,temperature_2m_min,temperature_2m_max&timezone=auto`
         const weatherDataRaw = await loadJSON(openMeteoLink + cLink + hLink + dLink);
 
-        console.log(weatherDataRaw);
         const weatherData = getWeatherData(weatherDataRaw);
-        console.log(weatherData);
         const city = await getCity(latitude, longitude);
         
         injectWeather(city, weatherData);
@@ -158,13 +145,10 @@ async function loadWeather({ latitude, longitude }) {
     }
 }
 
-// Solution de repli : la météo de Limoges.
 function loadLimogesWeather() {
     return loadWeather({ latitude: 45.8336, longitude: 1.2611 });
 }
 
-// Transforme les dates d'Open-Meteo ("2026-12-12T19:00") en heures (19).
-// Le suffixe ("19h" ou "19:00") est ajouté à l'affichage selon la langue.
 function extractHours(tab) {
     const newtab = [];
     for (let i = 0; i < tab.length; i++) {
@@ -173,11 +157,9 @@ function extractHours(tab) {
     return newtab;
 }
 
-// Noms courts des jours, getDay() : 0 = dimanche.
 const DAYS_FR = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 const DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-// Transforme les dates d'Open-Meteo ("2026-12-12") en numéros de jour (0 à 6).
 function extractDays(tab) {
     const newtab = [];
     for (let i = 0; i < tab.length; i++) {
@@ -186,7 +168,6 @@ function extractDays(tab) {
     return newtab;
 }
 
-// Fonds du widget météo (dégradés CSS)
 const BG_BLUE       = "linear-gradient(#354a79, #868fb4)"; 
 const BG_BLUE_DARK  = "linear-gradient(#354a79, #868fb4)"; 
 const BG_BLUE_GREY  = "linear-gradient(#354a79, #868fb4)"; 
@@ -194,8 +175,6 @@ const BG_GREY_LIGHT = "linear-gradient(#566586, #828692)";
 const BG_GREY_DARK  = "linear-gradient(#353f55, #5a5d66)"; 
 const BG_NIGHT      = "linear-gradient(#0a0c0f, #1c1c1d)"; 
 
-// Correspondance des weather_code d'Open-Meteo :
-// [weather_code, libellé, icône de jour, icône de nuit, fond du widget (de jour)]
 const weatherCodes = [
     [0,  "Ensoleillé",               "clear-day.svg",              "clear-night.svg",              BG_BLUE],
     [1,  "Peu nuageux",              "mostly-clear-day.svg",       "mostly-clear-night.svg",       BG_BLUE],
@@ -227,14 +206,11 @@ const weatherCodes = [
     [99, "Orage avec forte grêle",   "thunderstorms-day-hail.svg", "thunderstorms-night-hail.svg", BG_GREY_DARK]
 ];
 
-// Renvoie la ligne de weatherCodes qui correspond au code.
-// Si le code est inconnu, renvoie une ligne par défaut.
 function findWeatherCode(code) {
     const line = weatherCodes.find(entry => entry[0] === code);
     return line ?? [code, "Inconnu", "not-available.svg", "not-available.svg", BG_BLUE];
 }
 
-// Libellés anglais des weather_code (les libellés français sont dans weatherCodes).
 const weatherLabelsEn = {
     0: "Sunny", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast",
     45: "Fog", 48: "Freezing fog",
@@ -248,7 +224,6 @@ const weatherLabelsEn = {
     95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with heavy hail"
 };
 
-// Renvoie le libellé d'une ligne de weatherCodes dans la langue courante.
 function weatherLabel(entry) {
     if (root.lang !== "en") return entry[1];
     return weatherLabelsEn[entry[0]] ?? "Unknown";
@@ -261,7 +236,7 @@ function getWeatherData(w) {
     return {
         cTemperature: c.temperature_2m,
         cWeatherCode: findWeatherCode(c.weather_code),
-        cIsDay: c.is_day, // 1 le jour, 0 la nuit
+        cIsDay: c.is_day,
         tdTemperatureMax: w.daily.temperature_2m_max[0],
         tdTemperatureMin: w.daily.temperature_2m_min[0],
         hTemperature: h.temperature_2m,
@@ -274,7 +249,6 @@ function getWeatherData(w) {
     }
 }
 
-// Utilise la position du visiteur s'il l'accepte, sinon celle de Limoges.
 function initWeather() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -292,14 +266,12 @@ function initWeather() {
 // 5. Horloge
 // ============================================================
 
-// Affiche la date et l'heure dans la langue courante, puis se reprogramme
-// pour le début de la minute suivante.
 function updateDateTime() {
     const locale = root.lang === "en" ? "en-GB" : "fr-FR";
     const now = new Date();
     const date = now.toLocaleDateString(locale, { day: "2-digit", month: "long" });
     const time = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-    headerDateTime.textContent = date + " - " + time;
+    headerDateTimes.forEach(element => element.textContent = date + " - " + time);
     const weekday = now.toLocaleDateString(locale, { weekday: "long" });
     widgetDate.textContent = weekday.charAt(0).toUpperCase() + weekday.slice(1) + "\n" + date;
     widgetTime.textContent = time;
@@ -312,19 +284,16 @@ function updateDateTime() {
 // 6. Thème clair / sombre
 // ============================================================
 
-// Applique le thème sur <html data-theme> et met à jour l'icône des boutons.
 function applyTheme(theme) {
     root.dataset.theme = theme;
     themeIcons.forEach(icon => {
         icon.src = theme === "dark" ? "img/sun.svg" : "img/moon.svg";
     });
-    // Images avec une version claire et une version sombre (data-light / data-dark).
     document.querySelectorAll("img[data-dark]").forEach(img => {
         img.src = theme === "dark" ? img.dataset.dark : img.dataset.light;
     });
 }
 
-// Bascule entre les deux thèmes et mémorise le choix.
 function toggleTheme() {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
@@ -336,7 +305,6 @@ function toggleTheme() {
 // 7. Fonds d'écran
 // ============================================================
 
-// Chaque paire contient le fond du thème clair puis celui du thème sombre.
 const bgList = [
     ["sand_day", "sand_night"],
     ["dune_day", "dune_night"],
@@ -345,7 +313,6 @@ const bgList = [
     ["ts_day", "ts_night"]
 ];
 
-// Applique la paire suivante via les variables CSS, puis revient au début après la dernière.
 function changeBackground() {
     const light = 'url("/img/bg/' + bgList[bgIndex][0] + '.jpg")';
     const dark = 'url("/img/bg/' + bgList[bgIndex][1] + '.jpg")';
@@ -359,7 +326,6 @@ function changeBackground() {
 // 8. Réglages mobiles
 // ============================================================
 
-// Ouvre ou ferme le panneau de réglages de l'en-tête mobile.
 function toggleSettingsPanel() {
     settingsPanel.hidden = !settingsPanel.hidden;
     settingsButton.setAttribute("aria-expanded", String(!settingsPanel.hidden));
@@ -370,7 +336,6 @@ function toggleSettingsPanel() {
 // 9. Carrousel d'images
 // ============================================================
 
-// Affiche l'image d'index donné, en bouclant aux extrémités.
 function showImage(content, newIndex) {
     const total = currentImages.length;
     currentImageIndex = (newIndex + total) % total;
@@ -385,12 +350,10 @@ function showNextImage(content) {
     if (currentImages.length > 1) showImage(content, currentImageIndex + 1);
 }
 
-// Met à jour l'image, les flèches et les points selon l'état courant.
 function updateCarrouselDisplay(content) {
     const carrousel = content.querySelector(".content-carrousel");
     if (!carrousel) return;
 
-    // Aucun visuel : on masque tout le carrousel.
     if (currentImages.length === 0) {
         carrousel.style.display = "none";
         return;
@@ -407,7 +370,6 @@ function updateCarrouselDisplay(content) {
 
     let indicators = carrousel.querySelector(".carrousel-indicators");
 
-    // Une seule image : pas besoin de navigation.
     if (currentImages.length <= 1) {
         if (prevBtn) prevBtn.style.display = "none";
         if (nextBtn) nextBtn.style.display = "none";
@@ -418,7 +380,6 @@ function updateCarrouselDisplay(content) {
     if (prevBtn) prevBtn.style.display = "flex";
     if (nextBtn) nextBtn.style.display = "flex";
 
-    // Crée le conteneur des points au premier affichage.
     if (!indicators) {
         indicators = document.createElement("div");
         indicators.className = "carrousel-indicators";
@@ -427,7 +388,6 @@ function updateCarrouselDisplay(content) {
     indicators.style.display = "flex";
     indicators.innerHTML = "";
 
-    // Un point cliquable par image ; celui de l'image visible est actif.
     currentImages.forEach((_, idx) => {
         const dot = document.createElement("button");
         dot.className = "carrousel-dot" + (idx === currentImageIndex ? " active" : "");
@@ -438,7 +398,6 @@ function updateCarrouselDisplay(content) {
     });
 }
 
-// Branche les commandes du carrousel : boutons, glissement tactile et flèches du clavier.
 function initCarrousel(content) {
     const prevBtn = content.querySelector(".content-carrousel .prev");
     const nextBtn = content.querySelector(".content-carrousel .next");
@@ -447,7 +406,6 @@ function initCarrousel(content) {
     prevBtn?.addEventListener("click", () => showPreviousImage(content));
     nextBtn?.addEventListener("click", () => showNextImage(content));
 
-    // Glissement : un déplacement horizontal d'au moins 50 px change d'image.
     let startX = 0;
     image.addEventListener("touchstart", (e) => {
         startX = e.changedTouches[0].clientX;
@@ -460,7 +418,6 @@ function initCarrousel(content) {
         else showPreviousImage(content);
     }, { passive: true });
 
-    // Clavier : ← et → changent d'image.
     document.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") showPreviousImage(content);
         else if (e.key === "ArrowRight") showNextImage(content);
@@ -472,10 +429,7 @@ function initCarrousel(content) {
 // 10. Fiche projet
 // ============================================================
 
-// Remplit le dialogue avec les données du projet, en anglais si besoin.
-// imageIndex permet de garder l'image visible lors d'un changement de langue.
 function injectProject(content, original, imageIndex = 0) {
-    // En anglais, les champs traduits remplacent ceux du projet d'origine.
     const project = root.lang === "en"
         ? { ...original, ...englishProjects[original.id] }
         : original;
@@ -491,7 +445,6 @@ function injectProject(content, original, imageIndex = 0) {
     content.querySelector(".content-description-title").textContent = translate("description");
     content.querySelector(".content-description").textContent = project.description;
 
-    // Lien vers le dépôt GitHub, masqué si le projet n'en a pas.
     const repoTitle = content.querySelector(".content-repo-title");
     const repoLink = content.querySelector(".content-repo");
     if (project.repo) {
@@ -504,7 +457,6 @@ function injectProject(content, original, imageIndex = 0) {
         repoLink.textContent = "";
     }
 
-    // link_img accepte un tableau, une chaîne seule ou rien.
     if (Array.isArray(project.link_img)) {
         currentImages = project.link_img;
     } else if (typeof project.link_img === "string" && project.link_img.trim() !== "") {
@@ -523,7 +475,6 @@ function injectProject(content, original, imageIndex = 0) {
 // 11. Menus des projets (dock et grille mobile)
 // ============================================================
 
-// Crée le bouton d'un projet avec son logo ; il ouvre la fiche au clic.
 function createProjectButton(project, className, selectProject) {
     const button = document.createElement("button");
     button.type = "button";
@@ -541,8 +492,6 @@ function createProjectButton(project, className, selectProject) {
     return button;
 }
 
-// Dock (ordinateur et tablette) : une icône par projet.
-// data-project sert à placer le point sous l'icône du projet ouvert.
 function buildMenu(taskBar, projects, selectProject) {
     projects.forEach((project) => {
         const button = createProjectButton(project, "tsk-bar-item", selectProject);
@@ -551,7 +500,6 @@ function buildMenu(taskBar, projects, selectProject) {
     });
 }
 
-// Grille mobile : une icône et son nom par projet.
 function buildMobileMenu(menuApps, projects, selectProject) {
     projects.forEach((project) => {
         const button = createProjectButton(project, "app", selectProject);
@@ -562,14 +510,113 @@ function buildMobileMenu(menuApps, projects, selectProject) {
     });
 }
 
+const SHOWN_TECHNOS = {
+    "React 19": "React",
+    "Spring Boot": "Spring Boot",
+    "Tailwind CSS": "Tailwind CSS",
+    "Vite": "Vite",
+    "Fusion360": "Fusion 360"
+};
+
+const SKILLS_WITHOUT_PROJECT = {
+    "Réseau": ["SAÉ Réseau"]
+};
+
+const SKILL_LEVELS = {
+    "HTML/CSS": 3,
+    "Python": 3,
+    "JavaScript": 2,
+    "C++": 1,
+    "Java": 1,
+    "Rust": 1,
+    "SQL": 2,
+    "TypeScript": 2,
+    "Fusion 360": 1,
+    "React": 2,
+    "Tailwind CSS": 3,
+    "Vite": 2,
+    "Réseau": 2
+};
+
+function groupProjectsBy(projects, getSkills) {
+    const skills = {};
+    projects.forEach((project) => {
+        getSkills(project).forEach((skill) => {
+            if (!skills[skill]) skills[skill] = [];
+            skills[skill].push(project);
+        });
+    });
+    const names = Object.keys(skills).sort((a, b) =>
+        skills[b].length - skills[a].length || a.localeCompare(b)
+    );
+    return names.map((name) => [name, skills[name]]);
+}
+
+function buildSkillsTable(table, projects, selectProject) {
+    const languages = groupProjectsBy(projects, (project) => project.languages);
+    const technos = groupProjectsBy(projects, (project) =>
+        project.techno.filter((techno) => techno in SHOWN_TECHNOS).map((techno) => SHOWN_TECHNOS[techno])
+    );
+    const others = Object.entries(SKILLS_WITHOUT_PROJECT);
+
+    table.replaceChildren();
+    const body = document.createElement("tbody");
+
+    [...languages, ...technos, ...others].forEach(([name, skillProjects]) => {
+        const row = document.createElement("tr");
+
+        const skillCell = document.createElement("th");
+        skillCell.scope = "row";
+        skillCell.textContent = name;
+
+        const projectsCell = document.createElement("td");
+        const projectsList = document.createElement("div");
+        projectsList.className = "skill-projects";
+        skillProjects.forEach((project) => {
+            if (typeof project === "string") {
+                const label = document.createElement("span");
+                label.className = "skill-project skill-project-static";
+                label.textContent = project;
+                projectsList.appendChild(label);
+                return;
+            }
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "skill-project";
+            button.textContent = project.title_menu;
+            button.addEventListener("click", () => selectProject(project));
+            projectsList.appendChild(button);
+        });
+        projectsCell.appendChild(projectsList);
+
+        const level = Math.min(Math.max(SKILL_LEVELS[name] ?? skillProjects.length, 1), 3);
+        const levelCell = document.createElement("td");
+        levelCell.className = "skill-level";
+        const stars = document.createElement("div");
+        stars.className = "skill-stars";
+        stars.setAttribute("role", "img");
+        stars.setAttribute("aria-label", `Niveau ${level} sur 3`);
+        for (let i = 0; i < level; i++) {
+            const star = document.createElement("span");
+            star.textContent = "★";
+            star.setAttribute("aria-hidden", "true");
+            stars.appendChild(star);
+        }
+        levelCell.appendChild(stars);
+
+        row.append(skillCell, levelCell, projectsCell);
+        body.appendChild(row);
+    });
+
+    table.appendChild(body);
+}
+
 
 // ============================================================
 // 12. Chargement des projets
 // ============================================================
 
-// Charge les projets et leurs traductions, prépare le carrousel et construit les menus.
 async function initProjects(projectDialog) {
-    // Les traductions sont facultatives : en cas d'échec, le site reste en français.
     const [projects, translations] = await Promise.all([
         loadJSON("content.json"),
         loadJSON("content.en.json").catch(error => {
@@ -583,7 +630,6 @@ async function initProjects(projectDialog) {
     initCarrousel(content);
     updateCarrouselDisplay(content);
 
-    // Ouvre la fiche d'un projet et place le point sous son icône dans le dock.
     function showProject(project) {
         selectedProject = project;
         projectDialog.querySelector(".content-url").textContent = project.url;
@@ -595,12 +641,10 @@ async function initProjects(projectDialog) {
         });
     }
 
-    // Retire le point du dock à la fermeture de la fiche.
     projectDialog.addEventListener("close", () => {
         document.querySelector(".tsk-bar button.has-point")?.classList.remove("has-point");
     });
 
-    // Boutons ajoutés à la main dans le HTML avec data-dialog-project="NomDuProjet".
     document.querySelectorAll("[data-dialog-project]").forEach((button) => {
         const project = projects.find((entry) => entry.title_menu === button.dataset.dialogProject);
         if (project) {
@@ -612,15 +656,16 @@ async function initProjects(projectDialog) {
     const menuApps = document.querySelector(".m-apps");
     if (taskBar) buildMenu(taskBar, projects, showProject);
     if (menuApps) buildMobileMenu(menuApps, projects, showProject);
+
+    const skillsTable = document.querySelector(".competence-box table");
+    if (skillsTable) buildSkillsTable(skillsTable, projects, showProject);
 }
 
 
 // ============================================================
-// 13. Dialogues stage / contact et CV
+// 13. Dialogues stage / contact / CV / Widget
 // ============================================================
 
-// Ouvre le dialogue d'infos sur la vue demandée ("stage" ou "contact").
-// Un panneau est visible si sa liste data-dialog-panel contient cette vue.
 function openInfoDialog(view) {
     infoView = view;
     infoDialog.querySelector("#dialog-title").textContent = translate(view === "stage" ? "internshipTitle" : "contacts");
@@ -631,8 +676,6 @@ function openInfoDialog(view) {
     infoDialog.showModal();
 }
 
-// Branche les boutons Stage / Contact et ouvre l'annonce de stage automatiquement :
-// à la première visite de la session, ou si l'URL contient ?stage.
 function initInfoDialog() {
     document.querySelectorAll("[data-dialog-view]").forEach(button => {
         button.addEventListener("click", () => openInfoDialog(button.dataset.dialogView));
@@ -642,7 +685,6 @@ function initInfoDialog() {
     const stageRequested = url.searchParams.has("stage");
     const stageShown = sessionStorage.getItem("stage-dialog-shown");
 
-    // Retire ?stage de l'URL sans recharger la page.
     if (stageRequested) {
         url.searchParams.delete("stage");
         history.replaceState(history.state, "", url);
@@ -654,23 +696,34 @@ function initInfoDialog() {
     }
 }
 
-// Branche les boutons CV.
 function initCvDialog() {
     document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
         button.addEventListener("click", () => cvDialog.showModal());
     });
 }
 
+function initWidgetDialog() {
+    document.querySelectorAll('[aria-controls="widget-dialog"]').forEach(button => {
+        button.addEventListener("click", () => widgetDialog.showModal());
+    });
+}
+
+function initWidgetSettings() {
+    document.querySelectorAll(".widget-dialog-selection input[type='checkbox']").forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+            const widget = document.querySelector("." + checkbox.value);
+            if (widget) widget.hidden = !checkbox.checked;
+        });
+    });
+}
 
 // ============================================================
 // 14. Traduction
 // ============================================================
 
-// Applique la langue ("fr" ou "en") à toute la page.
 function applyLanguage(language) {
     root.lang = language;
 
-    // Textes et libellés d'accessibilité marqués dans le HTML.
     document.querySelectorAll("[data-i18n]").forEach(element => {
         element.textContent = translate(element.dataset.i18n);
     });
@@ -678,12 +731,10 @@ function applyLanguage(language) {
         element.setAttribute("aria-label", translate(element.dataset.i18nLabel));
     });
 
-    // Paragraphes rédigés dans les deux langues : on n'affiche que la bonne version.
     document.querySelectorAll("[data-language]").forEach(element => {
         element.hidden = element.dataset.language !== language;
     });
 
-    // Éléments générés ou à libellé composé.
     document.querySelectorAll(".trad").forEach(button => {
         button.title = translate("switchLanguage");
     });
@@ -692,24 +743,20 @@ function applyLanguage(language) {
     });
     infoDialog.querySelector("#dialog-title").textContent = translate(infoView === "stage" ? "internshipTitle" : "contacts");
 
-    // CV dans la bonne langue (rechargé seulement si le fichier change).
     const pdf = cvDialog.querySelector("embed");
     pdf.title = translate("cv");
     const source = language === "en" ? "content/CV_Rigal_Geoffrey_EN.pdf" : "content/CV_Rigal_Geoffrey.pdf";
     if (pdf.getAttribute("src") !== source) pdf.src = source;
 
-    // Retraduit la fiche ouverte en gardant l'image visible.
     if (selectedProject) {
         injectProject(projectDialog.querySelector(".project-content"), selectedProject, currentImageIndex);
     }
 
-    // Retraduit le widget météo s'il est déjà rempli.
     if (lastWeather) injectWeather(lastWeather.city, lastWeather.wd);
 
     updateDateTime();
 }
 
-// Passe d'une langue à l'autre et mémorise le choix.
 function toggleLanguage() {
     const language = root.lang === "fr" ? "en" : "fr";
     localStorage.setItem("language", language);
@@ -736,12 +783,13 @@ document.querySelectorAll(".bg-change").forEach(button => {
 
 if (infoDialog) initInfoDialog();
 if (cvDialog) initCvDialog();
+if (widgetDialog) initWidgetDialog();
+if (widgetDialog) initWidgetSettings();
 
 document.querySelectorAll(".trad").forEach(button => {
     button.addEventListener("click", toggleLanguage);
 });
 
-// applyLanguage démarre aussi l'horloge de l'en-tête.
 applyLanguage(localStorage.getItem("language") === "en" ? "en" : "fr");
 
 if (projectDialog) initProjects(projectDialog);
@@ -751,15 +799,11 @@ if (projectDialog) initProjects(projectDialog);
 // Widgets fixes (ordinateur)
 // ============================================================
 
-// Calcule le facteur d'échelle pour que les widgets gardent les proportions
-// de l'écran de référence (voir « WIDGETS FIXES » à la fin de style.css).
-// Pour revenir en arrière : supprimer cette section et ce bloc CSS.
 
 function updateDesktopScale() {
     const style = getComputedStyle(document.documentElement);
     const refW = parseFloat(style.getPropertyValue("--ref-w")) || window.innerWidth;
     const refH = parseFloat(style.getPropertyValue("--ref-h")) || window.innerHeight;
-    // On prend le plus petit rapport pour que tout tienne dans la fenêtre.
     const scale = Math.min(window.innerWidth / refW, window.innerHeight / refH);
     document.documentElement.style.setProperty("--desktop-scale", scale);
 }

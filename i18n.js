@@ -23,9 +23,17 @@ const messages = {
     swipe: ["Glissez pour changer d’image", "Swipe to change image"],
     weatherLoading: ["Chargement des données météo", "Loading weather data"],
     noteWelcome: ["Bienvenue sur mon portfolio !", "Welcome to my portfolio!"],
-    noteFeatures: ["Fonctionnalités", "Features"]
+    noteFeatures: ["Fonctionnalités", "Features"],
+    widget: ["Gestion des widgets", "Widget settings"]
 };
 
+// Renvoie le texte de la clé dans la langue de la page.
+// Si la clé n'existe pas, renvoie la clé elle-même et prévient dans la console,
+// au lieu de provoquer une erreur qui bloquerait tout le reste du site.
 function translate(key) {
+    if (!messages[key]) {
+        console.warn(`Traduction manquante dans i18n.js : "${key}"`);
+        return key;
+    }
     return messages[key][document.documentElement.lang === "en" ? 1 : 0];
 }

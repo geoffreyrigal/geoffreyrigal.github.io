@@ -16,11 +16,13 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(101, 141, 179);
     --bg-note: rgb(233, 228, 214);
-    --bg-competence: #b5dffa;
+    --bg-competence: rgb(255 255 255 / 30%); /* verre dépoli : le fond d'écran se devine, flouté */
     --note-title: rgb(229, 187, 16);
     --note-item-title: #969696;
-    --note-item-text: #373737;
+    --note-item-text: #181717;
     --note-item-bg: rgb(240, 240, 240);
+    --color-title-competence: #1b1b1b;
+    --color-star-competence: #8A6A00; /* doré foncé : reste visible sur le verre clair */
 
     /* Dialogues */
     --dialog-bg: #ffffff;
@@ -71,11 +73,13 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(94, 94, 94);
     --bg-note: rgb(48, 46, 40);
-    --bg-competence: rgb(38, 44, 48);
+    --bg-competence: rgba(38, 44, 48, 0.5);
     --note-title: rgb(229, 187, 16);
     --note-item-title: #888888;
     --note-item-text: #e5e5e5;
     --note-item-bg: rgb(67, 65, 62);
+    --color-title-competence: #868686;
+    --color-star-competence: #e9e9e9;
 
     /* Dialogues */
     --dialog-bg: #070707;
@@ -395,6 +399,48 @@ dialog .contact-list img {
     background-color: var(--dot-active-bg);
     border-color: var(--dot-active-border);
     transform: scale(1.3);
+}
+
+
+/****************************/
+/*  Dialog Widget  */
+/****************************/
+
+/* Un élément avec l'attribut hidden est toujours masqué, même s'il a un display: flex ou grid. */
+[hidden] {
+    display: none !important;
+}
+
+/* Dialogue des widgets : en haut à gauche, à 5 % des bords (au lieu d'être centré). */
+.widget-dialog {
+    inset: 5% auto auto 5%; /* haut, droite, bas, gauche : seuls le haut et la gauche sont fixés */
+    margin: 0;              /* annule le margin: auto du navigateur, qui centre les dialogues */
+}
+
+.widget-dialog .dialog-header {
+    padding-left: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;          /* centre verticalement le titre et le bouton */
+}
+
+.widget-dialog .dialog-header h3 {
+    margin: 0;                    /* retire la marge par défaut du titre */
+}
+
+.widget-dialog .dialog-header button {
+    align-self: center;           /* annule le « start » de place-self pour ce bouton */
+}
+
+.widget-dialog-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.widget-dialog label {
+    font-size: 20px;
 }
 
 /****************************/
@@ -759,7 +805,7 @@ button {
     margin: 0;
 }
 
-.ferrari-box {
+.picture-box {
     flex: 2;
     display: flex;
     flex-direction: column;
@@ -773,7 +819,7 @@ button {
     box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
 }
 
-.ferrari-box img {
+.picture-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -786,12 +832,101 @@ button {
     padding: 1.5rem;
     border-radius: 20px;
     background-color: var(--bg-competence);
+    -webkit-backdrop-filter: blur(24px) saturate(140%); /* floute le fond d'écran derrière le widget */
+    backdrop-filter: blur(24px) saturate(140%);
     box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;      /* sécurité : si la liste devient trop longue, elle défile dans le widget */
+    scrollbar-width: none; /* sans barre de défilement visible */
 }
 
 .competence-box h2 {
     font-size: 45px;
-    color: #1b1b1b;
+    color: var(--color-title-competence);
+}
+
+/* Tableau des compétences : le langage à gauche, les projets à droite. */
+.competence-box table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-content);
+    font-size: 24px; /* tailles pensées pour l'écran de référence, comme les autres widgets */
+}
+
+.competence-box tr + tr {
+    border-top: 1px solid rgb(0 0 0 / 12%); /* séparateur entre les lignes */
+}
+
+.competence-box th,
+.competence-box td {
+    padding: 8px 6px;
+    vertical-align: middle;
+}
+
+.competence-box th {
+    width: 35%;
+    white-space: nowrap; /* « Tailwind CSS » reste sur une ligne */
+    text-align: left;
+    font-weight: 600;
+    border-right: 1px solid rgb(0 0 0 / 12%); /* séparateur vertical entre les deux colonnes */
+}
+
+.competence-box td {
+    padding-left: 18px; /* espace entre le séparateur vertical et les projets */
+}
+
+/* Colonne du milieu : les étoiles de niveau, empilées verticalement.
+   Le trait de gauche est celui de la colonne des compétences ; celui de droite sépare les étoiles des projets. */
+.competence-box td.skill-level {
+    width: 1%;              /* la colonne prend juste la largeur d'une étoile */
+    padding: 4px 12px;
+    border-right: 1px solid rgb(0 0 0 / 12%);
+}
+
+.skill-stars {
+    display: flex;
+    flex-direction: column; /* une étoile sous l'autre */
+    align-items: center;
+    color: var(--color-star-competence);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.skill-projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px; /* 6px entre deux lignes, 40px entre deux projets */
+}
+
+.skill-project {
+    width: auto;
+    height: auto;
+    white-space: nowrap;
+    padding: 2px 0;
+    border: 0;
+    background: none; /* pas de fond : le projet s'affiche comme du texte */
+    color: inherit;
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Projet pas encore dans le portfolio : texte simple, non cliquable. */
+.skill-project-static {
+    cursor: default;
+    opacity: 0.7;
+}
+
+/* Sans fond, le soulignement au survol montre que le projet est cliquable. */
+button.skill-project:hover,
+button.skill-project:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+:root[data-theme="dark"] .competence-box tr + tr,
+:root[data-theme="dark"] .competence-box th,
+:root[data-theme="dark"] .competence-box td.skill-level {
+    border-color: rgb(255 255 255 / 12%);
 }
 
 .bottom-bar {
@@ -903,5 +1038,24 @@ button.tsk-bar-item {
         box-sizing: border-box;
         transform: translateX(-50%) scale(var(--desktop-scale, 1));
         transform-origin: top center;
+    }
+
+    /* Widgets centrés, quel que soit le nombre affiché (cases du dialogue Widgets),
+       et jamais plus larges que --widget-max-w. Avec les 4 colonnes, ils remplissent
+       exactement la largeur : 4 × 490px + 3 espaces de 32px = 2056px. */
+    .main-desktop {
+        --widget-max-w: 490px;
+        justify-content: center;
+    }
+
+    .main-desktop > * {
+        flex: 1 1 0;
+        max-width: var(--widget-max-w);
+        box-sizing: border-box; /* le padding est compris dans les 490px */
+    }
+
+    /* Si Notes et Date sont masqués tous les deux, la colonne vide disparaît aussi. */
+    .note-datetime-box:not(:has(> :not([hidden]))) {
+        display: none;
     }
 }

@@ -23,6 +23,7 @@
                 <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage">Stage</button>
                 <button type="button" aria-controls="info-dialog" data-dialog-view="contact">Contact</button>
                 <button type="button" aria-controls="cv-dialog">CV</button>
+                <button type="button" aria-controls="widget-dialog">Widget</button>
             </div>
             <div class="apple-header-right">
                 <button type="button" class="theme-toggle" data-i18n-label="theme" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
@@ -73,13 +74,20 @@
                         </div>
                     </div>
                 </div>
-                <div class="datetime-box">
+                <div class="datetime-box" hidden>
                     <h2 class="widget-date"></h2>
                     <h3 class="widget-time"></h3>
                 </div>
             </div>
 
-            <div class="weather-box">
+            <div class="competence-box">
+                <h2>Menu des compétences</h2>
+                <table>
+                    
+                </table>
+            </div>
+
+            <div class="weather-box" hidden>
 
                 <div class="weather-box-summary">
                     <h2 class="weather-city" data-i18n="weatherLoading">Chargement des données météo</h2>
@@ -102,18 +110,11 @@
                 </div>
 
             </div>
-
-            <div class="ferrari-box liquid-glass">
+            <div class="picture-box liquid-glass" hidden>
                 <img src="img/porsche.jpg" data-light="img/porsche.jpg" data-dark="img/porsche_dark.jpeg" alt="">
                 <img src="img/ferrari.webp" data-light="img/ferrari.webp" data-dark="img/ferrari_dark.jpeg" alt="">
             </div>
 
-            <div class="competence-box">
-                <h2>Menu des compétences</h2>
-                <table>
-                    
-                </table>
-            </div>
         </div>
         
         
@@ -213,6 +214,35 @@
                 <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
             </div>
             <embed src="content/CV_Rigal_Geoffrey.pdf" type="application/pdf" title="CV de Geoffrey Rigal">
+        </dialog>
+
+        <dialog class="widget-dialog" id="widget-dialog" data-i18n-label="widget" aria-label="Gestion des widgets">
+            <div class="dialog-header">
+                <h3>Widgets</h3>
+                <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+            </div>
+            <div class="widget-dialog-selection">
+                <label>
+                    <input type="checkbox" value="note-box" checked>
+                    Notes
+                </label>
+                <label>
+                    <input type="checkbox" value="datetime-box">
+                    Date et heure
+                </label>
+                <label>
+                    <input type="checkbox" value="competence-box" checked>
+                    Compétences
+                </label>
+                <label>
+                    <input type="checkbox" value="weather-box">
+                    Météo
+                </label>
+                <label>
+                    <input type="checkbox" value="picture-box">
+                    Photos
+                </label>
+            </div>
         </dialog>
         <script>
             if ('serviceWorker' in navigator) {
