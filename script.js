@@ -745,3 +745,24 @@ document.querySelectorAll(".trad").forEach(button => {
 applyLanguage(localStorage.getItem("language") === "en" ? "en" : "fr");
 
 if (projectDialog) initProjects(projectDialog);
+
+
+// ============================================================
+// Widgets fixes (ordinateur)
+// ============================================================
+
+// Calcule le facteur d'échelle pour que les widgets gardent les proportions
+// de l'écran de référence (voir « WIDGETS FIXES » à la fin de style.css).
+// Pour revenir en arrière : supprimer cette section et ce bloc CSS.
+
+function updateDesktopScale() {
+    const style = getComputedStyle(document.documentElement);
+    const refW = parseFloat(style.getPropertyValue("--ref-w")) || window.innerWidth;
+    const refH = parseFloat(style.getPropertyValue("--ref-h")) || window.innerHeight;
+    // On prend le plus petit rapport pour que tout tienne dans la fenêtre.
+    const scale = Math.min(window.innerWidth / refW, window.innerHeight / refH);
+    document.documentElement.style.setProperty("--desktop-scale", scale);
+}
+
+updateDesktopScale();
+window.addEventListener("resize", updateDesktopScale);

@@ -16,6 +16,7 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(101, 141, 179);
     --bg-note: rgb(233, 228, 214);
+    --bg-competence: #b5dffa;
     --note-title: rgb(229, 187, 16);
     --note-item-title: #969696;
     --note-item-text: #373737;
@@ -70,6 +71,7 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(94, 94, 94);
     --bg-note: rgb(48, 46, 40);
+    --bg-competence: rgb(38, 44, 48);
     --note-title: rgb(229, 187, 16);
     --note-item-title: #888888;
     --note-item-text: #e5e5e5;
@@ -572,7 +574,7 @@ button {
     justify-content: space-around;
     flex-grow: 1;
     gap: 2rem;
-    margin: 0% 20% 10% 20%;
+    margin: 0% 0% 10% 0%;
     color: var(--desktop-text-color);
 }
 
@@ -778,6 +780,20 @@ button {
     border-radius: 20px;
 }
 
+.competence-box {
+    flex: 2;
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background-color: var(--bg-competence);
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
+}
+
+.competence-box h2 {
+    font-size: 45px;
+    color: #1b1b1b;
+}
+
 .bottom-bar {
     width: 100%;
     padding: 15% 1rem;
@@ -845,5 +861,47 @@ button.tsk-bar-item {
         width: calc(var(--taille) + var(--zoom));
         height: calc(var(--taille) + var(--zoom));
         margin-top: calc(0px - var(--zoom));
+    }
+}
+
+/* ==========================================================
+   WIDGETS FIXES (ordinateur uniquement)
+   Les widgets gardent toujours la mise en page de l'écran de
+   référence : ils sont dessinés à taille fixe puis agrandis ou
+   réduits d'un seul bloc (--desktop-scale, calculé par
+   updateDesktopScale dans script.js). Ils sont fixés à l'écran
+   et centrés.
+
+   Pour revenir en arrière : supprimer ce bloc et la section
+   « Widgets fixes » de script.js.
+   ========================================================== */
+
+@media (min-width: 1051px) {
+    :root {
+        /* Taille de la fenêtre de référence (ton écran). */
+        --ref-w: 2576;
+        --ref-h: 1449;
+        /* Taille et position des widgets sur cet écran. */
+        --desktop-w: 2056px; /* marges gauche/droite : (2576 - 2056) / 2 = 260px */
+        --desktop-h: 1042px;
+        --desktop-top: 163px;
+    }
+
+    /* Plus rien ne dépasse de la page : pas de scroll. */
+    html,
+    body {
+        overflow: hidden;
+    }
+
+    .main-desktop {
+        position: fixed;
+        top: calc(var(--desktop-top) * var(--desktop-scale, 1));
+        left: 50%;
+        width: var(--desktop-w);
+        height: var(--desktop-h);
+        margin: 0;
+        box-sizing: border-box;
+        transform: translateX(-50%) scale(var(--desktop-scale, 1));
+        transform-origin: top center;
     }
 }
