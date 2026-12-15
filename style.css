@@ -547,7 +547,7 @@ button {
 }
 
 .weather-city {
-    font-size: 30px;
+    font-size: 50px;
 }
 
 .weather-current, .weather-minmax {
@@ -556,9 +556,13 @@ button {
     gap: 1rem;
 }
 
+.weather-minmax {
+    font-size: 25px;
+}
+
 .weather-current
 {
-    font-size: 25px;
+    font-size: 40px;
 }
 
 .weather-box-hourly, .weather-box-daily {
@@ -585,12 +589,13 @@ button {
 
 .weather-box-hourly-element p {
     margin: 0;
+    font-size: 20px;
 }
 
 /* L'icône prend la largeur de sa colonne, sans dépasser 48px. */
 .weather-hourly-icon {
     width: 100%;
-    max-width: 40px;
+    max-width: 70px;
     height: auto;
 }
 
@@ -612,11 +617,12 @@ button {
 
 .weather-box-daily-element p {
     margin: 0;
+    font-size: 20px;
 }
 
 .weather-box-daily-element img {
     width: 100%;
-    max-width: 32px;
+    max-width: 60px;
     height: auto;
 }
 
@@ -637,7 +643,7 @@ button {
 
 .note-box h2 {
     color: var(--note-title);
-    font-size: 30px;
+    font-size: 45px;
     margin-left: 2rem;
 }
 
@@ -659,11 +665,13 @@ button {
 .one-note h3 {
     margin: 0;
     color: var(--note-item-title);
+    font-size: 30px;
 }
 
 .one-note p {
     margin: 0;
     color: var(--note-item-text);
+    font-size: 25px;
 }
 
 .datetime-box {
@@ -682,14 +690,14 @@ button {
 .datetime-box h2 {
     text-align: center;
     color: rgba(204, 204, 204);
-    font-size: 30px;
+    font-size: 40px;
     margin: 0;
 }
 
 .datetime-box h3 {
     text-align: center;
     color: rgb(240, 240, 240);
-    font-size: 45px;
+    font-size: 55px;
     margin: 0;
 }
 

@@ -8,10 +8,12 @@
         <link rel="stylesheet" href="tablette.css" media="(500px < width <= 1050px)">
         <link rel="stylesheet" href="telephone.css" media="(max-width: 500px)">
         <link rel="stylesheet" href="liquidglass.css">
+        <link rel="stylesheet" href="desktop-fixe.css"> <!-- widgets fixes : supprimer pour annuler -->
         <link rel="manifest" href="manifest.json">
         <script src="i18n.js" defer></script>
         <script src="script.js" defer></script>
         <script src="glass.js" defer></script>
+        <script src="desktop-fixe.js" defer></script> <!-- widgets fixes : supprimer pour annuler -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
 
@@ -50,6 +52,7 @@
 
         <div class="main-desktop">
             <div class="weather-box">
+
                 <div class="weather-box-summary">
                     <h2 class="weather-city">Chargement des données météo</h2>
                     <div class="weather-current">
@@ -61,18 +64,15 @@
                         <p class="weather-min"></p>
                     </div>
                 </div>
+
                 <div class="weather-box-hourly">
 
                 </div>
+
                 <div class="weather-box-daily">
-                    <div class="weather-box-daily-element">
-                        <p class="weather-daily-day"></p>
-                        <img class="weather-daily-icon" src="" alt="">
-                        <p class="weather-daily-tmin"></p>
-                        <p class="weather-daily-tmax"></p>
-                    </div>
-                    
+
                 </div>
+
             </div>
 
             <div class="note-datetime-box">
