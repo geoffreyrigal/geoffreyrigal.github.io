@@ -19,15 +19,18 @@
 
     <body>
         <header class="pc-header">
-            <h1 class="header-name liquid-glass">Rigal Geoffrey</h1>
-
-            <div class="header-links">
-                <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage" class="liquid-glass">Stage</button>
-                <button type="button" aria-controls="info-dialog" data-dialog-view="contact" class="liquid-glass">Contact</button>
-                <button type="button" aria-controls="cv-dialog" class="liquid-glass">CV</button>
-                <button type="button" class="theme-toggle liquid-glass" data-i18n-label="theme" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
-                <button type="button" class="bg-change liquid-glass" data-i18n-label="background" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
-                <button type="button" class="trad liquid-glass" data-i18n-label="switchLanguage" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
+            <div class="apple-header-left">
+                <img class="apple-logo" src="img/icon/apple-logo-svgrepo-com.svg" alt="">
+                <p class="apple-name">Geoffrey Rigal</p>
+                <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage">Stage</button>
+                <button type="button" aria-controls="info-dialog" data-dialog-view="contact">Contact</button>
+                <button type="button" aria-controls="cv-dialog">CV</button>
+            </div>
+            <div class="apple-header-right">
+                <button type="button" class="theme-toggle" data-i18n-label="theme" aria-label="Changer de thème"><img src="" alt="" class="theme-img"></button>
+                <button type="button" class="bg-change" data-i18n-label="background" aria-label="Images"><img src="/img/image.svg" alt="" class="theme-img"></button>
+                <button type="button" class="trad" data-i18n-label="switchLanguage" aria-label="Traduction"><img src="/img/trad.png" alt="" class="theme-img" style="width: 25px;"></button>
+                <p>Mar. 15 Dec. 09:41</p>
             </div>
         </header>
 
@@ -46,15 +49,42 @@
             <p class="header-datetime liquid-glass"></p>
         </header>
 
-        <div class="header-test">
-            
-        </div>
-
         <div class="main-desktop">
+
+            <div class="note-datetime-box">
+                <div class="note-box">
+                    <h2 class="note-title">Notes</h2>
+                    <div class="note-group">
+                        <div class="one-note">
+                            <h3 class="note-name" data-i18n="noteWelcome">Bienvenue sur mon portfolio !</h3>
+                            <p class="note-text" data-language="fr">
+                                Les différents projets (scolaires ou personnels) sont disponibles dans la barre en bas de l'écran.
+                            </p>
+                            <p class="note-text" data-language="en" hidden>
+                                My projects (school and personal) are available in the bar at the bottom of the screen.
+                            </p>
+                        </div>
+                        <div class="one-note">
+                            <h3 class="note-name" data-i18n="noteFeatures">Fonctionnalités</h3>
+                            <p class="note-text" data-language="fr">
+                                Dans le bandeau du haut, il est possible de changer le langage du site, de changer le fond d'écran ou de passer en mode sombre. <br> Il est également possible d'afficher mon CV, mes contacts et mon annonce de stage.
+                            </p>
+                            <p class="note-text" data-language="en" hidden>
+                                From the top bar, you can switch the site's language, change the wallpaper or turn on dark mode. <br> You can also view my CV, my contact details and my internship request.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="datetime-box">
+                    <h2 class="widget-date"></h2>
+                    <h3 class="widget-time"></h3>
+                </div>
+            </div>
+
             <div class="weather-box">
 
                 <div class="weather-box-summary">
-                    <h2 class="weather-city">Chargement des données météo</h2>
+                    <h2 class="weather-city" data-i18n="weatherLoading">Chargement des données météo</h2>
                     <div class="weather-current">
                         <p class="weather-current-temperature"></p>
                         <p class="weather-current-label"></p>
@@ -73,30 +103,6 @@
 
                 </div>
 
-            </div>
-
-            <div class="note-datetime-box">
-                <div class="note-box">
-                    <h2 class="note-title">Notes</h2>
-                    <div class="note-group">
-                        <div class="one-note">
-                            <h3 class="note-name">Bienvenue sur mon portfolio !</h3>
-                            <p class="note-text">
-                                Les différents projets (scolaires ou personnels) sont disponibles dans la barre en bas de l'écran.
-                            </p>
-                        </div>
-                        <div class="one-note">
-                            <h3 class="note-name">Fonctionnalité</h3>
-                            <p class="note-text">
-                                Dans le bandeau du haut, il est possible de changer le langage du site, de changer le fond d'écran ou de passer en mode sombre. <br> Il est également possible d'afficher mon CV, mes contacts et mon annonce de stage.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="datetime-box">
-                    <h2 class="widget-date"></h2>
-                    <h3 class="widget-time"></h3>
-                </div>
             </div>
 
             <div class="ferrari-box liquid-glass">

@@ -27,6 +27,7 @@ let currentImageIndex = 0;    // Index de l'image visible dans le carrousel
 let currentAlt = "";          // Texte alternatif des images du carrousel
 let clockTimer;               // Minuteur de l'horloge de l'en-tête
 let bgIndex = 0;              // Prochaine paire de fonds d'écran à appliquer
+let lastWeather = null;       // Dernière météo affichée, pour la retraduire
 
 
 // ============================================================
@@ -59,6 +60,8 @@ async function getCity(latitude, longitude) {
 function injectWeather(city, wd) {
     const box = document.querySelector(".weather-box");
     if (!box) return;
+    lastWeather = { city, wd };
+    const english = root.lang === "en";
 
     // Fond du widget : celui du temps actuel ([4]) le jour, BG_NIGHT la nuit
     box.style.background = wd.cIsDay ? wd.cWeatherCode[4] : BG_NIGHT;
@@ -70,9 +73,10 @@ function injectWeather(city, wd) {
     const todayMax = box.querySelector(".weather-max");
     const todayMin = box.querySelector(".weather-min");
 
+    cityName.removeAttribute("data-i18n"); // la ville remplace le texte de chargement
     cityName.textContent = city;
     currentTemperature.textContent = wd.cTemperature + "°C\u00A0\u00A0|";
-    currentLabel.textContent = wd.cWeatherCode[1];
+    currentLabel.textContent = weatherLabel(wd.cWeatherCode);
     todayMax.textContent = "Max: " + wd.tdTemperatureMax + "°C";
     todayMin.textContent = "Min: " + wd.tdTemperatureMin + "°C";
 
@@ -95,9 +99,9 @@ function injectWeather(city, wd) {
         tempElem.className = "weather-hourly-temperature";
 
         // Contenu
-        hourElem.textContent = time;
+        hourElem.textContent = english ? time + ":00" : time + "h";
         iconElem.src = "img/meteocons/" + wd.hWeatherCode[i][2]; // [2] = icône de jour
-        iconElem.alt = wd.hWeatherCode[i][1];                     // [1] = libellé
+        iconElem.alt = weatherLabel(wd.hWeatherCode[i]);          // libellé dans la langue courante
         tempElem.textContent = Math.round(wd.hTemperature[i]) + "°";
 
         // Assemblage : les trois éléments dans la colonne, la colonne dans le conteneur
@@ -121,9 +125,9 @@ function injectWeather(city, wd) {
         tempMinElemD.className = "weather-daily-tmin";
         tempMaxElemD.className = "weather-daily-tmax";
 
-        dayElemD.textContent = day;
+        dayElemD.textContent = (english ? DAYS_EN : DAYS_FR)[day];
         iconElemD.src = "img/meteocons/" + wd.dWeatherCode[i][2];
-        iconElemD.alt = wd.dWeatherCode[i][1];
+        iconElemD.alt = weatherLabel(wd.dWeatherCode[i]);
         tempMinElemD.textContent = Math.round(wd.dTemperatureMin[i]) + "°";
         tempMaxElemD.textContent = Math.round(wd.dTemperatureMax[i]) + "°";
 
@@ -159,22 +163,25 @@ function loadLimogesWeather() {
     return loadWeather({ latitude: 45.8336, longitude: 1.2611 });
 }
 
-// Transforme les dates d'Open-Meteo ("2026-12-12T19:00") en heures affichables ("19h").
+// Transforme les dates d'Open-Meteo ("2026-12-12T19:00") en heures (19).
+// Le suffixe ("19h" ou "19:00") est ajouté à l'affichage selon la langue.
 function extractHours(tab) {
     const newtab = [];
     for (let i = 0; i < tab.length; i++) {
-        const hour = new Date(tab[i]).getHours();
-        newtab.push(hour + "h");
+        newtab.push(new Date(tab[i]).getHours());
     }
     return newtab;
 }
 
+// Noms courts des jours, getDay() : 0 = dimanche.
+const DAYS_FR = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+const DAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// Transforme les dates d'Open-Meteo ("2026-12-12") en numéros de jour (0 à 6).
 function extractDays(tab) {
-    const days = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"]; // getDay() : 0 = dimanche
     const newtab = [];
     for (let i = 0; i < tab.length; i++) {
-        const dayNumber = new Date(tab[i] + "T12:00").getDay();
-        newtab.push(days[dayNumber]);
+        newtab.push(new Date(tab[i] + "T12:00").getDay());
     }
     return newtab;
 }
@@ -227,6 +234,26 @@ function findWeatherCode(code) {
     return line ?? [code, "Inconnu", "not-available.svg", "not-available.svg", BG_BLUE];
 }
 
+// Libellés anglais des weather_code (les libellés français sont dans weatherCodes).
+const weatherLabelsEn = {
+    0: "Sunny", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Freezing fog",
+    51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+    56: "Freezing drizzle", 57: "Heavy freezing drizzle",
+    61: "Light rain", 63: "Rain", 65: "Heavy rain",
+    66: "Freezing rain", 67: "Heavy freezing rain",
+    71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains",
+    80: "Light showers", 81: "Showers", 82: "Violent showers",
+    85: "Snow showers", 86: "Heavy snow showers",
+    95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with heavy hail"
+};
+
+// Renvoie le libellé d'une ligne de weatherCodes dans la langue courante.
+function weatherLabel(entry) {
+    if (root.lang !== "en") return entry[1];
+    return weatherLabelsEn[entry[0]] ?? "Unknown";
+}
+
 function getWeatherData(w) {
     const c = w.current
     const d = w.daily
@@ -267,14 +294,14 @@ function initWeather() {
 
 // Affiche la date et l'heure dans la langue courante, puis se reprogramme
 // pour le début de la minute suivante.
-const week_day = {0:"Dimanche", 1:"Lundi",2:"Mardi",3:"Mercredi",4:"Jeudi",5:"Vendredi",6:"Samedi"};
 function updateDateTime() {
     const locale = root.lang === "en" ? "en-GB" : "fr-FR";
     const now = new Date();
     const date = now.toLocaleDateString(locale, { day: "2-digit", month: "long" });
     const time = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     headerDateTime.textContent = date + " - " + time;
-    widgetDate.textContent = week_day[now.getDay()] + "\n" +  date;
+    const weekday = now.toLocaleDateString(locale, { weekday: "long" });
+    widgetDate.textContent = weekday.charAt(0).toUpperCase() + weekday.slice(1) + "\n" + date;
     widgetTime.textContent = time;
     clearTimeout(clockTimer);
     clockTimer = setTimeout(updateDateTime, 60000 - now.getTime() % 60000);
@@ -675,6 +702,9 @@ function applyLanguage(language) {
     if (selectedProject) {
         injectProject(projectDialog.querySelector(".project-content"), selectedProject, currentImageIndex);
     }
+
+    // Retraduit le widget météo s'il est déjà rempli.
+    if (lastWeather) injectWeather(lastWeather.city, lastWeather.wd);
 
     updateDateTime();
 }

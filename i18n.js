@@ -20,7 +20,10 @@ const messages = {
     next: ["Image suivante", "Next image"],
     slide: ["Afficher l’image", "Show image"],
     projectImage: ["Image du projet", "Project image"],
-    swipe: ["Glissez pour changer d’image", "Swipe to change image"]
+    swipe: ["Glissez pour changer d’image", "Swipe to change image"],
+    weatherLoading: ["Chargement des données météo", "Loading weather data"],
+    noteWelcome: ["Bienvenue sur mon portfolio !", "Welcome to my portfolio!"],
+    noteFeatures: ["Fonctionnalités", "Features"]
 };
 
 function translate(key) {
