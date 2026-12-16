@@ -166,6 +166,10 @@ dialog[open] {
     overflow-wrap: anywhere;
 }
 
+.project-content {
+    font-size: 1.05rem; /* ~16.8px au lieu de 16px */
+}
+
 .content-header {
     flex-direction: column;
     padding-bottom: 1rem;

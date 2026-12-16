@@ -264,6 +264,7 @@ dialog .contact-list img {
 /****************************/
 
 .project-content {
+    font-size: 1.1rem; /* ordinateur : ~17.6px au lieu de 16px */
     min-width: 0;
     overflow-wrap: anywhere;
     background-color: var(--bg-content);

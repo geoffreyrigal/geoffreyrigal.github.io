@@ -696,18 +696,13 @@ function initInfoDialog() {
         button.addEventListener("click", () => openInfoDialog(button.dataset.dialogView));
     });
 
+    // Le dialog stage ne s'ouvre plus tout seul au chargement,
+    // sauf avec un lien qui le demande explicitement (…/?stage).
     const url = new URL(window.location.href);
-    const stageRequested = url.searchParams.has("stage");
-    const stageShown = sessionStorage.getItem("stage-dialog-shown");
-
-    if (stageRequested) {
+    if (url.searchParams.has("stage")) {
         url.searchParams.delete("stage");
         history.replaceState(history.state, "", url);
-    }
-
-    if (stageRequested || !stageShown) {
         openInfoDialog("stage");
-        sessionStorage.setItem("stage-dialog-shown", "true");
     }
 }
 
