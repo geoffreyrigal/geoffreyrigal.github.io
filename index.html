@@ -81,7 +81,7 @@
             </div>
 
             <div class="competence-box">
-                <h2>Menu des compétences</h2>
+                <h2 data-i18n="skillsTitle">Menu des compétences</h2>
                 <table>
                     
                 </table>
@@ -123,7 +123,18 @@
         </div>
 
         <div class="m-apps">
-
+            <button type="button" class="app" data-widget="note-box" aria-controls="app-dialog">
+                <img src="/img/icon/notes.jpeg" alt="">
+                <span data-i18n="appNotes">Notes</span>
+            </button>
+            <button type="button" class="app" data-widget="competence-box" aria-controls="app-dialog">
+                <img src="/img/icon/competence.jpeg" alt="">
+                <span data-i18n="appSkills">Compétences</span>
+            </button>
+            <button type="button" class="app" data-widget="weather-box" aria-controls="app-dialog">
+                <img src="/img/icon/weather.jpeg" alt="">
+                <span data-i18n="appWeather">Météo</span>
+            </button>
         </div>
 
         <footer class="m-footer-links">
@@ -216,6 +227,17 @@
             <embed src="content/CV_Rigal_Geoffrey.pdf" type="application/pdf" title="CV de Geoffrey Rigal">
         </dialog>
 
+        <!-- Version mobile : affiche un widget (notes, compétences, météo) en plein écran. -->
+        <dialog class="app-dialog" id="app-dialog" aria-labelledby="app-dialog-title">
+            <div class="dialog-header">
+                <div class="search-bar">
+                    <p id="app-dialog-title"></p>
+                </div>
+                <button type="button" data-i18n-label="close" aria-label="Fermer" onclick="this.closest('dialog').close()"></button>
+            </div>
+            <div class="app-dialog-content"></div>
+        </dialog>
+
         <dialog class="widget-dialog" id="widget-dialog" data-i18n-label="widget" aria-label="Gestion des widgets">
             <div class="dialog-header">
                 <h3>Widgets</h3>
@@ -224,23 +246,23 @@
             <div class="widget-dialog-selection">
                 <label>
                     <input type="checkbox" value="note-box" checked>
-                    Notes
+                    <span data-i18n="appNotes">Notes</span>
                 </label>
                 <label>
                     <input type="checkbox" value="datetime-box">
-                    Date et heure
+                    <span data-i18n="widgetDatetime">Date et heure</span>
                 </label>
                 <label>
                     <input type="checkbox" value="competence-box" checked>
-                    Compétences
+                    <span data-i18n="appSkills">Compétences</span>
                 </label>
                 <label>
                     <input type="checkbox" value="weather-box">
-                    Météo
+                    <span data-i18n="appWeather">Météo</span>
                 </label>
                 <label>
                     <input type="checkbox" value="picture-box">
-                    Photos
+                    <span data-i18n="widgetPictures">Photos</span>
                 </label>
             </div>
         </dialog>

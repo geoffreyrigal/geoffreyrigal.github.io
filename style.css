@@ -16,13 +16,13 @@
     --desktop-text-color: white;
     --bg-datetime: rgb(101, 141, 179);
     --bg-note: rgb(233, 228, 214);
-    --bg-competence: rgb(255 255 255 / 30%); /* verre dépoli : le fond d'écran se devine, flouté */
+    --bg-competence: rgb(255 255 255 / 30%);
     --note-title: rgb(229, 187, 16);
     --note-item-title: #969696;
     --note-item-text: #181717;
     --note-item-bg: rgb(240, 240, 240);
     --color-title-competence: #1b1b1b;
-    --color-star-competence: #8A6A00; /* doré foncé : reste visible sur le verre clair */
+    --color-star-competence: #8A6A00;
 
     /* Dialogues */
     --dialog-bg: #ffffff;
@@ -188,6 +188,17 @@ dialog .search-bar p {
     background: transparent;
     box-shadow: none;
     cursor: pointer;
+}
+
+/* Version mobile : widget affiché dans app-dialog. */
+.app-dialog-content {
+    padding: 1rem;
+    color: var(--desktop-text-color);
+}
+
+.app-dialog-content > * {
+    min-height: 60vh;
+    box-sizing: border-box;
 }
 
 .dialog-header button::before {
@@ -1001,14 +1012,6 @@ button.tsk-bar-item {
 
 /* ==========================================================
    WIDGETS FIXES (ordinateur uniquement)
-   Les widgets gardent toujours la mise en page de l'écran de
-   référence : ils sont dessinés à taille fixe puis agrandis ou
-   réduits d'un seul bloc (--desktop-scale, calculé par
-   updateDesktopScale dans script.js). Ils sont fixés à l'écran
-   et centrés.
-
-   Pour revenir en arrière : supprimer ce bloc et la section
-   « Widgets fixes » de script.js.
    ========================================================== */
 
 @media (min-width: 1051px) {

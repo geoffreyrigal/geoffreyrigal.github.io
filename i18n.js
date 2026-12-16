@@ -24,7 +24,17 @@ const messages = {
     weatherLoading: ["Chargement des données météo", "Loading weather data"],
     noteWelcome: ["Bienvenue sur mon portfolio !", "Welcome to my portfolio!"],
     noteFeatures: ["Fonctionnalités", "Features"],
-    widget: ["Gestion des widgets", "Widget settings"]
+    widget: ["Gestion des widgets", "Widget settings"],
+    appNotes: ["Notes", "Notes"],
+    appSkills: ["Compétences", "Skills"],
+    appWeather: ["Météo", "Weather"],
+    skillsTitle: ["Menu des compétences", "Skills"],
+    widgetDatetime: ["Date et heure", "Date and time"],
+    widgetPictures: ["Photos", "Pictures"],
+    skillNetwork: ["Réseau", "Networking"],
+    skillNetworkProject: ["SAÉ Réseau", "Networking project"],
+    skillLevel: ["Niveau", "Level"],
+    skillLevelOf: ["sur", "out of"]
 };
 
 // Renvoie le texte de la clé dans la langue de la page.

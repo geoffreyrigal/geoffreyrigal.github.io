@@ -13,6 +13,7 @@ const settingsButton = document.querySelector('[aria-controls="mobile-settings"]
 const infoDialog = document.getElementById("info-dialog");
 const cvDialog = document.getElementById("cv-dialog");
 const widgetDialog = document.getElementById("widget-dialog");
+const appDialog = document.getElementById("app-dialog");
 const projectDialog = document.getElementById("project-dialog");
 
 
@@ -522,6 +523,19 @@ const SKILLS_WITHOUT_PROJECT = {
     "Réseau": ["SAÉ Réseau"]
 };
 
+// Textes du tableau des compétences qui changent selon la langue (clés de i18n.js).
+// Les clés de SKILL_LEVELS et SKILLS_WITHOUT_PROJECT restent en français.
+const SKILL_TRANSLATIONS = {
+    "Réseau": "skillNetwork",
+    "SAÉ Réseau": "skillNetworkProject"
+};
+
+function skillText(name) {
+    return SKILL_TRANSLATIONS[name] ? translate(SKILL_TRANSLATIONS[name]) : name;
+}
+
+let skillsTableArgs = null; // pour reconstruire le tableau au changement de langue
+
 const SKILL_LEVELS = {
     "HTML/CSS": 3,
     "Python": 3,
@@ -553,6 +567,7 @@ function groupProjectsBy(projects, getSkills) {
 }
 
 function buildSkillsTable(table, projects, selectProject) {
+    skillsTableArgs = [table, projects, selectProject];
     const languages = groupProjectsBy(projects, (project) => project.languages);
     const technos = groupProjectsBy(projects, (project) =>
         project.techno.filter((techno) => techno in SHOWN_TECHNOS).map((techno) => SHOWN_TECHNOS[techno])
@@ -567,7 +582,7 @@ function buildSkillsTable(table, projects, selectProject) {
 
         const skillCell = document.createElement("th");
         skillCell.scope = "row";
-        skillCell.textContent = name;
+        skillCell.textContent = skillText(name);
 
         const projectsCell = document.createElement("td");
         const projectsList = document.createElement("div");
@@ -576,7 +591,7 @@ function buildSkillsTable(table, projects, selectProject) {
             if (typeof project === "string") {
                 const label = document.createElement("span");
                 label.className = "skill-project skill-project-static";
-                label.textContent = project;
+                label.textContent = skillText(project);
                 projectsList.appendChild(label);
                 return;
             }
@@ -595,7 +610,7 @@ function buildSkillsTable(table, projects, selectProject) {
         const stars = document.createElement("div");
         stars.className = "skill-stars";
         stars.setAttribute("role", "img");
-        stars.setAttribute("aria-label", `Niveau ${level} sur 3`);
+        stars.setAttribute("aria-label", `${translate("skillLevel")} ${level} ${translate("skillLevelOf")} 3`);
         for (let i = 0; i < level; i++) {
             const star = document.createElement("span");
             star.textContent = "★";
@@ -717,6 +732,38 @@ function initWidgetSettings() {
     });
 }
 
+// Version mobile : ouvre un widget dans app-dialog.
+// Le widget est déplacé dans le dialog (pas copié) pour que la météo
+// et la traduction continuent de le mettre à jour, puis remis à sa place
+// à la fermeture.
+function initAppDialog() {
+    const content = appDialog.querySelector(".app-dialog-content");
+    const title = appDialog.querySelector("#app-dialog-title");
+    let opened = null; // { widget, parent, next, hidden }
+
+    document.querySelectorAll('[aria-controls="app-dialog"][data-widget]').forEach(button => {
+        button.addEventListener("click", () => {
+            const widget = document.querySelector("." + button.dataset.widget);
+            if (!widget) return;
+            opened = { widget, parent: widget.parentNode, next: widget.nextSibling, hidden: widget.hidden };
+            widget.hidden = false; // visible même s'il est décoché dans les réglages des widgets
+            content.appendChild(widget);
+            const key = button.querySelector("span").dataset.i18n;
+            title.dataset.i18n = key; // retraduit par applyLanguage si on change de langue
+            title.textContent = translate(key);
+            appDialog.scrollTop = 0;
+            appDialog.showModal();
+        });
+    });
+
+    appDialog.addEventListener("close", () => {
+        if (!opened) return;
+        opened.parent.insertBefore(opened.widget, opened.next);
+        opened.widget.hidden = opened.hidden;
+        opened = null;
+    });
+}
+
 // ============================================================
 // 14. Traduction
 // ============================================================
@@ -754,6 +801,9 @@ function applyLanguage(language) {
 
     if (lastWeather) injectWeather(lastWeather.city, lastWeather.wd);
 
+    // Retraduit le tableau des compétences s'il est déjà construit.
+    if (skillsTableArgs) buildSkillsTable(...skillsTableArgs);
+
     updateDateTime();
 }
 
@@ -785,6 +835,7 @@ if (infoDialog) initInfoDialog();
 if (cvDialog) initCvDialog();
 if (widgetDialog) initWidgetDialog();
 if (widgetDialog) initWidgetSettings();
+if (appDialog) initAppDialog();
 
 document.querySelectorAll(".trad").forEach(button => {
     button.addEventListener("click", toggleLanguage);
