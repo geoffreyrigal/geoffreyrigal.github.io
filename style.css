@@ -323,6 +323,11 @@ dialog .contact-list img {
     gap: 0.5rem;
 }
 
+/* display: flex ci-dessus l'emporte sur l'attribut hidden : on le rétablit. */
+.content-put-side-by-side[hidden] {
+    display: none;
+}
+
 .content-carrousel {
     display: none;
     flex-wrap: wrap;

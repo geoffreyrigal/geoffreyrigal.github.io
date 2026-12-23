@@ -440,8 +440,13 @@ function injectProject(content, original, imageIndex = 0) {
 
     content.querySelector(".content-title").textContent = project.title;
     content.querySelector(".content-date").textContent = project.date;
+    // Une liste vide (ex. projet réseau sans langage) masque toute la ligne.
+    const languagesRow = content.querySelector(".content-language").parentElement;
+    languagesRow.hidden = project.languages.length === 0;
     content.querySelector(".content-language-title").textContent = translate("languages");
     content.querySelector(".content-language").textContent = project.languages.join(", ");
+    const technoRow = content.querySelector(".content-techno").parentElement;
+    technoRow.hidden = project.techno.length === 0;
     content.querySelector(".content-techno-title").textContent = translate("technologies");
     content.querySelector(".content-techno").textContent = project.techno.join(", ");
     content.querySelector(".content-usage-title").textContent = translate("purpose");
@@ -519,18 +524,17 @@ const SHOWN_TECHNOS = {
     "Spring Boot": "Spring Boot",
     "Tailwind CSS": "Tailwind CSS",
     "Vite": "Vite",
-    "Fusion360": "Fusion 360"
+    "Fusion360": "Fusion 360",
+    "Kathará": "Réseau"
 };
 
-const SKILLS_WITHOUT_PROJECT = {
-    "Réseau": ["SAÉ Réseau"]
-};
+// Compétences sans projet sur le site : { "Compétence": ["Texte affiché"] }.
+const SKILLS_WITHOUT_PROJECT = {};
 
 // Textes du tableau des compétences qui changent selon la langue (clés de i18n.js).
 // Les clés de SKILL_LEVELS et SKILLS_WITHOUT_PROJECT restent en français.
 const SKILL_TRANSLATIONS = {
-    "Réseau": "skillNetwork",
-    "SAÉ Réseau": "skillNetworkProject"
+    "Réseau": "skillNetwork"
 };
 
 function skillText(name) {

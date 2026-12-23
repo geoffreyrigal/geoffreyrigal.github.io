@@ -32,7 +32,6 @@ const messages = {
     widgetDatetime: ["Date et heure", "Date and time"],
     widgetPictures: ["Photos", "Pictures"],
     skillNetwork: ["Réseau", "Networking"],
-    skillNetworkProject: ["SAÉ Réseau", "Networking project"],
     skillLevel: ["Niveau", "Level"],
     skillLevelOf: ["sur", "out of"]
 };

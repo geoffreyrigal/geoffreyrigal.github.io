@@ -101,7 +101,7 @@
         "id": "bibliotek",
         "title_menu": "Bibliotek",
         "title": "Projet étudiant - Installation d'un poste pour le développement",
-        "date": "Janvier 2026",
+        "date": "Septembre 2025 - Janvier 2026",
         "languages": ["Bash"],
         "techno": ["Debian", "Machine virtuelle", "Gestion des droits Linux"],
         "usage": "Cette SAÉ (SAÉ 1.03) a été réalisée en binôme lors de ma première année de BUT Informatique à l'IUT du Limousin. Le sujet nous plaçait dans l'entreprise de formation « ButIné », où nous étions chargés d'installer un environnement de développement sous Linux (Debian) sur les postes informatiques.\nIl fallait gérer les droits et les espaces de travail selon l'année de formation des élèves, puis créer un système de gestion de bibliothèque permettant d'inscrire des adhérents, d'ajouter de nouveaux livres, de gérer les emprunts et les restitutions.",
@@ -110,5 +110,21 @@
         "alt_img": "Aperçu du projet Bibliotek",
         "repo": "",
         "url": "www.bibliotek.fr"
+    },
+    {
+        "category": "Scolaire",
+        "logo": "/img/icon/virtualnet.jpeg",
+        "id": "virtualnet",
+        "title_menu": "VirtualNet",
+        "title": "Projet étudiant - Installation de services réseau",
+        "date": "Janvier 2026 - Juin 2026",
+        "languages": [],
+        "techno": ["Kathará"],
+        "usage": "Cette SAÉ (SAÉ 2.03) a été réalisée lors de ma première année de BUT Informatique à l'IUT du Limousin. Le but était de concevoir et de simuler le réseau d'une entreprise : découper le réseau en plusieurs zones, attribuer une adresse IP à chaque machine et mettre en place les services dont les utilisateurs ont besoin.",
+        "description": "Le réseau est simulé avec Kathará : chaque machine est décrite par un fichier de démarrage qui configure ses interfaces avec les commandes ip addr et ip link, et le fichier lab.conf indique à quel réseau chaque interface est reliée.\nLa première étape a été de concevoir le plan d'adressage. L'entreprise est découpée en quatre zones, chacune derrière son propre routeur :\n- la zone Serveurs (10.0.0.0/24), qui héberge le serveur web S_Web ;\n- la zone Démo (10.0.1.0/29), avec les serveurs S_F, S_Demo et S_Admin ;\n- la zone Personnel (172.15.96.0/23), où les postes ont une adresse fixe ;\n- la zone Clients (172.15.100.0/22), où les postes reçoivent leur adresse automatiquement.\nLa taille de chaque sous-réseau a été choisie selon le nombre de machines à accueillir : un /29 suffit pour trois serveurs, alors que la zone Clients a besoin d'un /22 pour ses 450 adresses. Les routeurs R_S, R_P et R_C sont reliés à un routeur central R par des liaisons en /30, qui ne contiennent que les deux adresses nécessaires. Le routeur R_D de la zone Démo est relié de la même façon au routeur R_S.\nIl a ensuite fallu mettre en place les services. Un serveur DHCP distribue aux postes de la zone Clients une adresse comprise entre 172.15.100.1 et 172.15.101.194, ainsi que la passerelle (le routeur R_C) et le serveur DNS. Le serveur web S_Web héberge une page HTTP consultable depuis la zone Clients avec Lynx, un navigateur en ligne de commande. Enfin, un serveur SSH permet les transferts de fichiers par SFTP : la connexion en root est interdite et seul l'utilisateur « transfert » est autorisé à se connecter.\nCe projet m'a permis de passer de la théorie à la pratique sur l'adressage IP et le découpage en sous-réseaux, et de configurer moi-même des services réseau courants comme DHCP, HTTP et SSH.",
+        "link_img": [],
+        "alt_img": "Aperçu du projet VirtualNet",
+        "repo": "",
+        "url": "www.virtualnet.fr"
     }
 ]
