@@ -8,13 +8,17 @@
     },
     "portfolio": {
         "title": "Personal project – Portfolio",
-        "date": "October 2026",
+        "date": "October 2026 – present",
         "alt_img": "Sketch of the layout and structure of this portfolio",
         "usage": "While preparing my CV, I wanted somewhere to show the projects I had worked on. That became the site you are reading now.",
-        "description": "I started by sketching the layout in Paint, then built the page structure in HTML and styled it with CSS.\nI used a JSON file to describe each project, including its title, languages, technologies and screenshots. In the first version, JavaScript listened for clicks in the left-hand menu to decide which project to display. It gave me a chance to learn the basics of a language I had barely used before.\nKeeping the content in a separate file lets me add a project simply by editing the JSON. In that respect, the design follows the open/closed principle from SOLID.\nI hosted the site on GitHub Pages using a repository named [GitHub username].github.io with index.html as the entry point. The original design did not look quite how I had imagined, so I intend to keep improving it.",
+        "description": "I started by sketching the layout in Paint, then built the page structure in HTML and styled it with CSS.\nI used a JSON file to describe each project, including its title, languages, technologies and screenshots. In the first version, JavaScript listened for clicks in the left-hand menu to decide which project to display. It gave me a chance to learn the basics of a language I had barely used before.\nKeeping the content in a separate file lets me add a project simply by editing the JSON. In that respect, the design follows the open/closed principle from SOLID.\nI hosted the site on GitHub Pages using a repository named [GitHub username].github.io with index.html as the entry point.\nThat first version already had light and dark themes, a carousel to browse each project’s images, a contact section and a layout for computers, tablets and phones. I later added a window presenting my internship search.\nHowever, the design did not look the way I had imagined, so I rebuilt the whole interface around a macOS-style desktop:\n- a menu bar at the top gives access to my internship request, contact details, CV and settings;\n- a dock at the bottom holds the projects, and each icon opens the project in a window;\n- widgets show notes, the date and time, the weather, photos and a table of my skills, and each one can be shown or hidden;\n- on tablets and phones, projects and widgets appear as apps, like on a smartphone.\nThe menu bar and dock use a translucent glass effect (Liquid Glass) built with SVG filters. The weather widget uses the Open-Meteo API and, if visitors allow it, their location to show the weather where they are. The skills table is generated automatically from the JSON file, and each skill links to the projects where I used it.\nI also translated the whole site into English, including the project pages and my CV, and made it installable as an app (PWA).\nThe project grows along with my skills. It has helped me go further with JavaScript, learn to work with APIs and organise my work with Git branches, so I could test a new interface without touching the live site.",
         "techno": [
             "GitHub",
-            "GitHub Pages hosting"
+            "GitHub Pages hosting",
+            "Open-Meteo API",
+            "Nominatim API",
+            "SVG",
+            "PWA"
         ]
     },
     "buttonbox": {
