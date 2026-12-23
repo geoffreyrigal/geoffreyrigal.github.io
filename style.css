@@ -196,8 +196,13 @@ dialog .search-bar p {
     color: var(--desktop-text-color);
 }
 
+/* Les widgets ont des tailles pensées pour l'écran d'ordinateur :
+   zoom les réduit d'un seul bloc (texte, marges, icônes) pour tenir dans l'écran.
+   --app-zoom est réglé dans tablette.css et telephone.css. */
 .app-dialog-content > * {
-    min-height: 60vh;
+    zoom: var(--app-zoom, 1);
+    min-height: calc(60vh / var(--app-zoom, 1)); /* reste ~60 % de l'écran une fois réduit */
+    max-width: 100%;
     box-sizing: border-box;
 }
 
@@ -667,6 +672,7 @@ button {
 
 .weather-current, .weather-minmax {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
 }

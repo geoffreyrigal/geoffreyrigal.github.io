@@ -221,3 +221,8 @@ dialog[open] {
     margin-top: -0.2rem;
     margin-bottom: -0.5rem;
 }
+
+/* Taille des widgets ouverts depuis les icônes (voir .app-dialog-content dans style.css). */
+:root {
+    --app-zoom: 0.5;
+}

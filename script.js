@@ -50,7 +50,10 @@ async function loadJSON(path) {
 async function getCity(latitude, longitude) {
     try {
         const resultReq = await loadJSON(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=jsonv2&zoom=10&accept-language=fr`);
-        return resultReq.address.city;
+        // Selon la taille de la commune, OpenStreetMap range son nom dans un champ différent.
+        const a = resultReq.address ?? {};
+        const name = a.city ?? a.town ?? a.village ?? a.municipality ?? a.county;
+        if (name) return name;
     } catch(error) {
         console.warn("Optention de la ville par coordonnées impossible", error)
     }
