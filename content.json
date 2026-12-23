@@ -94,5 +94,21 @@
         "alt_img": "Aperçu de l'application SAOE",
         "repo": "https://github.com/SticksOnTheBeach/SAOE",
         "url": "www.saoe.fr"
+    }, 
+    {
+        "category": "Scolaire",
+        "logo": "/img/icon/bibliotek.jpeg",
+        "id": "bibliotek",
+        "title_menu": "Bibliotek",
+        "title": "Projet étudiant - Installation d'un poste pour le développement",
+        "date": "Janvier 2026",
+        "languages": ["Bash"],
+        "techno": ["Debian", "Machine virtuelle", "Gestion des droits Linux"],
+        "usage": "Cette SAÉ (SAÉ 1.03) a été réalisée en binôme lors de ma première année de BUT Informatique à l'IUT du Limousin. Le sujet nous plaçait dans l'entreprise de formation « ButIné », où nous étions chargés d'installer un environnement de développement sous Linux (Debian) sur les postes informatiques.\nIl fallait gérer les droits et les espaces de travail selon l'année de formation des élèves, puis créer un système de gestion de bibliothèque permettant d'inscrire des adhérents, d'ajouter de nouveaux livres, de gérer les emprunts et les restitutions.",
+        "description": "La première étape a été d'installer Debian sur une machine virtuelle. Nous avons téléchargé l'image disque (ISO) de la dernière version de Debian puis alloué les ressources nécessaires au bon fonctionnement de la machine. Nous avions d'abord prévu 16 Go de RAM, mais en important la machine virtuelle sur nos ordinateurs personnels, il n'était pas possible d'en allouer autant. Nous sommes donc passés à 8 Go.\nIl a ensuite fallu créer les comptes. Après avoir obtenu les droits de superutilisateur, nous avons créé les groupes annee1, annee2 et annee3 avec la commande addgroup, puis un utilisateur de test dans chacun d'eux avec useradd. Chaque groupe dispose d'un dossier dédié dans lequel ses élèves peuvent manipuler leurs fichiers. Les droits de lecture, d'écriture et d'exécution sont accordés à l'utilisateur et à son groupe, mais pas aux autres.\nLa dernière partie, la plus importante, était la gestion de la bibliothèque. La base de données est composée de simples fichiers texte (membres, livres, exemplaires et emprunts) dont les champs sont séparés par des points-virgules. Chaque action correspond à un script Bash :\n- inscrire.bash ajoute un adhérent ou un ouvrage selon l'option passée en argument (-a ou -l).\n- demande.bash vérifie que l'adhérent et le livre existent dans la base et qu'un exemplaire est disponible, puis enregistre l'emprunt dans le fichier « emprunts » et met à jour le fichier « exemplaires ».\n- rend.bash reprend le fonctionnement de demande.bash à l'inverse pour restituer un livre.\n- comptemps.bash calcule l'écart entre la date du jour et une date donnée, en tenant compte du nombre de jours de chaque mois et en gardant une retenue sur le mois puis sur l'année, comme une soustraction posée.\n- rappel.bash parcourt tous les emprunts en cours et s'appuie sur comptemps.bash pour afficher ceux qui datent de plus d'un mois, avec le nom de l'adhérent et l'ouvrage emprunté.\nLes principales difficultés ont été de comprendre le rôle de chaque fichier, de gérer et calculer les dates, et de lire et modifier des fichiers en Bash.\nCe projet m'a permis d'approfondir le développement en Bash, la manipulation de fichiers avec les commandes Linux et la gestion des droits d'accès, ainsi que de mettre en route une machine virtuelle en tenant compte des limites matérielles d'un ordinateur.\nLe projet n'est cependant pas parfait. Certaines erreurs ne sont pas gérées et peuvent provoquer des plantages, et les programmes restent lents. Ce n'est pas gênant avec 5 adhérents et 10 livres, mais ce serait handicapant pour une grande bibliothèque. Avec plus de temps, nous aurions renforcé la gestion des erreurs et optimisé nos programmes.",
+        "link_img": [],
+        "alt_img": "Aperçu du projet Bibliotek",
+        "repo": "",
+        "url": "www.bibliotek.fr"
     }
 ]

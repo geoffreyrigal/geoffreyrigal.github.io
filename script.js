@@ -552,7 +552,8 @@ const SKILL_LEVELS = {
     "React": 2,
     "Tailwind CSS": 3,
     "Vite": 2,
-    "Réseau": 2
+    "Réseau": 2,
+    "Bash": 2
 };
 
 function groupProjectsBy(projects, getSkills) {
