@@ -51,8 +51,11 @@ function bringToFront(dialog) {
     const index = dialogStack.indexOf(dialog);
     if (index !== -1) dialogStack.splice(index, 1);
     dialogStack.push(dialog);
-    // z-index de 1 à 5 (un par dialog) : toujours sous le header (z-index: 10).
-    dialogStack.forEach((item, i) => { item.style.zIndex = i + 1; });
+    // Taille normale : sous le dock (9999), pour pouvoir changer de projet.
+    // Maximisé : au-dessus du dock, mais toujours sous le header (20000, dans style.css).
+    dialogStack.forEach((item, i) => {
+        item.style.zIndex = (item.classList.contains("maximized") ? 10000 : 0) + i + 1;
+    });
 }
 
 function openDialog(dialog) {
@@ -785,7 +788,10 @@ async function initProjects(projectDialog) {
     }
 
     projectDialog.querySelector(".dialog-zoom").addEventListener("click", () => {
-        const toggle = () => projectDialog.classList.toggle("maximized");
+        const toggle = () => {
+            projectDialog.classList.toggle("maximized");
+            if (!projectDialog.matches(":modal")) bringToFront(projectDialog);
+        };
         if (document.startViewTransition) document.startViewTransition(toggle);
         else toggle();
     });

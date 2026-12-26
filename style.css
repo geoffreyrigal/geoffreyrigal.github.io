@@ -137,6 +137,7 @@ dialog {
     padding: 0;
     color: var(--dialog-text);
     box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 5.5%;
 }
 
 dialog a:link {
@@ -1125,9 +1126,14 @@ button.tsk-bar-item {
    ========================================================== */
 
 @media (min-width: 1051px) {
+    /* Ordre : dialogs < dock (9999) < dialog maximisé (10001 et plus) < header (voir bringToFront). */
+    .pc-header {
+        z-index: 20000;
+    }
+
     dialog:not(:modal) {
         position: fixed;
-        z-index: 5; /* sous le header (z-index: 10) */
+        z-index: 1;
     }
 
     /* :where() = priorité nulle : .widget-dialog garde sa propre position. */
