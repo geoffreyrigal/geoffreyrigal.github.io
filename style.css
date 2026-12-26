@@ -289,6 +289,15 @@ dialog .contact-list img {
 /*  Dialog Projets  */
 /****************************/
 
+/* Animation du bouton vert (document.startViewTransition dans script.js). */
+.project-dialog {
+    view-transition-name: project-dialog;
+}
+
+::view-transition-group(project-dialog) {
+    animation-duration: 0.3s;
+}
+
 /* Fenêtre agrandie par le bouton vert. */
 .project-dialog.maximized {
     inset: 0;
@@ -456,15 +465,13 @@ dialog .contact-list img {
 /*  Dialog Widget  */
 /****************************/
 
-/* Un élément avec l'attribut hidden est toujours masqué, même s'il a un display: flex ou grid. */
 [hidden] {
     display: none !important;
 }
 
-/* Dialogue des widgets : en haut à gauche, à 5 % des bords (au lieu d'être centré). */
 .widget-dialog {
     inset: 5% auto auto 5%;
-    margin: 0; /* annule le margin: auto qui centre les dialogues */
+    margin: 0;
 }
 
 .widget-dialog .dialog-header {
@@ -479,7 +486,7 @@ dialog .contact-list img {
 }
 
 .widget-dialog .dialog-header button {
-    align-self: center; /* annule le place-self: start des boutons d'en-tête */
+    align-self: center;
 }
 
 .widget-dialog-selection {
@@ -731,7 +738,6 @@ button {
     gap: 0rem;
 }
 
-/* Colonnes créées par injectWeather (script.js), toutes de même largeur. */
 .weather-box-hourly-element {
     flex: 1 1 0;
     min-width: 0;
@@ -758,7 +764,6 @@ button {
     gap: 0.25rem;
 }
 
-/* 4 colonnes égales (jour, icône, min, max) pour rester alignées d'un jour à l'autre. */
 .weather-box-daily-element {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -825,7 +830,6 @@ button {
     font-size: 25px;
 }
 
-/* Ouvre la fiche du projet (data-dialog-project, géré dans initProjects). */
 .note-link {
     all: unset;
     font-weight: 600;

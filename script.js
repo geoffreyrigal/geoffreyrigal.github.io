@@ -666,7 +666,10 @@ async function initProjects(projectDialog) {
     }
 
     projectDialog.querySelector(".dialog-zoom").addEventListener("click", () => {
-        projectDialog.classList.toggle("maximized");
+        const toggle = () => projectDialog.classList.toggle("maximized");
+        // Anime le changement de taille si le navigateur le permet (sinon, bascule directe).
+        if (document.startViewTransition) document.startViewTransition(toggle);
+        else toggle();
     });
 
     projectDialog.addEventListener("close", () => {
