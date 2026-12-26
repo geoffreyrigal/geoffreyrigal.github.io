@@ -312,7 +312,8 @@ function toggleTheme() {
 const bgList = [
     ["sand_day", "sand_night"],
     ["dune_day", "dune_night"],
-    ["wave_day", "wave_night"],
+    ["nurb_day", "nurb_night"],
+    ["plane_day", "plane_night"],
     ["fuji_day", "fuji_night"],
     ["ts_day", "ts_night"]
 ];
