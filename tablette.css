@@ -85,14 +85,32 @@ body {
 
 /* Applications */
 
+/* Pages d'apps côte à côte ; hauteur calculée par paginateMobileMenu (script.js). */
 .m-apps {
     --taille: clamp(5rem, 6vw, 7rem);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, var(--taille));
-    justify-content: center;
-    gap: 1rem;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; /* évite le « retour arrière » du navigateur */
+    scrollbar-width: none;
     color: var(--app-text-color);
-    margin: 0 20%;
+}
+
+.m-apps::-webkit-scrollbar {
+    display: none;
+}
+
+.m-apps-page {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    padding-inline: 20%; /* padding et pas margin : chaque page doit faire toute la largeur */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--taille));
+    justify-content: center;
+    align-content: start;
+    gap: 1rem;
 }
 
 .m-apps img {
@@ -123,6 +141,33 @@ body {
     overflow-wrap: anywhere;
     text-align: center;
     font-weight: 500;
+}
+
+/* Points de pagination (bottom réglé par paginateMobileMenu). */
+.m-apps-dots {
+    position: fixed;
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.m-apps-dots button {
+    all: unset;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgb(255 255 255 / 40%);
+    cursor: pointer;
+}
+
+.m-apps-dots button.active {
+    background-color: white;
+}
+
+.m-apps-dots button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
 
 

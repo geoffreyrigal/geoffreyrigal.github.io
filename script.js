@@ -42,6 +42,45 @@ async function loadJSON(path) {
     return answer.json();
 }
 
+// Sur ordinateur, dialogs non modaux (show) pour que le header reste cliquable.
+// Ils peuvent se superposer : dialogStack les range du plus ancien au plus récent.
+// Sur tablette et téléphone, modaux comme avant.
+const dialogStack = [];
+
+function bringToFront(dialog) {
+    const index = dialogStack.indexOf(dialog);
+    if (index !== -1) dialogStack.splice(index, 1);
+    dialogStack.push(dialog);
+    // z-index de 1 à 5 (un par dialog) : toujours sous le header (z-index: 10).
+    dialogStack.forEach((item, i) => { item.style.zIndex = i + 1; });
+}
+
+function openDialog(dialog) {
+    if (window.matchMedia("(min-width: 1051px)").matches) {
+        dialog.show();
+        bringToFront(dialog);
+    } else {
+        dialog.showModal();
+    }
+}
+
+document.querySelectorAll("dialog").forEach(dialog => {
+    // Un clic sur un dialog en arrière-plan le repasse devant, comme une fenêtre macOS.
+    dialog.addEventListener("pointerdown", () => {
+        if (dialog.open && !dialog.matches(":modal")) bringToFront(dialog);
+    });
+    dialog.addEventListener("close", () => {
+        const index = dialogStack.indexOf(dialog);
+        if (index !== -1) dialogStack.splice(index, 1);
+        dialog.style.zIndex = "";
+    });
+});
+
+// Échap ne ferme que les dialogs modaux : on ferme à la main celui du dessus.
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") dialogStack.at(-1)?.close();
+});
+
 
 // ============================================================
 // 4. Météo
@@ -441,7 +480,6 @@ function injectProject(content, original, imageIndex = 0) {
 
     content.querySelector(".content-title").textContent = project.title;
     content.querySelector(".content-date").textContent = project.date;
-    // Une liste vide (ex. projet réseau sans langage) masque toute la ligne.
     const languagesRow = content.querySelector(".content-language").parentElement;
     languagesRow.hidden = project.languages.length === 0;
     content.querySelector(".content-language-title").textContent = translate("languages");
@@ -451,7 +489,6 @@ function injectProject(content, original, imageIndex = 0) {
     content.querySelector(".content-techno-title").textContent = translate("technologies");
     content.querySelector(".content-techno").textContent = project.techno.join(", ");
     content.querySelector(".content-usage-title").textContent = translate("purpose");
-    // innerHTML : l'usage et la description peuvent contenir du HTML (liens…).
     content.querySelector(".content-usage").innerHTML = project.usage;
     content.querySelector(".content-description-title").textContent = translate("description");
     content.querySelector(".content-description").innerHTML = project.description;
@@ -512,12 +549,93 @@ function buildMenu(taskBar, projects, selectProject) {
 }
 
 function buildMobileMenu(menuApps, projects, selectProject) {
+    const page = menuApps.querySelector(".m-apps-page") ?? menuApps;
     projects.forEach((project) => {
         const button = createProjectButton(project, "app", selectProject);
         const appName = document.createElement("span");
         appName.textContent = project.title_menu;
         button.appendChild(appName);
-        menuApps.appendChild(button);
+        page.appendChild(button);
+    });
+}
+
+// Grille mobile : répartit les apps en pages qui défilent horizontalement, comme sur iPhone.
+function paginateMobileMenu(menuApps) {
+    const footer = document.querySelector(".m-footer-links");
+    const dots = document.querySelector(".m-apps-dots");
+
+    // Grille masquée (ordinateur) : rien à mesurer.
+    if (!menuApps.offsetParent) return;
+
+    const currentPage = Math.round(menuApps.scrollLeft / (menuApps.clientWidth || 1));
+
+    // Toutes les apps sur une seule page le temps de les mesurer.
+    const apps = [...menuApps.querySelectorAll(".app")];
+    const firstPage = document.createElement("div");
+    firstPage.className = "m-apps-page";
+    firstPage.append(...apps);
+    menuApps.replaceChildren(firstPage);
+
+    const DOTS_SPACE = 32; // place réservée aux points au-dessus du footer
+    const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+    const appsTop = menuApps.getBoundingClientRect().top + window.scrollY;
+    const height = Math.max(0, footerTop - DOTS_SPACE - appsTop);
+    menuApps.style.height = `${height}px`;
+    if (dots) dots.style.bottom = `${window.innerHeight - footerTop + 12}px`;
+
+    const style = getComputedStyle(firstPage);
+    const columns = style.gridTemplateColumns.split(" ").length;
+    const gap = parseFloat(style.rowGap) || 0;
+    const appHeight = Math.max(...apps.map(app => app.offsetHeight));
+    const rows = Math.max(1, Math.floor((height + gap) / (appHeight + gap)));
+    const perPage = columns  * rows;
+
+    const pages = [];
+    for (let i = 0; i < apps.length; i += perPage) {
+        const page = document.createElement("div");
+        page.className = "m-apps-page";
+        page.append(...apps.slice(i, i + perPage));
+        pages.push(page);
+    }
+    menuApps.replaceChildren(...pages);
+
+    if (dots) {
+        dots.replaceChildren(...pages.map((page, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", `Page ${index + 1}`);
+            dot.addEventListener("click", () => {
+                menuApps.scrollTo({ left: index * menuApps.clientWidth, behavior: "smooth" });
+            });
+            return dot;
+        }));
+        dots.hidden = pages.length < 2;
+    }
+
+    const target = Math.min(currentPage, pages.length - 1);
+    menuApps.scrollLeft = target * menuApps.clientWidth;
+    updateMobileMenuDots(menuApps);
+}
+
+function updateMobileMenuDots(menuApps) {
+    const dots = document.querySelectorAll(".m-apps-dots button");
+    const current = Math.round(menuApps.scrollLeft / (menuApps.clientWidth || 1));
+    dots.forEach((dot, index) => dot.classList.toggle("active", index === current));
+}
+
+function initMobileMenuPages(menuApps) {
+    paginateMobileMenu(menuApps);
+    menuApps.addEventListener("scroll", () => updateMobileMenuDots(menuApps), { passive: true });
+
+    // Un seul recalcul par image, même si resize se déclenche en rafale.
+    let pending = false;
+    window.addEventListener("resize", () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => {
+            pending = false;
+            paginateMobileMenu(menuApps);
+        });
     });
 }
 
@@ -543,7 +661,7 @@ function skillText(name) {
     return SKILL_TRANSLATIONS[name] ? translate(SKILL_TRANSLATIONS[name]) : name;
 }
 
-let skillsTableArgs = null; // pour reconstruire le tableau au changement de langue
+let skillsTableArgs = null;
 
 const SKILL_LEVELS = {
     "HTML/CSS": 3,
@@ -660,7 +778,7 @@ async function initProjects(projectDialog) {
         projectDialog.querySelector(".content-url").textContent = project.url;
         injectProject(content, project);
         projectDialog.scrollTop = 0;
-        projectDialog.showModal();
+        openDialog(projectDialog);
         document.querySelectorAll(".tsk-bar button[data-project]").forEach((button) => {
             button.classList.toggle("has-point", button.dataset.project === project.title_menu);
         });
@@ -668,7 +786,6 @@ async function initProjects(projectDialog) {
 
     projectDialog.querySelector(".dialog-zoom").addEventListener("click", () => {
         const toggle = () => projectDialog.classList.toggle("maximized");
-        // Anime le changement de taille si le navigateur le permet (sinon, bascule directe).
         if (document.startViewTransition) document.startViewTransition(toggle);
         else toggle();
     });
@@ -688,7 +805,10 @@ async function initProjects(projectDialog) {
     const taskBar = document.querySelector(".tsk-bar");
     const menuApps = document.querySelector(".m-apps");
     if (taskBar) buildMenu(taskBar, projects, showProject);
-    if (menuApps) buildMobileMenu(menuApps, projects, showProject);
+    if (menuApps) {
+        buildMobileMenu(menuApps, projects, showProject);
+        initMobileMenuPages(menuApps);
+    }
 
     const skillsTable = document.querySelector(".competence-box table");
     if (skillsTable) buildSkillsTable(skillsTable, projects, showProject);
@@ -706,7 +826,7 @@ function openInfoDialog(view) {
         panel.hidden = !panel.dataset.dialogPanel.split(" ").includes(view);
     });
     infoDialog.scrollTop = 0;
-    infoDialog.showModal();
+    openDialog(infoDialog);
 }
 
 function initInfoDialog() {
@@ -725,13 +845,13 @@ function initInfoDialog() {
 
 function initCvDialog() {
     document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
-        button.addEventListener("click", () => cvDialog.showModal());
+        button.addEventListener("click", () => openDialog(cvDialog));
     });
 }
 
 function initWidgetDialog() {
     document.querySelectorAll('[aria-controls="widget-dialog"]').forEach(button => {
-        button.addEventListener("click", () => widgetDialog.showModal());
+        button.addEventListener("click", () => openDialog(widgetDialog));
     });
 }
 
@@ -759,7 +879,7 @@ function initAppDialog() {
             widget.hidden = false; // visible même s'il est décoché dans les réglages des widgets
             content.appendChild(widget);
             const key = button.querySelector("span").dataset.i18n;
-            title.dataset.i18n = key; // retraduit par applyLanguage si on change de langue
+            title.dataset.i18n = key;
             title.textContent = translate(key);
             appDialog.scrollTop = 0;
             appDialog.showModal();
@@ -811,7 +931,6 @@ function applyLanguage(language) {
 
     if (lastWeather) injectWeather(lastWeather.city, lastWeather.wd);
 
-    // Retraduit le tableau des compétences s'il est déjà construit.
     if (skillsTableArgs) buildSkillsTable(...skillsTableArgs);
 
     updateDateTime();
@@ -871,3 +990,11 @@ function updateDesktopScale() {
 
 updateDesktopScale();
 window.addEventListener("resize", updateDesktopScale);
+
+// Hauteur du header, pour que les dialogs non modaux ne passent pas dessous.
+const pcHeader = document.querySelector(".pc-header");
+if (pcHeader) {
+    new ResizeObserver(() => {
+        rootStyle.setProperty("--pc-header-h", `${pcHeader.offsetHeight}px`);
+    }).observe(pcHeader);
+}

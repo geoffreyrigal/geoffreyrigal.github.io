@@ -1,4 +1,4 @@
-// Each entry pairs the original French label with its English translation.
+// Chaque clé : [français, anglais].
 const messages = {
     internship: ["Stage", "Internship"],
     internshipTitle: ["Je recherche un stage en développement informatique", "I’m looking for a software development internship"],
@@ -37,9 +37,7 @@ const messages = {
     skillLevelOf: ["sur", "out of"]
 };
 
-// Renvoie le texte de la clé dans la langue de la page.
-// Si la clé n'existe pas, renvoie la clé elle-même et prévient dans la console,
-// au lieu de provoquer une erreur qui bloquerait tout le reste du site.
+// Clé inconnue : renvoie la clé elle-même (avec un avertissement) au lieu de planter.
 function translate(key) {
     if (!messages[key]) {
         console.warn(`Traduction manquante dans i18n.js : "${key}"`);

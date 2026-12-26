@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <!-- V2 -->
         <title>Rigal Geoffrey</title>
         <meta charset="utf-8">
         <link rel="stylesheet" href="style.css">
@@ -123,19 +122,23 @@
         </div>
 
         <div class="m-apps">
-            <button type="button" class="app" data-widget="note-box" aria-controls="app-dialog">
-                <img src="/img/icon/notes.jpeg" alt="">
-                <span data-i18n="appNotes">Notes</span>
-            </button>
-            <button type="button" class="app" data-widget="competence-box" aria-controls="app-dialog">
-                <img src="/img/icon/competence.jpeg" alt="">
-                <span data-i18n="appSkills">Compétences</span>
-            </button>
-            <button type="button" class="app" data-widget="weather-box" aria-controls="app-dialog">
-                <img src="/img/icon/weather.jpeg" alt="">
-                <span data-i18n="appWeather">Météo</span>
-            </button>
+            <div class="m-apps-page">
+                <button type="button" class="app" data-widget="note-box" aria-controls="app-dialog">
+                    <img src="/img/icon/notes.jpeg" alt="">
+                    <span data-i18n="appNotes">Notes</span>
+                </button>
+                <button type="button" class="app" data-widget="competence-box" aria-controls="app-dialog">
+                    <img src="/img/icon/competence.jpeg" alt="">
+                    <span data-i18n="appSkills">Compétences</span>
+                </button>
+                <button type="button" class="app" data-widget="weather-box" aria-controls="app-dialog">
+                    <img src="/img/icon/weather.jpeg" alt="">
+                    <span data-i18n="appWeather">Météo</span>
+                </button>
+            </div>
         </div>
+        
+        <div class="m-apps-dots" hidden></div>
 
         <footer class="m-footer-links">
             <button type="button" aria-controls="info-dialog" data-i18n="internship" data-dialog-view="stage" class="liquid-glass">Stage</button>

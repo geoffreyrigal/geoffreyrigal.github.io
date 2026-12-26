@@ -94,7 +94,7 @@
     --dialog-link: #02746e;
     --dialog-link-visited: #02746e;
     --dialog-contact-hover: #4f9283;
-    --dialog-contact-icon-filter: invert(1); /* icônes noires à l'origine */
+    --dialog-contact-icon-filter: invert(1);
 
     /* Fiche projet et carrousel */
     --bg-content: #1e1e1e;
@@ -136,6 +136,7 @@ dialog {
     border-radius: 10px;
     padding: 0;
     color: var(--dialog-text);
+    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.15);
 }
 
 dialog a:link {
@@ -202,7 +203,7 @@ dialog .search-bar p {
    --app-zoom est réglé dans tablette.css et telephone.css. */
 .app-dialog-content > * {
     zoom: var(--app-zoom, 1);
-    min-height: calc(60vh / var(--app-zoom, 1)); /* ~60 % de l'écran une fois réduit */
+    min-height: calc(60vh / var(--app-zoom, 1));
     max-width: 100%;
     box-sizing: border-box;
 }
@@ -215,8 +216,7 @@ dialog .search-bar p {
     mask: url("img/x-circle-fill.svg") center / contain no-repeat;
 }
 
-/* Bouton vert « plein écran » : les deux boutons (28px) partagent la colonne de droite.
-   La colonne de gauche a la même largeur, padding compris, pour centrer la barre d'adresse. */
+/* Bouton vert : colonne de gauche aussi large que celle des deux boutons pour centrer la barre d'adresse. */
 .dialog-header:has(.dialog-zoom) {
     padding-right: 0.5rem;
     grid-template-columns: calc(56px + 0.5rem) minmax(0, 1fr) 56px;
@@ -289,7 +289,7 @@ dialog .contact-list img {
 /*  Dialog Projets  */
 /****************************/
 
-/* Animation du bouton vert (document.startViewTransition dans script.js). */
+/* Animation du bouton vert (startViewTransition dans script.js). */
 .project-dialog {
     view-transition-name: project-dialog;
 }
@@ -529,6 +529,7 @@ body {
 
 .m-header-bloc,
 .m-apps,
+.m-apps-dots,
 .m-footer-links {
     display: none;
 }
@@ -912,12 +913,12 @@ button {
     color: var(--color-title-competence);
 }
 
-/* Tableau des compétences : compétence | niveau | projets. */
+/* Tableau des compétences */
 .competence-box table {
     width: 100%;
     border-collapse: collapse;
     color: var(--text-content);
-    font-size: 24px; /* pensé pour l'écran de référence, comme les autres widgets */
+    font-size: 24px;
 }
 
 .competence-box tr + tr {
@@ -942,7 +943,6 @@ button {
     padding-left: 18px;
 }
 
-/* Colonne des étoiles de niveau. */
 .competence-box td.skill-level {
     width: 1%; /* la colonne se réduit à la largeur d'une étoile */
     padding: 4px 12px;
@@ -983,7 +983,6 @@ button {
     opacity: 0.7;
 }
 
-/* Sans fond, le soulignement au survol montre que le projet est cliquable. */
 button.skill-project:hover,
 button.skill-project:focus-visible {
     text-decoration: underline;
@@ -1083,7 +1082,6 @@ button.tsk-bar-item {
         --desktop-top: 163px;
     }
 
-    /* Pas de scroll sur ordinateur. */
     html,
     body {
         overflow: hidden;
@@ -1118,5 +1116,32 @@ button.tsk-bar-item {
     /* Si Notes et Date sont masqués tous les deux, la colonne vide disparaît aussi. */
     .note-datetime-box:not(:has(> :not([hidden]))) {
         display: none;
+    }
+}
+
+/* ==========================================================
+   DIALOGS NON MODAUX (ordinateur uniquement)
+   Ouverts avec show() par openDialog (script.js) : le header reste accessible.
+   ========================================================== */
+
+@media (min-width: 1051px) {
+    dialog:not(:modal) {
+        position: fixed;
+        z-index: 5; /* sous le header (z-index: 10) */
+    }
+
+    /* :where() = priorité nulle : .widget-dialog garde sa propre position. */
+    :where(dialog:not(:modal)) {
+        inset: 0;
+        margin: auto;
+    }
+
+    .widget-dialog:not(:modal) {
+        top: max(5%, calc(var(--pc-header-h, 0px) + 0.5rem));
+    }
+
+    .project-dialog.maximized:not(:modal) {
+        top: var(--pc-header-h, 0px);
+        height: calc(100dvh - var(--pc-header-h, 0px));
     }
 }
