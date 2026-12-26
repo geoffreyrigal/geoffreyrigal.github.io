@@ -166,6 +166,25 @@ dialog[open] {
     overflow-wrap: anywhere;
 }
 
+/* Pas de bouton vert : les fiches prennent déjà tout l'écran. */
+.dialog-header .dialog-zoom {
+    display: none;
+}
+
+.dialog-header:has(.dialog-zoom) {
+    padding-right: 0;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+
+.dialog-header:has(.dialog-zoom) button {
+    width: 44px;
+}
+
+.dialog-header button::before {
+    width: 24px;
+    height: 24px;
+}
+
 .project-content {
     font-size: 1.05rem;
 }

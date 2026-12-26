@@ -142,5 +142,21 @@
         "alt_img": "Aperçu du projet GrandOral",
         "repo": "https://github.com/geoffreyrigal/GrandOral",
         "url": "www.grandoral.fr"
+    },
+    {
+        "category": "Personnel",
+        "logo": "/img/icon/j2d.jpeg",
+        "id": "j2d",
+        "title_menu": "Juste 2°C",
+        "title": "Projet associatif - Site internet Juste 2°C",
+        "date": "Septembre 2026 - Aujourd'hui",
+        "languages": [],
+        "techno": ["Wix"],
+        "usage": "Juste 2.0°C (J2D) est une association loi 1901 basée à Lyon, créée par des étudiants des Écoles Normales Supérieures de Paris, Paris-Saclay et Lyon. Elle soutient et promeut des projets qui associent recherche scientifique, sensibilisation et initiatives citoyennes sur les effets du changement climatique et de l'activité humaine sur l'environnement.\nElle organise pour cela des campagnes de recherche interdisciplinaires menées par des étudiants, qui relient laboratoires, enseignants et collectivités : Antarctique 2.0°C à bord d'un voilier-laboratoire jusqu'à la péninsule Antarctique, Saône 2 Rhône en descendant les deux fleuves sur un bateau aménagé en laboratoire, et Sail 2 Sandwich, une expédition vers les îles Sandwich du Sud. L'association diffuse aussi ses travaux auprès du grand public et des scolaires avec des ressources pédagogiques, des expositions et des podcasts.",
+        "description": "Depuis septembre 2026, je participe en tant que bénévole à la gestion du site internet de l'association, réalisé avec Wix. \n Le site web de l'association fait peau neuve et je suis chargé avec d'autres membres de l'association de la migration de l'ancien site vers le nouveau tout en maintenant le site actuel sur les différents contenus et l'avancement de l'expédition Sail 2 Sandwich. \n Site : <a href='https://www.j2d.org' target='_blank'>www.j2d.org</a>",
+        "link_img": ["/img/j2d1.png", "img/j2d2.webp", "/img/j2d3.jpg"],
+        "alt_img": "Aperçu du projet Juste 2°C",
+        "repo": "",
+        "url": "www.j2d.org"
     }
 ]

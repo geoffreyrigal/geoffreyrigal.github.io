@@ -450,9 +450,10 @@ function injectProject(content, original, imageIndex = 0) {
     content.querySelector(".content-techno-title").textContent = translate("technologies");
     content.querySelector(".content-techno").textContent = project.techno.join(", ");
     content.querySelector(".content-usage-title").textContent = translate("purpose");
-    content.querySelector(".content-usage").textContent = project.usage;
+    // innerHTML : l'usage et la description peuvent contenir du HTML (liens…).
+    content.querySelector(".content-usage").innerHTML = project.usage;
     content.querySelector(".content-description-title").textContent = translate("description");
-    content.querySelector(".content-description").textContent = project.description;
+    content.querySelector(".content-description").innerHTML = project.description;
 
     const repoTitle = content.querySelector(".content-repo-title");
     const repoLink = content.querySelector(".content-repo");
