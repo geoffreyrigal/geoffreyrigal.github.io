@@ -825,6 +825,23 @@ button {
     font-size: 25px;
 }
 
+/* Ouvre la fiche du projet (data-dialog-project, géré dans initProjects). */
+.note-link {
+    all: unset;
+    font-weight: 600;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.note-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.note-link:hover {
+    color: #01ada5;
+}
+
 .datetime-box {
     flex: 1;
     display: flex;
