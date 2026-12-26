@@ -8,6 +8,7 @@ const messages = {
     background: ["Changer de fond d’écran", "Change wallpaper"],
     switchLanguage: ["Switch to English", "Passer en français"],
     close: ["Fermer", "Close"],
+    zoom: ["Plein écran", "Full screen"],
     cv: ["CV de Geoffrey Rigal", "Geoffrey Rigal’s CV"],
     chooseProject: ["Veuillez choisir un projet", "Choose a project"],
     openProject: ["Ouvrir le projet", "Open project"],

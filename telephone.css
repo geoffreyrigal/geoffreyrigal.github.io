@@ -169,7 +169,7 @@ dialog[open] {
 }
 
 .project-content {
-    font-size: 1.05rem; /* ~16.8px au lieu de 16px */
+    font-size: 1.05rem;
 }
 
 .content-header {

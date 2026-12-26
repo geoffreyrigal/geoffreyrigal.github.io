@@ -32,6 +32,7 @@
     --dialog-search-bg: #e0e0e0;
     --dialog-search-text: #4d4d4d;
     --dialog-close-color: #fc605c;
+    --dialog-zoom-color: #28c840;
     --dialog-link: #02746e;
     --dialog-link-visited: #02746e;
     --dialog-contact-hover: #4f9283;
@@ -89,10 +90,11 @@
     --dialog-search-bg: #646464;
     --dialog-search-text: #fafafa;
     --dialog-close-color: #fc605c;
+    --dialog-zoom-color: #28c840;
     --dialog-link: #02746e;
     --dialog-link-visited: #02746e;
     --dialog-contact-hover: #4f9283;
-    --dialog-contact-icon-filter: invert(1); /* icônes noires -> blanches sur fond sombre */
+    --dialog-contact-icon-filter: invert(1); /* icônes noires à l'origine */
 
     /* Fiche projet et carrousel */
     --bg-content: #1e1e1e;
@@ -196,12 +198,11 @@ dialog .search-bar p {
     color: var(--desktop-text-color);
 }
 
-/* Les widgets ont des tailles pensées pour l'écran d'ordinateur :
-   zoom les réduit d'un seul bloc (texte, marges, icônes) pour tenir dans l'écran.
+/* Les widgets ont des tailles pensées pour l'ordinateur : zoom les réduit d'un bloc.
    --app-zoom est réglé dans tablette.css et telephone.css. */
 .app-dialog-content > * {
     zoom: var(--app-zoom, 1);
-    min-height: calc(60vh / var(--app-zoom, 1)); /* reste ~60 % de l'écran une fois réduit */
+    min-height: calc(60vh / var(--app-zoom, 1)); /* ~60 % de l'écran une fois réduit */
     max-width: 100%;
     box-sizing: border-box;
 }
@@ -212,6 +213,26 @@ dialog .search-bar p {
     height: 17px;
     background-color: var(--dialog-close-color);
     mask: url("img/x-circle-fill.svg") center / contain no-repeat;
+}
+
+/* Bouton vert « plein écran » : les deux boutons (28px) partagent la colonne de droite.
+   La colonne de gauche a la même largeur, padding compris, pour centrer la barre d'adresse. */
+.dialog-header:has(.dialog-zoom) {
+    padding-right: 0.5rem;
+    grid-template-columns: calc(56px + 0.5rem) minmax(0, 1fr) 56px;
+}
+
+.dialog-header:has(.dialog-zoom) button {
+    width: 28px;
+}
+
+.dialog-header .dialog-zoom {
+    place-self: start start;
+}
+
+.dialog-header .dialog-zoom::before {
+    background-color: var(--dialog-zoom-color);
+    mask: url("img/zoom-circle-fill.svg") center / contain no-repeat;
 }
 
 /****************************/
@@ -268,8 +289,20 @@ dialog .contact-list img {
 /*  Dialog Projets  */
 /****************************/
 
+/* Fenêtre agrandie par le bouton vert. */
+.project-dialog.maximized {
+    inset: 0;
+    margin: 0;
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+}
+
 .project-content {
-    font-size: 1.1rem; /* ordinateur : ~17.6px au lieu de 16px */
+    font-size: 1.1rem;
     min-width: 0;
     overflow-wrap: anywhere;
     background-color: var(--bg-content);
@@ -321,11 +354,6 @@ dialog .contact-list img {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-}
-
-/* display: flex ci-dessus l'emporte sur l'attribut hidden : on le rétablit. */
-.content-put-side-by-side[hidden] {
-    display: none;
 }
 
 .content-carrousel {
@@ -435,23 +463,23 @@ dialog .contact-list img {
 
 /* Dialogue des widgets : en haut à gauche, à 5 % des bords (au lieu d'être centré). */
 .widget-dialog {
-    inset: 5% auto auto 5%; /* haut, droite, bas, gauche : seuls le haut et la gauche sont fixés */
-    margin: 0;              /* annule le margin: auto du navigateur, qui centre les dialogues */
+    inset: 5% auto auto 5%;
+    margin: 0; /* annule le margin: auto qui centre les dialogues */
 }
 
 .widget-dialog .dialog-header {
     padding-left: 1rem;
     display: flex;
     justify-content: space-between;
-    align-items: center;          /* centre verticalement le titre et le bouton */
+    align-items: center;
 }
 
 .widget-dialog .dialog-header h3 {
-    margin: 0;                    /* retire la marge par défaut du titre */
+    margin: 0;
 }
 
 .widget-dialog .dialog-header button {
-    align-self: center;           /* annule le « start » de place-self pour ce bouton */
+    align-self: center; /* annule le place-self: start des boutons d'en-tête */
 }
 
 .widget-dialog-selection {
@@ -703,7 +731,7 @@ button {
     gap: 0rem;
 }
 
-/* Une colonne par heure (créée par injectWeather) : toutes ont la même largeur. */
+/* Colonnes créées par injectWeather (script.js), toutes de même largeur. */
 .weather-box-hourly-element {
     flex: 1 1 0;
     min-width: 0;
@@ -718,22 +746,19 @@ button {
     font-size: 20px;
 }
 
-/* L'icône prend la largeur de sa colonne, sans dépasser 48px. */
 .weather-hourly-icon {
     width: 100%;
     max-width: 70px;
     height: auto;
 }
 
-/* Les jours s'empilent en colonne. */
 .weather-box-daily {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
 }
 
-/* Chaque jour est une ligne de 4 colonnes égales (jour, icône, min, max)
-   qui occupe toute la largeur : les colonnes restent alignées d'un jour à l'autre. */
+/* 4 colonnes égales (jour, icône, min, max) pour rester alignées d'un jour à l'autre. */
 .weather-box-daily-element {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -854,11 +879,11 @@ button {
     padding: 1.5rem;
     border-radius: 20px;
     background-color: var(--bg-competence);
-    -webkit-backdrop-filter: blur(24px) saturate(140%); /* floute le fond d'écran derrière le widget */
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
     backdrop-filter: blur(24px) saturate(140%);
     box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, 0.5);
-    overflow-y: auto;      /* sécurité : si la liste devient trop longue, elle défile dans le widget */
-    scrollbar-width: none; /* sans barre de défilement visible */
+    overflow-y: auto;
+    scrollbar-width: none;
 }
 
 .competence-box h2 {
@@ -866,16 +891,16 @@ button {
     color: var(--color-title-competence);
 }
 
-/* Tableau des compétences : le langage à gauche, les projets à droite. */
+/* Tableau des compétences : compétence | niveau | projets. */
 .competence-box table {
     width: 100%;
     border-collapse: collapse;
     color: var(--text-content);
-    font-size: 24px; /* tailles pensées pour l'écran de référence, comme les autres widgets */
+    font-size: 24px; /* pensé pour l'écran de référence, comme les autres widgets */
 }
 
 .competence-box tr + tr {
-    border-top: 1px solid rgb(0 0 0 / 12%); /* séparateur entre les lignes */
+    border-top: 1px solid rgb(0 0 0 / 12%);
 }
 
 .competence-box th,
@@ -886,27 +911,26 @@ button {
 
 .competence-box th {
     width: 35%;
-    white-space: nowrap; /* « Tailwind CSS » reste sur une ligne */
+    white-space: nowrap;
     text-align: left;
     font-weight: 600;
-    border-right: 1px solid rgb(0 0 0 / 12%); /* séparateur vertical entre les deux colonnes */
+    border-right: 1px solid rgb(0 0 0 / 12%);
 }
 
 .competence-box td {
-    padding-left: 18px; /* espace entre le séparateur vertical et les projets */
+    padding-left: 18px;
 }
 
-/* Colonne du milieu : les étoiles de niveau, empilées verticalement.
-   Le trait de gauche est celui de la colonne des compétences ; celui de droite sépare les étoiles des projets. */
+/* Colonne des étoiles de niveau. */
 .competence-box td.skill-level {
-    width: 1%;              /* la colonne prend juste la largeur d'une étoile */
+    width: 1%; /* la colonne se réduit à la largeur d'une étoile */
     padding: 4px 12px;
     border-right: 1px solid rgb(0 0 0 / 12%);
 }
 
 .skill-stars {
     display: flex;
-    flex-direction: column; /* une étoile sous l'autre */
+    flex-direction: column;
     align-items: center;
     color: var(--color-star-competence);
     font-size: 15px;
@@ -916,7 +940,7 @@ button {
 .skill-projects {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 22px; /* 6px entre deux lignes, 40px entre deux projets */
+    gap: 6px 22px;
 }
 
 .skill-project {
@@ -925,14 +949,14 @@ button {
     white-space: nowrap;
     padding: 2px 0;
     border: 0;
-    background: none; /* pas de fond : le projet s'affiche comme du texte */
+    background: none;
     color: inherit;
     font: inherit;
     font-size: 20px;
     cursor: pointer;
 }
 
-/* Projet pas encore dans le portfolio : texte simple, non cliquable. */
+/* Compétence sans projet sur le site (SKILLS_WITHOUT_PROJECT) : non cliquable. */
 .skill-project-static {
     cursor: default;
     opacity: 0.7;
@@ -1023,6 +1047,8 @@ button.tsk-bar-item {
 
 /* ==========================================================
    WIDGETS FIXES (ordinateur uniquement)
+   Dessinés à taille fixe puis mis à l'échelle d'un bloc :
+   --desktop-scale est calculé par updateDesktopScale (script.js).
    ========================================================== */
 
 @media (min-width: 1051px) {
@@ -1036,7 +1062,7 @@ button.tsk-bar-item {
         --desktop-top: 163px;
     }
 
-    /* Plus rien ne dépasse de la page : pas de scroll. */
+    /* Pas de scroll sur ordinateur. */
     html,
     body {
         overflow: hidden;
@@ -1065,7 +1091,7 @@ button.tsk-bar-item {
     .main-desktop > * {
         flex: 1 1 0;
         max-width: var(--widget-max-w);
-        box-sizing: border-box; /* le padding est compris dans les 490px */
+        box-sizing: border-box;
     }
 
     /* Si Notes et Date sont masqués tous les deux, la colonne vide disparaît aussi. */

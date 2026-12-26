@@ -664,7 +664,12 @@ async function initProjects(projectDialog) {
         });
     }
 
+    projectDialog.querySelector(".dialog-zoom").addEventListener("click", () => {
+        projectDialog.classList.toggle("maximized");
+    });
+
     projectDialog.addEventListener("close", () => {
+        projectDialog.classList.remove("maximized");
         document.querySelector(".tsk-bar button.has-point")?.classList.remove("has-point");
     });
 
@@ -704,8 +709,7 @@ function initInfoDialog() {
         button.addEventListener("click", () => openInfoDialog(button.dataset.dialogView));
     });
 
-    // Le dialog stage ne s'ouvre plus tout seul au chargement,
-    // sauf avec un lien qui le demande explicitement (…/?stage).
+    // Le dialog stage ne s'ouvre au chargement qu'avec un lien …/?stage.
     const url = new URL(window.location.href);
     if (url.searchParams.has("stage")) {
         url.searchParams.delete("stage");
@@ -735,10 +739,8 @@ function initWidgetSettings() {
     });
 }
 
-// Version mobile : ouvre un widget dans app-dialog.
-// Le widget est déplacé dans le dialog (pas copié) pour que la météo
-// et la traduction continuent de le mettre à jour, puis remis à sa place
-// à la fermeture.
+// Version mobile : le widget est déplacé (pas copié) dans app-dialog pour que la météo
+// et la traduction continuent de le mettre à jour, puis remis à sa place à la fermeture.
 function initAppDialog() {
     const content = appDialog.querySelector(".app-dialog-content");
     const title = appDialog.querySelector("#app-dialog-title");
