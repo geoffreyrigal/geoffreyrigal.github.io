@@ -1,4 +1,26 @@
 /* ==========================================================
+   POLICE
+   Inter, hébergée dans fonts/ (licence SIL OFL : fonts/LICENSE-Inter.txt).
+   Fichier « variable » : une seule police pour toutes les graisses (100 à 900).
+   ========================================================== */
+
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap; /* affiche le texte tout de suite avec la police de secours */
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght-italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* ==========================================================
    PALETTES
    Thème clair par défaut, thème sombre quand <html data-theme="dark">
    ========================================================== */
@@ -516,7 +538,8 @@ html {
 }
 
 body {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* Inter, sinon Carlito, sinon la police système (San Francisco sur Apple). */
+    font-family: "Inter", "Carlito", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -526,6 +549,14 @@ body {
     background-attachment: fixed;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+/* Les boutons et champs n'héritent pas de la police par défaut : on la leur impose. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 .m-header-bloc,
@@ -791,7 +822,11 @@ button {
     gap: 0.5rem;
 }
 
+/* --note-font : taille du texte des notes. Le titre et les sous-titres en dépendent
+   (proportions 1.8 et 1.2). Sur ordinateur, fitNoteText (script.js) l'ajuste pour
+   remplir le widget sans le faire déborder. */
 .note-box {
+    --note-font: 25px;
     flex: 3;
     padding: 1rem;
     border-radius: 20px;
@@ -801,7 +836,7 @@ button {
 
 .note-box h2 {
     color: var(--note-title);
-    font-size: 45px;
+    font-size: calc(var(--note-font) * 1.8);
     margin-left: 2rem;
 }
 
@@ -823,13 +858,13 @@ button {
 .one-note h3 {
     margin: 0;
     color: var(--note-item-title);
-    font-size: 30px;
+    font-size: calc(var(--note-font) * 1.2);
 }
 
 .one-note p {
     margin: 0;
     color: var(--note-item-text);
-    font-size: 25px;
+    font-size: var(--note-font);
 }
 
 .note-link {
@@ -1112,6 +1147,12 @@ button.tsk-bar-item {
         flex: 1 1 0;
         max-width: var(--widget-max-w);
         box-sizing: border-box;
+    }
+
+    /* La note garde la hauteur de sa colonne : c'est le texte qui s'adapte (fitNoteText). */
+    .main-desktop .note-box {
+        min-height: 0;
+        overflow: hidden;
     }
 
     /* Si Notes et Date sont masqués tous les deux, la colonne vide disparaît aussi. */

@@ -940,6 +940,7 @@ function applyLanguage(language) {
     if (skillsTableArgs) buildSkillsTable(...skillsTableArgs);
 
     updateDateTime();
+    fitNoteText();
 }
 
 function toggleLanguage() {
@@ -996,6 +997,28 @@ function updateDesktopScale() {
 
 updateDesktopScale();
 window.addEventListener("resize", updateDesktopScale);
+
+function fitNoteText() {
+    const box = document.querySelector(".note-box");
+    if (!box) return;
+    box.style.removeProperty("--note-font");
+    const onDesktop = window.matchMedia("(min-width: 1051px)").matches && box.closest(".main-desktop");
+    if (!onDesktop || box.hidden || box.clientHeight === 0) return;
+
+    let min = 12;
+    let max = 60;
+    while (max - min > 0.5) {
+        const size = (min + max) / 2;
+        box.style.setProperty("--note-font", size + "px");
+        if (box.scrollHeight <= box.clientHeight) min = size;
+        else max = size;
+    }
+    box.style.setProperty("--note-font", min + "px");
+}
+
+const noteBox = document.querySelector(".note-box");
+if (noteBox) new ResizeObserver(fitNoteText).observe(noteBox);
+document.fonts.ready.then(fitNoteText);
 
 // Hauteur du header, pour que les dialogs non modaux ne passent pas dessous.
 const pcHeader = document.querySelector(".pc-header");
